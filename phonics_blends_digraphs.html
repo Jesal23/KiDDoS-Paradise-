@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiDDoS Paradise — Phonics: Blends &amp; Digraphs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F7A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E2',
+        'on-success-container': '#0B3B22',
+        'light-primary': '#A93119',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CB492F',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#835500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAE2C',
+        'light-on-secondary-container': '#6B4500',
+        'light-tertiary': '#006578',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#008098',
+        'light-on-tertiary-container': '#F9FDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251816',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EDD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E5',
+        'light-surface-container-high': '#FBE3DE',
+        'light-surface-container-highest': '#F6DDD8',
+        'light-on-surface': '#251816',
+        'light-surface-variant': '#FEDBD4',
+        'light-on-surface-variant': '#59413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB8',
+        'light-inverse-surface': '#3C2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640C00',
+        'dark-primary-container': '#F06447',
+        'dark-on-primary-container': '#330300',
+        'dark-secondary': '#FFB955',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#DC9100',
+        'dark-on-secondary-container': '#4F3100',
+        'dark-tertiary': '#6FD4F0',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#2D9DB8',
+        'dark-on-tertiary-container': '#00191F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C100E',
+        'dark-on-background': '#F6DDD8',
+        'dark-surface': '#1C100E',
+        'dark-surface-dim': '#1C100E',
+        'dark-surface-bright': '#453632',
+        'dark-surface-container-lowest': '#170B09',
+        'dark-surface-container-low': '#251816',
+        'dark-surface-container': '#2A1C1A',
+        'dark-surface-container-high': '#352724',
+        'dark-surface-container-highest': '#40312E',
+        'dark-on-surface': '#F6DDD8',
+        'dark-surface-variant': '#59413C',
+        'dark-on-surface-variant': '#E0BFB8',
+        'dark-outline': '#A88A84',
+        'dark-outline-variant': '#59413C',
+        'dark-inverse-surface': '#F6DDD8',
+        'dark-inverse-on-surface': '#3C2D2A',
+        'dark-inverse-primary': '#AC331B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-gutter-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <a href="../learning-home-map/LearningHomeMap.html" aria-label="Back to learning path" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="flex flex-col items-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Phonics · Units 2–4</span>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Blends &amp; Digraphs</h1>
+        </div>
+
+        <button id="speed-toggle" type="button" class="inline-flex items-center gap-gutter-xs min-h-9 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">speed</span>
+          <span id="speed-text" data-design-text-token="label-sm">0.75x</span>
+        </button>
+      </div>
+
+      <!-- Topic Tabs -->
+      <div role="tablist" aria-label="Phonics topics" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container border border-light-outline-variant">
+        <button type="button" role="tab" aria-selected="true" data-tab="blends" class="topic-tab min-h-10 px-gutter-sm py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">Blends</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="digraphs" class="topic-tab min-h-10 px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">Digraphs</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="families" class="topic-tab min-h-10 px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">Families</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Content -->
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Tap-to-Hear Sound Cards -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="section-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Consonant Blends</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tap any card to hear</span>
+        </div>
+
+        <div id="sound-grid" class="grid grid-cols-2 gap-gutter-sm">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Quick Sound Match Quiz -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Quick Sound Check</span>
+            <h3 id="quiz-question" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Which blend starts &#34;crab&#34;?</h3>
+          </div>
+          <button id="quiz-hear-btn" type="button" aria-label="Hear quiz word" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-tertiary text-light-on-tertiary hover:bg-light-tertiary-container shrink-0">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">volume_up</span>
+          </button>
+        </div>
+
+        <div id="quiz-options" class="grid grid-cols-4 gap-gutter-sm">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="quiz-feedback" hidden class="rounded-md p-gutter-md border font-body text-body-sm"></div>
+      </section>
+
+      <!-- Next Phonics Topic Link -->
+      <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+        <a href="../learning-home-map/LearningHomeMap.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-md py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+          <span data-design-text-token="label-lg">Home Map</span>
+        </a>
+
+        <a href="../phonics-magic-e-diphthongs/PhonicsMagicEDiphthongs.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-md py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Magic E</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const topics = {
+        blends: {
+          title: 'Consonant Blends',
+          cards: [
+            { code: 'br', word: 'brush', speak: 'br, brush' },
+            { code: 'cr', word: 'crab', speak: 'cr, crab' },
+            { code: 'dr', word: 'drum', speak: 'dr, drum' },
+            { code: 'fr', word: 'frog', speak: 'fr, frog' },
+            { code: 'bl', word: 'blocks', speak: 'bl, blocks' },
+            { code: 'cl', word: 'clown', speak: 'cl, clown' }
+          ],
+          quiz: {
+            question: 'Which blend starts "crab"?',
+            speak: 'crab',
+            options: ['br', 'cr', 'dr', 'fr'],
+            answer: 'cr'
+          }
+        },
+        digraphs: {
+          title: 'Digraphs (2 Letters, 1 Sound)',
+          cards: [
+            { code: 'sh', word: 'ship', speak: 'sh, ship' },
+            { code: 'ch', word: 'chair', speak: 'ch, chair' },
+            { code: 'th', word: 'thumb', speak: 'th, thumb' },
+            { code: 'wh', word: 'whale', speak: 'wh, whale' }
+          ],
+          quiz: {
+            question: 'Which digraph starts "ship"?',
+            speak: 'ship',
+            options: ['sh', 'ch', 'th', 'wh'],
+            answer: 'sh'
+          }
+        },
+        families: {
+          title: 'Word Families',
+          cards: [
+            { code: '-at', word: 'cat, hat, mat', speak: 'at, cat, hat, mat' },
+            { code: '-an', word: 'fan, man, pan', speak: 'an, fan, man, pan' },
+            { code: '-og', word: 'dog, frog, log', speak: 'og, dog, frog, log' },
+            { code: '-in', word: 'pin, bin, win', speak: 'in, pin, bin, win' }
+          ],
+          quiz: {
+            question: 'Which family fits "frog" and "log"?',
+            speak: 'frog, log',
+            options: ['-at', '-an', '-og', '-in'],
+            answer: '-og'
+          }
+        }
+      };
+
+      let activeTab = 'blends';
+      let rate = 0.75;
+
+      function speak(text) {
+        try {
+          if ('speechSynthesis' in window && text) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = rate;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+
+      function renderTopic() {
+        const t = topics[activeTab];
+        document.getElementById('section-title').textContent = t.title;
+        const grid = document.getElementById('sound-grid');
+        grid.innerHTML = '';
+
+        t.cards.forEach((c) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col items-start gap-gutter-xs text-left hover:bg-light-secondary-container/25 active:scale-[0.98]';
+          btn.innerHTML =
+            '<div class="w-full flex items-center justify-between">' +
+              '<span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">' + c.code + '</span>' +
+              '<span class="material-symbols-outlined text-[18px] text-light-tertiary" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">volume_up</span>' +
+            '</div>' +
+            '<span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">' + c.word + '</span>';
+          btn.addEventListener('click', () => speak(c.speak));
+          grid.appendChild(btn);
+        });
+
+        document.getElementById('quiz-question').textContent = t.quiz.question;
+        const optContainer = document.getElementById('quiz-options');
+        const fb = document.getElementById('quiz-feedback');
+        fb.setAttribute('hidden', '');
+        optContainer.innerHTML = '';
+
+        t.quiz.options.forEach((opt) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'min-h-12 rounded-md bg-light-surface-container-low border border-light-outline-variant font-headline text-headline-sm text-light-on-surface hover:bg-light-surface-container';
+          b.textContent = opt;
+          b.addEventListener('click', () => {
+            fb.removeAttribute('hidden');
+            if (opt === t.quiz.answer) {
+              fb.className = 'rounded-md p-gutter-md border bg-success-container/40 border-success/40 text-on-success-container font-body text-body-sm';
+              fb.textContent = 'Great ear! "' + opt + '" is the exact sound.';
+              speak('Great job! ' + t.quiz.speak);
+            } else {
+              fb.className = 'rounded-md p-gutter-md border bg-light-secondary-container/35 border-light-secondary-container text-light-on-surface font-body text-body-sm';
+              fb.textContent = 'Try listening again and tap another sound!';
+              speak(opt);
+            }
+          });
+          optContainer.appendChild(b);
+        });
+      }
+
+      document.querySelectorAll('.topic-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeTab = tab.getAttribute('data-tab');
+          document.querySelectorAll('.topic-tab').forEach((t) => {
+            const on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.className = on
+              ? 'topic-tab min-h-10 px-gutter-sm py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'topic-tab min-h-10 px-gutter-sm py-gutter-xs rounded-md text-light-on-surface-variant font-label text-label-sm';
+          });
+          renderTopic();
+        });
+      });
+
+      document.getElementById('quiz-hear-btn').addEventListener('click', () => {
+        speak(topics[activeTab].quiz.speak);
+      });
+
+      document.getElementById('speed-toggle').addEventListener('click', () => {
+        rate = rate === 0.75 ? 1.0 : 0.75;
+        document.getElementById('speed-text').textContent = rate === 0.75 ? '0.75x' : '1.0x';
+      });
+
+      renderTopic();
+    })();
+  </script>
+
+
+</body></html>
