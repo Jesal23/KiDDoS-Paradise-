@@ -171,7 +171,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Contextual Task Header -->
     <header class="px-page-margin pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-md">
-        <a href="../learning-home-map/LearningHomeMap.html" aria-label="Back to learning path" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+        <a href="learning_home_map.html" aria-label="Back to learning path" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
         </a>
 
@@ -325,7 +325,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         speakSlowly(letters[index].char);
       });
 
+      let stepDone = false;
       document.getElementById('next-letter-btn').addEventListener('click', () => {
+        if (stepDone) {
+          window.location.href = 'spell_sun_cup.html';
+          return;
+        }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         if (index < letters.length - 1) {
           index += 1;
@@ -343,7 +348,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           document.getElementById('next-letter-label').textContent = index === 2 ? 'Finish step' : 'Next letter: ' + letters[index + 1].char;
         } else {
           document.getElementById('speak-feedback-text').textContent = 'All 3 letters traced! You earned a star today.';
-          document.getElementById('next-letter-label').textContent = 'Step complete!';
+          document.getElementById('next-letter-label').textContent = 'Next: Spell Sun & Cup';
+          stepDone = true;
         }
       });
     })();

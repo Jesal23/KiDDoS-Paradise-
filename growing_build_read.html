@@ -171,7 +171,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Contextual Task Header -->
     <header class="px-page-margin pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-md">
-        <a href="../learning-home-map/LearningHomeMap.html" aria-label="Back to learning path" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+        <a href="learning_home_map.html" aria-label="Back to learning path" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
         </a>
 
@@ -197,7 +197,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Scene & Audio Card -->
       <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
-        <img id="scene-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBR2rPZVyQtfJB61LH_bS3X2vPh2DALTlqD9vU9kDfGoVeOS6OPeVnJ6yENuEWK5RR7bzBIQSJ9OroUvNTUiuggayQvnMLTITvTbwM6O1MesSZ0nNwFuPUb2lzriDqtFZvuTkJPa_AaIGmkpgRT1Z_ML-RgWCWZZz6J08Grs5rdKIAwei5fsNpJsy6FZHlW293lYhhm-iV-TApXNSuhFrLxLwHHd7pVEz7FMbobRBssWlULtdAQFyDb" alt="Cozy window looking out at gentle rain drops and green leaves" class="w-full h-36 object-cover">
+        <img id="scene-image" src="images/rain-window.svg" alt="Cozy window looking out at gentle rain drops and green leaves" class="w-full h-36 object-cover">
         <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Listen &amp; build the sentence</span>
@@ -260,7 +260,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
         </button>
 
-        <a id="next-link" href="../advanced-story-speak/AdvancedStorySpeak.html" hidden class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+        <a id="next-link" href="advanced_story_dialogue.html" hidden class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
           <span data-design-text-token="label-lg">Try Advanced Level</span>
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
         </a>
@@ -276,15 +276,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           sentence: ['It', 'is', 'a', 'rainy', 'day.'],
           shuffled: ['rainy', 'It', 'day.', 'is', 'a'],
           speak: 'It is a rainy day.',
-          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBR2rPZVyQtfJB61LH_bS3X2vPh2DALTlqD9vU9kDfGoVeOS6OPeVnJ6yENuEWK5RR7bzBIQSJ9OroUvNTUiuggayQvnMLTITvTbwM6O1MesSZ0nNwFuPUb2lzriDqtFZvuTkJPa_AaIGmkpgRT1Z_ML-RgWCWZZz6J08Grs5rdKIAwei5fsNpJsy6FZHlW293lYhhm-iV-TApXNSuhFrLxLwHHd7pVEz7FMbobRBssWlULtdAQFyDb',
+          image: 'images/rain-window.svg',
           alt: 'Cozy window looking out at gentle rain drops and green leaves'
         },
         {
           sentence: ['The', 'bright', 'sun', 'shines.'],
           shuffled: ['shines.', 'The', 'sun', 'bright'],
           speak: 'The bright sun shines.',
-          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDBl24bO61ZEtsVYcVL65JSRElWFAGoxoXKPTajfWJ01pOcvrO_4jlFxsKZ1aNpv9GOubnj-R7gHsTRd_KS1sv3obwUBBCO1L_39aHy0FuMtRPtFhI2wO0FQpn3R5OSGpyWr8d2BhS0BTDggoZpL4YAAacxrVT8Os2MjiJnMnTjKKMdoJJmldAx0EzDrPZ51Hf-WHCiUpRBTOKaMO6PUJrDm6nKxMPtYuLoESFqwncZRwzGzpjiVA',
-          alt: 'Warm morning window with bright sunlight'
+          image: 'images/morning-window.svg',
+          alt: 'Warm morning window with bright sunlight and KiDDoS Paradise the bird'
         }
       ];
 

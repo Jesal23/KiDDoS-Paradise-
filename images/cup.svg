@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Striped storybook cup">
+  <rect width="400" height="400" rx="40" fill="#FFF1E6"/>
+  <ellipse cx="200" cy="350" rx="110" ry="12" fill="#E9CDB8"/>
+  <path d="M285 140c55-5 65 70 15 95-10 5-22 8-32 8" fill="none" stroke="#2BB3B1" stroke-width="22" stroke-linecap="round"/>
+  <path d="M100 100h200l-20 230c-1 14-12 24-26 24h-108c-14 0-25-10-26-24z" fill="#fff"/>
+  <clipPath id="cupClip"><path d="M100 100h200l-20 230c-1 14-12 24-26 24h-108c-14 0-25-10-26-24z"/></clipPath>
+  <g clip-path="url(#cupClip)" fill="#E8553B">
+    <rect x="90" y="130" width="220" height="32"/><rect x="90" y="210" width="220" height="32"/><rect x="90" y="290" width="220" height="32"/>
+  </g>
+  <ellipse cx="200" cy="100" rx="100" ry="16" fill="#E9F6F5" stroke="#2BB3B1" stroke-width="8"/>
+  <circle cx="170" cy="200" r="9" fill="#2A1A0E"/><circle cx="230" cy="200" r="9" fill="#2A1A0E"/>
+  <path d="M175 230q25 24 50 0" fill="none" stroke="#2A1A0E" stroke-width="7" stroke-linecap="round"/>
+</svg>
