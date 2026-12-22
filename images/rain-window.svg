@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cozy window looking out at gentle rain drops and green leaves">
+  <rect width="800" height="500" fill="#F4E3CF"/>
+  <rect x="190" y="50" width="420" height="400" rx="16" fill="#8A5A34"/>
+  <rect x="210" y="70" width="380" height="360" rx="8" fill="#A9C8D8"/>
+  <ellipse cx="320" cy="150" rx="80" ry="28" fill="#D5E2EA"/><ellipse cx="460" cy="130" rx="90" ry="30" fill="#C4D6E0"/>
+  <path d="M210 380c60-60 130-40 190-10 70-40 130-20 190 20v40H210z" fill="#5CAE6A"/>
+  <g fill="#4A9457"><ellipse cx="270" cy="360" rx="34" ry="14" transform="rotate(-25 270 360)"/><ellipse cx="520" cy="365" rx="34" ry="14" transform="rotate(25 520 365)"/></g>
+  <g stroke="#F4FAFD" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M250 180l-8 30M310 220l-8 30M380 170l-8 30M450 230l-8 30M520 180l-8 30M560 260l-8 30M280 280l-8 30M420 290l-8 30M350 320l-8 30M500 320l-8 30"/></g>
+  <g fill="#fff" opacity=".7"><path d="M240 100q10 20 0 30q-10-10 0-30zM540 160q10 20 0 30q-10-10 0-30z"/></g>
+  <rect x="396" y="70" width="12" height="360" fill="#8A5A34"/><rect x="210" y="238" width="380" height="12" fill="#8A5A34"/>
+  <rect x="170" y="440" width="460" height="22" rx="8" fill="#7A4B27"/>
+  <rect x="90" y="40" width="100" height="400" fill="#E8553B" opacity=".85"/><rect x="610" y="40" width="100" height="400" fill="#E8553B" opacity=".85"/>
+</svg>

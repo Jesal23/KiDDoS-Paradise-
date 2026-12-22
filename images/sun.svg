@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Smiling golden sun">
+  <rect width="400" height="400" rx="40" fill="#FFF1E6"/>
+  <g stroke="#F6B73C" stroke-width="18" stroke-linecap="round">
+    <path d="M200 40v40M200 320v40M40 200h40M320 200h40M87 87l28 28M285 285l28 28M313 87l-28 28M115 285l-28 28"/>
+  </g>
+  <circle cx="200" cy="200" r="100" fill="#FFCF4A"/>
+  <circle cx="165" cy="185" r="10" fill="#3B2A14"/><circle cx="235" cy="185" r="10" fill="#3B2A14"/>
+  <circle cx="168" cy="182" r="3.5" fill="#fff"/><circle cx="238" cy="182" r="3.5" fill="#fff"/>
+  <path d="M160 225q40 40 80 0" fill="none" stroke="#3B2A14" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="140" cy="220" rx="15" ry="9" fill="#F28B82" opacity=".6"/><ellipse cx="260" cy="220" rx="15" ry="9" fill="#F28B82" opacity=".6"/>
+</svg>

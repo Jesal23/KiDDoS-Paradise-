@@ -171,7 +171,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Contextual Task Header -->
     <header class="px-page-margin pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-md">
-        <a href="../learning-home-map/LearningHomeMap.html" aria-label="Back to learning path" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+        <a href="learning_home_map.html" aria-label="Back to learning path" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
         </a>
 
@@ -250,8 +250,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script data-stitch-original-script="84cb482cb420c895===../../images/word_sun.jpg|||ce0e65cbfbf3412a===../../images/word_cup.jpg">
     (function () {
       const words = [
-        { target: 'SUN', speak: 'sun, s, u, n', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOEOBmhRSqpbF91OMgX-S4tb3cD5OZOZDtwGkLD8gnx7cEvWJ9mRuFk4UHq10vqH4AeDfJM7OLs1cinrgNUYNfbbEGsEabP6JZncXvbDe7ZJsU8sxQ_jiEy2gYmwDlhUS_DcLSidOszDvBCOKZZVy0no0YT9TGlDCaYSJh9rReqxo3oA6i7bG7UaOQ5Q-pZk3T-M-oMzkkno48ODF118w_zLJ3Iz6YFlKesRQZeyNTDQ', alt: 'Smiling golden sun', tiles: ['U', 'S', 'N', 'A'] },
-        { target: 'CUP', speak: 'cup, c, u, p', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDM82ab5Y0mOmVn35utpZXNiXiL8u6U7oJhes-TDDC2XtoranA_7bCnDiWdI7yxCWpNxlfTtLmVoM5ZSHdiEMvquTPkXXb4rT4EE4npqOcSUEki_ZApm4P3bRqii_wseWA3co1Riaaw21TuuowPiZvwc4FsARYK4geEyD_p2I3Ka4ctYsua1Wk37W0WRoVYt_5ttmXFYN72zOnIoKgR6w0giovK_ktmZJ4R7Yq8qoN1', alt: 'Striped storybook cup', tiles: ['P', 'C', 'U', 'M'] }
+        { target: 'SUN', speak: 'sun, s, u, n', img: 'images/sun.svg', alt: 'Smiling golden sun', tiles: ['U', 'S', 'N', 'A'] },
+        { target: 'CUP', speak: 'cup, c, u, p', img: 'images/cup.svg', alt: 'Striped storybook cup', tiles: ['P', 'C', 'U', 'M'] }
       ];
       let wordIdx = 0;
       let typed = [];
@@ -340,7 +340,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('clear-tiles-btn').addEventListener('click', resetSlots);
 
+      let stepDone = false;
       document.getElementById('next-word-btn').addEventListener('click', () => {
+        if (stepDone) {
+          window.location.href = 'say_good_morning.html';
+          return;
+        }
         if (wordIdx === 0) {
           document.getElementById('spell-prog-2').classList.remove('bg-light-surface-container-high');
           document.getElementById('spell-prog-2').classList.add('bg-light-primary');
@@ -351,7 +356,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           feedbackBox.classList.add('bg-success-container/40');
           feedbackIcon.textContent = 'star';
           feedbackText.textContent = 'Great spelling! Both Sun and Cup are complete.';
-          document.getElementById('next-word-label').textContent = 'Step complete!';
+          document.getElementById('next-word-label').textContent = 'Next: Say "Good morning"';
+          stepDone = true;
         }
       });
     })();

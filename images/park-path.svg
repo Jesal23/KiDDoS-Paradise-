@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peaceful sunny park path with a wooden bench under a leafy tree">
+  <rect width="800" height="500" fill="#BFE6F2"/>
+  <circle cx="660" cy="90" r="50" fill="#FFD66B"/>
+  <ellipse cx="180" cy="90" rx="70" ry="22" fill="#fff" opacity=".9"/><ellipse cx="220" cy="75" rx="50" ry="20" fill="#fff" opacity=".9"/>
+  <ellipse cx="400" cy="330" rx="520" ry="150" fill="#8FD18A"/>
+  <rect y="360" width="800" height="140" fill="#7BC47A"/>
+  <path d="M330 500c20-70 40-120 60-150h30c20 30 40 80 60 150z" fill="#E8CFA0"/>
+  <rect x="170" y="190" width="40" height="190" rx="10" fill="#7A4B27"/>
+  <circle cx="190" cy="150" r="95" fill="#3F9E52"/><circle cx="125" cy="195" r="62" fill="#4DB062"/><circle cx="255" cy="195" r="62" fill="#4DB062"/><circle cx="190" cy="105" r="55" fill="#58BC6C"/>
+  <g fill="#7A4B27"><rect x="520" y="300" width="170" height="14" rx="4"/><rect x="520" y="270" width="170" height="14" rx="4"/><rect x="530" y="314" width="14" height="50"/><rect x="666" y="314" width="14" height="50"/><rect x="525" y="260" width="12" height="54"/><rect x="673" y="260" width="12" height="54"/></g>
+  <g fill="#FF8FA3"><circle cx="90" cy="410" r="9"/><circle cx="260" cy="440" r="9"/><circle cx="600" cy="430" r="9"/><circle cx="720" cy="400" r="9"/></g>
+  <g fill="#FFD66B"><circle cx="90" cy="410" r="3.5"/><circle cx="260" cy="440" r="3.5"/><circle cx="600" cy="430" r="3.5"/><circle cx="720" cy="400" r="3.5"/></g>
+</svg>

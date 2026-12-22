@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="KiDDoS Paradise the learning bird">
+  <circle cx="200" cy="200" r="190" fill="#E3F4F2"/>
+  <ellipse cx="200" cy="352" rx="90" ry="10" fill="#B9DAD6"/>
+  <path d="M145 330l-10 20h30zM235 330l10 20h-30z" fill="#F2A33A"/>
+  <path d="M120 215c-40 10-60 50-45 90 30-10 50-30 60-60z" fill="#1F8A8F"/>
+  <path d="M280 215c40 10 60 50 45 90-30-10-50-30-60-60z" fill="#1F8A8F"/>
+  <ellipse cx="200" cy="255" rx="88" ry="85" fill="#2BB3B1"/>
+  <ellipse cx="200" cy="280" rx="55" ry="55" fill="#FFF4D6"/>
+  <path d="M185 100c-4-30 10-50 30-60-2 22 4 34 14 44 6-14 18-22 32-24-6 20-6 36 4 52z" fill="#E8553B"/>
+  <circle cx="200" cy="165" r="75" fill="#2BB3B1"/>
+  <circle cx="168" cy="155" r="22" fill="#fff"/><circle cx="232" cy="155" r="22" fill="#fff"/>
+  <circle cx="171" cy="158" r="11" fill="#1B2B33"/><circle cx="229" cy="158" r="11" fill="#1B2B33"/>
+  <circle cx="175" cy="153" r="4" fill="#fff"/><circle cx="233" cy="153" r="4" fill="#fff"/>
+  <path d="M178 185h44l-22 34z" fill="#F2A33A"/>
+  <path d="M190 190h20" stroke="#D88720" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="145" cy="190" rx="13" ry="8" fill="#F28B82" opacity=".65"/><ellipse cx="255" cy="190" rx="13" ry="8" fill="#F28B82" opacity=".65"/>
+</svg>

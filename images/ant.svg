@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Friendly brown ant">
+  <rect width="400" height="400" rx="40" fill="#FFF1E6"/>
+  <ellipse cx="200" cy="345" rx="130" ry="12" fill="#E9CDB8"/>
+  <g stroke="#5A3418" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M150 250l-40 70M200 255l-5 75M250 250l40 70M170 240l-70-30M230 240l70-30"/>
+    <path d="M85 150c-10-40-5-60 15-80M125 140c0-40 15-60 40-72"/>
+  </g>
+  <circle cx="100" cy="70" r="9" fill="#5A3418"/><circle cx="165" cy="68" r="9" fill="#5A3418"/>
+  <ellipse cx="305" cy="215" rx="70" ry="52" fill="#8B5230"/>
+  <ellipse cx="205" cy="215" rx="42" ry="38" fill="#9C5E36"/>
+  <circle cx="125" cy="180" r="62" fill="#A8693D"/>
+  <circle cx="105" cy="170" r="14" fill="#fff"/><circle cx="148" cy="170" r="14" fill="#fff"/>
+  <circle cx="108" cy="172" r="7" fill="#2A160A"/><circle cx="145" cy="172" r="7" fill="#2A160A"/>
+  <path d="M105 205q20 20 42 0" fill="none" stroke="#2A160A" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="92" cy="198" rx="10" ry="6" fill="#E88D72" opacity=".7"/><ellipse cx="160" cy="198" rx="10" ry="6" fill="#E88D72" opacity=".7"/>
+</svg>
