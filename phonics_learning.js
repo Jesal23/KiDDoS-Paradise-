@@ -273,19 +273,29 @@
     const adventures = read('kiddos-phonics-adventures-v1', { completed: [] });
     const adventureCount = Array.isArray(adventures?.completed) ? adventures.completed.length : 0;
     const stories = read(STORY_KEY, []);
-    const storyCount = Array.isArray(stories) ? stories.length : 0;
+    const originalStories = read('kiddos-original-storybook-v1', []);
+    const storyCount = (Array.isArray(stories) ? stories.length : 0)
+      + (Array.isArray(originalStories) ? originalStories.length : 0);
+    const alphabet = read('kiddos-alphabet-adventure-v1', { completed: [] });
+    const alphabetCount = Array.isArray(alphabet?.completed)
+      ? alphabet.completed.reduce((total, round) => total + (Array.isArray(round)
+        ? new Set(round.filter((letter) => /^[a-z]$/.test(letter))).size
+        : 0), 0)
+      : 0;
     const report = {
       attempts: totalAttempts,
       adventures: adventureCount,
       missions: completedMissions.size,
       episodes: episodeCompletions,
-      stories: storyCount
+      stories: storyCount,
+      alphabet: alphabetCount
     };
     setText('#report-sound-tries', String(report.attempts));
     setText('#report-adventures', `${report.adventures} / 4`);
     setText('#report-missions', `${report.missions} / ${missions.length}`);
     setText('#report-episodes', String(report.episodes));
     setText('#report-stories', String(report.stories));
+    setText('#report-alphabet-activities', `${report.alphabet} / 520`);
     const practiced = sounds
       .filter((sound) => getStats(sound).attempts > 0)
       .sort((left, right) => {
