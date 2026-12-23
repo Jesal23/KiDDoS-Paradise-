@@ -169,13 +169,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[884px] max-w-md mx-auto bg-light-surface px-page-margin py-gutter-2xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Welcome Hero -->
-    <header class="flex flex-col items-center text-center gap-gutter-md pt-gutter-lg">
-      <img src="images/mascot-bird.svg" alt="KiDDoS Paradise mascot" class="w-24 h-24 rounded-full object-cover border-2 border-light-secondary-container">
+    <header data-profile-onboarding class="flex flex-col items-center text-center gap-gutter-md pt-gutter-lg">
+      <img data-learner-avatar src="images/mascot-bird.svg" alt="KiDDoS Paradise mascot" class="w-24 h-24 rounded-full object-cover border-2 border-light-secondary-container">
       <div class="flex flex-col gap-gutter-xs">
         <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Early Learners to Advanced</span>
         <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">KiDDoS Paradise</h1>
+        <p data-learner-name data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Let’s get learning!</p>
         <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Learn phonics, spelling, writing, listening, and speaking English slowly and gradually.</p>
       </div>
+
+      <button type="button" data-profile-edit class="inline-flex items-center justify-center gap-gutter-sm min-h-10 px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+        <span>Edit learner name &amp; photo</span>
+      </button>
 
       <a href="learning_home_map.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg w-full transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
@@ -351,4 +357,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
 
+  <script src="learner_profile.js" defer></script>
 </body></html>

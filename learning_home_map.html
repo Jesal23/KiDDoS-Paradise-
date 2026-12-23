@@ -169,13 +169,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Top Streak & Level Header -->
-    <header class="px-page-margin pt-gutter-2xl pb-gutter-lg flex flex-col gap-gutter-lg">
+    <header data-profile-onboarding class="px-page-margin pt-gutter-2xl pb-gutter-lg flex flex-col gap-gutter-lg">
       <div class="flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <img src="images/mascot-bird.svg" alt="KiDDoS Paradise the learning bird" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <img data-learner-avatar src="images/mascot-bird.svg" alt="Learner profile photo" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
           <div class="flex flex-col">
             <span id="stage-subtitle" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Stage 1 · Early Learners</span>
-            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Hi, Maya!</h1>
+            <h1 id="learning-home-greeting" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Hi, Reader!</h1>
           </div>
         </div>
 
@@ -184,6 +184,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Day 4</span>
         </div>
       </div>
+
+      <button type="button" data-profile-edit class="self-start inline-flex items-center gap-gutter-sm min-h-10 px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+        <span>Edit learner profile</span>
+      </button>
 
       <!-- Stage Switcher (Early to Advanced) -->
       <div role="group" aria-label="Learning stage" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container border border-light-outline-variant">
@@ -600,5 +605,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
 
+  <script src="learner_profile.js" defer></script>
 
 </body></html>

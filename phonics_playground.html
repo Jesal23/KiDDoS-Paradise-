@@ -121,8 +121,9 @@
   <div class="page">
     <div class="topbar">
       <a class="back" href="learning_home_map.html" aria-label="Back to learning home">← <span>Learning home</span></a>
-      <div class="brand"><img src="images/mascot-bird.svg" alt=""><span>KiDDoS Paradise</span></div>
+      <div class="brand"><img data-learner-avatar src="images/mascot-bird.svg" alt=""><span>KiDDoS Paradise</span></div>
     </div>
+    <button class="action quiet" data-profile-edit type="button" style="margin:-12px 0 16px">Edit learner name &amp; photo</button>
 
     <header class="hero">
       <div class="eyebrow">Little steps, big reading</div>
@@ -461,5 +462,6 @@
       document.getElementById('say-created-story').addEventListener('click', () => speak(document.getElementById('created-story').textContent));
     })();
   </script>
+  <script src="learner_profile.js" defer></script>
 </body>
 </html>
