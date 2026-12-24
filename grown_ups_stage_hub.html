@@ -1,0 +1,1115 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiDDoS Paradise — Grown-ups &amp; Stage Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F7A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E2',
+        'on-success-container': '#0B3B22',
+        'light-primary': '#A93119',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CB492F',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#835500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAE2C',
+        'light-on-secondary-container': '#6B4500',
+        'light-tertiary': '#006578',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#008098',
+        'light-on-tertiary-container': '#F9FDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251816',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EDD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E5',
+        'light-surface-container-high': '#FBE3DE',
+        'light-surface-container-highest': '#F6DDD8',
+        'light-on-surface': '#251816',
+        'light-surface-variant': '#FEDBD4',
+        'light-on-surface-variant': '#59413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB8',
+        'light-inverse-surface': '#3C2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000'
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-2xl pb-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img data-learner-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrCXmjE2ZSYh8iI6mA3yrVkyVswX-dYIZjVbS3ImiaCouwZbcJUR2R707tyyCXEb1DIosNu4_p6MlDy029o4kiM4DR-pcXCgu9rC6PTWJ69dhqzRul3HbRMBQwTYca44cXY-l0ft_0NDt4hy7bL_dwTG-Y0ZEaItv0NbS4K7-Jst2mfViZSvF58VLaD03XzRHVqmlGyc5ShFMs3BWqJzMhTWYtAnpaHjvZkuhSEB3C0lQAghPuwO" alt="Learner profile photo" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Parent &amp; Child Controls</span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Grown-ups</h1>
+          </div>
+        </div>
+
+        <span data-kid-day data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">
+          Day 1
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="grownups" class="px-page-margin flex-1 flex flex-col gap-gutter-xl">
+
+      <!-- Kids Mode Gate (Shown when in Kids Mode) -->
+      <section data-kids-only class="rounded-xl bg-light-surface-container-lowest border border-light-primary p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">lock</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Grown-ups Area</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">You are currently in <strong>Kids Mode</strong>. Unlock <strong>Parents Mode</strong> to view each child&#39;s Day reached, Time Spent, Kid Profiles, and Stage controls.</p>
+        </div>
+        <button type="button" onclick="window.kiddosOpenParentGate &amp;&amp; window.kiddosOpenParentGate()" class="w-full min-h-12 px-gutter-xl rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container inline-flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock_open</span>
+          <span>Unlock Parents Mode</span>
+        </button>
+        <a href="../learning-home-map/LearningHomeMap.html" class="font-label text-label-md text-light-tertiary underline">Back to Kids Learning Map</a>
+      </section>
+
+      <!-- Parents Mode Content -->
+      <div data-parents-only class="flex flex-col gap-gutter-xl">
+
+        <!-- 1. Kid Profiles, Day Reached & Time Spent -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">1. Kids, Day &amp; Time Spent</h2>
+            <button type="button" data-profile-add class="inline-flex items-center gap-gutter-xs min-h-9 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+              <span>Add kid</span>
+            </button>
+          </div>
+
+          <!-- Active Kid Live Summary -->
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg grid grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Day reached</span>
+              <span data-kid-day class="font-headline text-headline-sm text-light-primary tabular-nums">Day 1</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Time today</span>
+              <span data-kid-time-today class="font-headline text-headline-sm text-light-tertiary tabular-nums">0s</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Total time</span>
+              <span data-kid-time-total class="font-headline text-headline-sm text-success tabular-nums">0s</span>
+            </div>
+          </div>
+
+          <!-- All Kid Profiles List -->
+          <div id="parent-kid-list" class="flex flex-col gap-gutter-sm"></div>
+
+          <button type="button" data-profile-edit class="self-start inline-flex items-center gap-gutter-sm min-h-10 px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+            <span>Edit active kid name &amp; photo</span>
+          </button>
+        </section>
+
+        <!-- 2. Choose learning stage -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">2. Choose learning stage</h2>
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <button type="button" data-stage-pick="early" aria-pressed="true" class="stage-pick-card rounded-lg bg-light-surface-container-lowest border border-light-primary p-gutter-lg flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Early Learners (Ages 4–6)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Letter sounds, finger tracing, and first 3-letter words.</span>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            </button>
+
+            <button type="button" data-stage-pick="growing" aria-pressed="false" class="stage-pick-card rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Growing Readers (Ages 7–9)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Blends, word building, short sentences, and story reading.</span>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-light-outline-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+
+            <button type="button" data-stage-pick="advanced" aria-pressed="false" class="stage-pick-card rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Advanced Stage (Ages 10+)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fluent speaking, tricky spelling patterns, and writing prompts.</span>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-light-outline-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Skill Progress Overview -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 data-learner-title data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">3. Learner progress</h2>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl grid grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">Sound tries</span>
+              <span id="report-sound-tries" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Adventures finished</span>
+              <span id="report-adventures" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 4</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Real-world sound hunts</span>
+              <span id="report-missions" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 3</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary">Cartoon sound quests</span>
+              <span id="report-episodes" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Stories read</span>
+              <span id="report-stories" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Alphabet activities</span>
+              <span id="report-alphabet-activities" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 520</span>
+            </div>
+          </div>
+          <div class="rounded-lg bg-light-tertiary/10 border border-light-tertiary/30 p-gutter-lg">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">A helpful next step</h3>
+            <p id="report-next-step" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Practice a few sounds to start a gentle progress snapshot.</p>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">These counts stay on this device. Sound tries are practice activity, not a reading score.</p>
+        </section>
+
+        <!-- 4. Stage certificates -->
+        <section id="certificates-panel" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">4. Stage certificates</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Celebrate skills your child can show confidently. A grown-up can check off each milestone; the certificate unlocks when all four are complete.</p>
+          <div id="certificate-stage-list" class="grid grid-cols-1 gap-gutter-sm"></div>
+          <div id="certificate-preview" hidden class="rounded-lg bg-light-secondary-container/25 border border-light-secondary-container p-gutter-xl text-center" aria-live="polite">
+            <span class="material-symbols-outlined text-[36px] text-light-secondary" aria-hidden="true">workspace_premium</span>
+            <h3 id="certificate-heading" class="font-headline text-headline-md text-light-on-surface">A certificate for a super learner!</h3>
+            <p id="certificate-copy" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm"></p>
+            <div class="grid grid-cols-1 gap-gutter-sm mt-gutter-lg">
+              <button type="button" id="download-certificate" class="min-h-12 px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">Download certificate (SVG)</button>
+              <button type="button" id="print-certificate" class="min-h-12 px-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Print or save as PDF</button>
+            </div>
+          </div>
+          <p id="certificate-status" class="font-body text-body-sm text-light-on-surface-variant" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- 5. Voice & daily pace -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">5. Voice &amp; daily pace</h2>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Extra-slow voice mode</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pronounces every syllable slowly and clearly.</span>
+              </div>
+              <button type="button" id="slow-voice-toggle" role="switch" aria-checked="true" aria-label="Toggle extra-slow voice mode" class="w-12 h-7 rounded-full bg-light-tertiary p-1 flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="w-5 h-5 rounded-full bg-light-on-tertiary"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Daily goal</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Gentle 4-step path per day.</span>
+              </div>
+              <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md tabular-nums">10 min / day</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto px-page-margin py-gutter-sm grid grid-cols-3 gap-gutter-sm">
+        <a href="../learning-home-map/LearningHomeMap.html" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-on-surface-variant hover:text-light-on-surface gap-gutter-xs">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">route</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Path</span>
+        </a>
+        <a href="../speak-good-morning/SpeakGoodMorning.html" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-on-surface-variant hover:text-light-on-surface gap-gutter-xs">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+        </a>
+        <a href="../grownups-hub/GrownupsHub.html" aria-current="page" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-primary gap-gutter-xs">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">family_restroom</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Grown-ups</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const stageCards = document.querySelectorAll('.stage-pick-card');
+      stageCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          stageCards.forEach((c) => {
+            const isSelected = c === card;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            const icon = c.querySelector('.material-symbols-outlined');
+            if (isSelected) {
+              c.classList.remove('bg-light-surface-container-low', 'border-light-outline-variant');
+              c.classList.add('bg-light-surface-container-lowest', 'border-light-primary');
+              if (icon) {
+                icon.textContent = 'check_circle';
+                icon.classList.remove('text-light-outline-variant');
+                icon.classList.add('text-light-primary');
+                icon.style.fontVariationSettings = "'FILL' 1";
+              }
+            } else {
+              c.classList.remove('bg-light-surface-container-lowest', 'border-light-primary');
+              c.classList.add('bg-light-surface-container-low', 'border-light-outline-variant');
+              if (icon) {
+                icon.textContent = 'radio_button_unchecked';
+                icon.classList.remove('text-light-primary');
+                icon.classList.add('text-light-outline-variant');
+                icon.style.fontVariationSettings = "'FILL' 0";
+              }
+            }
+          });
+        });
+      });
+
+      const slowToggle = document.getElementById('slow-voice-toggle');
+      if (slowToggle) {
+        slowToggle.addEventListener('click', () => {
+          const checked = slowToggle.getAttribute('aria-checked') === 'true';
+          slowToggle.setAttribute('aria-checked', checked ? 'false' : 'true');
+          if (checked) {
+            slowToggle.classList.remove('bg-light-tertiary', 'justify-end');
+            slowToggle.classList.add('bg-light-outline-variant', 'justify-start');
+          } else {
+            slowToggle.classList.remove('bg-light-outline-variant', 'justify-start');
+            slowToggle.classList.add('bg-light-tertiary', 'justify-end');
+          }
+        });
+      }
+    })();
+  </script>
+
+  
+  
+
+
+<script id="kiddos-app-shell" data-stitch-original-script="7a43a955ebb75bd5===images/pipkin_mascot.jpg">
+(() => {
+  const PROFILE_KEY = 'kiddos-learner-profile-v1';
+  const PROFILES_KEY = 'kiddos-profiles-v2';
+  const ACTIVE_KID_KEY = 'kiddos-active-kid-v2';
+  const MODE_KEY = 'kiddos-app-mode-v1';
+  const STAGE_KEY = 'kiddos-selected-stage-v1';
+  const CERTIFICATE_KEY = 'kiddos-stage-milestones-v1';
+  const inScreens = window.location.pathname.includes('/screens/');
+  const prefix = inScreens ? '../' : 'screens/';
+  const rootPrefix = inScreens ? '../../' : './';
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrCXmjE2ZSYh8iI6mA3yrVkyVswX-dYIZjVbS3ImiaCouwZbcJUR2R707tyyCXEb1DIosNu4_p6MlDy029o4kiM4DR-pcXCgu9rC6PTWJ69dhqzRul3HbRMBQwTYca44cXY-l0ft_0NDt4hy7bL_dwTG-Y0ZEaItv0NbS4K7-Jst2mfViZSvF58VLaD03XzRHVqmlGyc5ShFMs3BWqJzMhTWYtAnpaHjvZkuhSEB3C0lQAghPuwO';
+
+  const stages = {
+    early: {
+      title: 'Early Learners',
+      age: 'Ages 4–6',
+      milestones: [
+        { id: 'hear-match', label: 'Hears and matches letter sounds', lesson: 'Hear & Match /a/', href: prefix + 'phonics-hear-match/PhonicsHearMatch.html' },
+        { id: 'trace-say', label: 'Traces and says letter sounds', lesson: 'Trace & Say B, M, S', href: prefix + 'trace-and-say/TraceAndSay.html' },
+        { id: 'spell-words', label: 'Builds and reads simple words', lesson: 'Spell Sun & Cup', href: prefix + 'spell-sun-cup/SpellSunCup.html' },
+        { id: 'speak-greeting', label: 'Reads and says a short phrase', lesson: 'Say “Good morning”', href: prefix + 'speak-good-morning/SpeakGoodMorning.html' }
+      ]
+    },
+    growing: {
+      title: 'Growing Readers',
+      age: 'Ages 7–9',
+      milestones: [
+        { id: 'blend-segment', label: 'Blends and separates sounds in words', lesson: 'Blending & Segmenting Lab', href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html' },
+        { id: 'read-build', label: 'Builds words and reads a short sentence', lesson: 'Build & Read', href: prefix + 'growing-sentence-builder/GrowingSentenceBuilder.html' },
+        { id: 'blends-digraphs', label: 'Reads common blends and digraphs', lesson: 'Blends & Digraphs', href: prefix + 'phonics-blends-digraphs/PhonicsBlendsDigraphs.html' },
+        { id: 'long-vowels', label: 'Recognizes long-vowel spelling patterns', lesson: 'Magic E & Diphthongs', href: prefix + 'phonics-magic-e-diphthongs/PhonicsMagicEDiphthongs.html' }
+      ]
+    },
+    advanced: {
+      title: 'Advanced Fluency',
+      age: 'Ages 10+',
+      milestones: [
+        { id: 'sound-groups', label: 'Recognizes a range of phonics sounds', lesson: '42 Phonics Sounds', href: prefix + 'phonics-42-sounds/Phonics42Sounds.html' },
+        { id: 'spelling-rules', label: 'Applies spelling patterns and rules', lesson: 'Soft/Hard C & G', href: prefix + 'phonics-spelling-rules/PhonicsSpellingRules.html' },
+        { id: 'heart-words', label: 'Reads and spells high-frequency words', lesson: 'Sight & Heart Words', href: prefix + 'sight-words-deck/SightWordsDeck.html' },
+        { id: 'story-dialogue', label: 'Reads a story and practices dialogue', lesson: 'Story & Dialogue', href: prefix + 'advanced-story-speak/AdvancedStorySpeak.html' }
+      ]
+    }
+  };
+
+  const todayKey = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
+  const safeRead = (key, fallback) => {
+    try {
+      const value = localStorage.getItem(key);
+      return value ? JSON.parse(value) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  };
+
+  const safeWrite = (key, value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
+
+  const formatDuration = (totalSec) => {
+    const s = Math.max(0, Math.floor(totalSec || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    if (hrs > 0) return `${hrs}h ${String(mins).padStart(2, '0')}m`;
+    if (mins > 0) return `${mins}m ${String(secs).padStart(2, '0')}s`;
+    return `${secs}s`;
+  };
+
+  // --- Multi-Kid Profiles + Dynamic Day & Time Tracking ---
+  let profiles = safeRead(PROFILES_KEY, null);
+  if (!Array.isArray(profiles) || profiles.length === 0) {
+    const legacy = safeRead(PROFILE_KEY, null);
+    const firstKid = {
+      id: 'kid-1',
+      name: legacy && typeof legacy.name === 'string' && legacy.name.trim() ? legacy.name.trim().slice(0, 30) : 'Reader',
+      photo: legacy && typeof legacy.photo === 'string' ? legacy.photo : '',
+      activeDays: [todayKey()],
+      totalSeconds: 0,
+      dailySeconds: { [todayKey()]: 0 },
+      stars: 0
+    };
+    profiles = [firstKid];
+    safeWrite(PROFILES_KEY, profiles);
+    safeWrite(ACTIVE_KID_KEY, firstKid.id);
+  }
+
+  let activeKidId = safeRead(ACTIVE_KID_KEY, profiles[0].id);
+  const getActiveKid = () => profiles.find((k) => k.id === activeKidId) || profiles[0];
+
+  const ensureTodayForKid = (kid) => {
+    const t = todayKey();
+    if (!Array.isArray(kid.activeDays)) kid.activeDays = [t];
+    if (!kid.activeDays.includes(t)) kid.activeDays.push(t);
+    if (!kid.dailySeconds || typeof kid.dailySeconds !== 'object') kid.dailySeconds = {};
+    if (typeof kid.dailySeconds[t] !== 'number') kid.dailySeconds[t] = 0;
+    if (typeof kid.totalSeconds !== 'number') kid.totalSeconds = 0;
+    if (typeof kid.stars !== 'number') kid.stars = 0;
+  };
+
+  ensureTodayForKid(getActiveKid());
+  safeWrite(PROFILES_KEY, profiles);
+
+  // Sync legacy key for compatibility
+  const syncLegacyProfile = () => {
+    const kid = getActiveKid();
+    safeWrite(PROFILE_KEY, { name: kid.name, photo: kid.photo });
+  };
+  syncLegacyProfile();
+
+  let appMode = safeRead(MODE_KEY, 'kids');
+  if (appMode !== 'kids' && appMode !== 'parents') appMode = 'kids';
+
+  let refreshCertificate = () => {};
+
+  const updateDayAndTimeUI = () => {
+    const kid = getActiveKid();
+    ensureTodayForKid(kid);
+    const t = todayKey();
+    const dayNum = Math.max(1, kid.activeDays.length);
+    const todaySecs = kid.dailySeconds[t] || 0;
+    const totalSecs = kid.totalSeconds || 0;
+
+    document.querySelectorAll('[data-kid-day]').forEach((el) => {
+      el.textContent = `Day ${dayNum}`;
+    });
+    document.querySelectorAll('[data-kid-time-today]').forEach((el) => {
+      el.textContent = formatDuration(todaySecs);
+    });
+    document.querySelectorAll('[data-kid-time-total]').forEach((el) => {
+      el.textContent = formatDuration(totalSecs);
+    });
+    document.querySelectorAll('[data-kid-stars]').forEach((el) => {
+      el.textContent = String(kid.stars || 0);
+    });
+  };
+
+  const applyModeUI = () => {
+    document.documentElement.setAttribute('data-app-mode', appMode);
+    document.querySelectorAll('[data-parents-only]').forEach((el) => {
+      el.hidden = appMode !== 'parents';
+    });
+    document.querySelectorAll('[data-kids-only]').forEach((el) => {
+      el.hidden = appMode !== 'kids';
+    });
+    const modeLabel = document.getElementById('kiddos-mode-label');
+    const modeBtn = document.getElementById('kiddos-mode-switch-btn');
+    if (modeLabel) {
+      modeLabel.textContent = appMode === 'parents' ? 'Parents Mode' : 'Kids Mode';
+    }
+    if (modeBtn) {
+      modeBtn.innerHTML = appMode === 'parents'
+        ? '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">child_care</span><span>Switch to Kids</span>'
+        : '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span><span>Parents</span>';
+      modeBtn.className = appMode === 'parents'
+        ? 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary text-xs font-semibold cursor-pointer'
+        : 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant text-xs font-semibold cursor-pointer';
+    }
+  };
+
+  const setProfileDisplay = () => {
+    const kid = getActiveKid();
+    const name = kid?.name || 'Reader';
+    document.querySelectorAll('[data-learner-avatar]').forEach((image) => {
+      image.src = kid?.photo || DEFAULT_AVATAR;
+      image.alt = kid?.photo ? `${name}'s profile photo` : 'KiDDoS Paradise learning bird';
+      image.onerror = () => { image.src = DEFAULT_AVATAR; };
+    });
+    document.querySelectorAll('[data-learner-name]').forEach((el) => { el.textContent = name; });
+    document.querySelectorAll('[data-learner-title]').forEach((el) => { el.textContent = `3. ${name}’s learning progress`; });
+    const greeting = document.querySelector('#learning-home-greeting');
+    if (greeting) greeting.textContent = `Hi, ${name}!`;
+    updateDayAndTimeUI();
+    refreshCertificate();
+    renderParentKidList();
+  };
+
+  // --- Live Time Spent Ticker (tracks active seconds per kid) ---
+  let tickCounter = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const kid = getActiveKid();
+    ensureTodayForKid(kid);
+    const t = todayKey();
+    kid.totalSeconds += 1;
+    kid.dailySeconds[t] = (kid.dailySeconds[t] || 0) + 1;
+    tickCounter += 1;
+    if (tickCounter % 5 === 0) {
+      safeWrite(PROFILES_KEY, profiles);
+    }
+    updateDayAndTimeUI();
+  }, 1000);
+
+  const flushTime = () => {
+    safeWrite(PROFILES_KEY, profiles);
+  };
+  window.addEventListener('visibilitychange', () => { if (document.hidden) flushTime(); });
+  window.addEventListener('beforeunload', flushTime);
+
+  // --- Inject Styles for Mode Bar, Smart Nav, Parent Gate & Candy-Crush Reward Popup ---
+  const globalStyle = document.createElement('style');
+  globalStyle.textContent = `
+    #kiddos-smart-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: #FFF8F6; border-bottom: 1px solid #E0BFB8;
+      padding: 8px 14px; font-family: Outfit, sans-serif;
+    }
+    #kiddos-smart-bar-inner {
+      max-width: 448px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .kiddos-nav-strip {
+      max-width: 448px; margin: 6px auto 0;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    }
+    .kiddos-nav-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 9999px;
+      background: #FFFFFF; border: 1px solid #E0BFB8;
+      color: #251816; font-size: 12px; font-weight: 600;
+      text-decoration: none; white-space: nowrap;
+    }
+    .kiddos-nav-pill:hover { background: #FFF0EE; }
+    .kiddos-nav-pill.active { background: #A93119; color: #FFFFFF; border-color: #A93119; }
+    #learner-profile-dialog, #kiddos-parent-gate-dialog {
+      width: min(92vw, 440px); max-height: 90vh; overflow-y: auto;
+      padding: 0; border: 1px solid #E0BFB8; border-radius: 20px;
+      color: #251816; background: #FFF8F6; font: 16px/1.5 Outfit, sans-serif;
+    }
+    #learner-profile-dialog::backdrop, #kiddos-parent-gate-dialog::backdrop {
+      background: rgb(37 24 22 / 52%);
+    }
+    .learner-dialog-inner { display: grid; gap: 14px; padding: 22px; }
+    .learner-dialog-inner h2 { margin: 0; font: 700 24px/1.2 "Bricolage Grotesque", sans-serif; }
+    .learner-dialog-inner p { margin: 0; color: #59413C; }
+    .learner-dialog-inner label { display: grid; gap: 6px; font-weight: 600; }
+    .learner-dialog-inner input[type="text"], .learner-dialog-inner input[type="number"], .learner-dialog-inner input[type="file"] {
+      width: 100%; min-height: 44px; padding: 10px; border: 1px solid #8C716B;
+      border-radius: 10px; background: white; color: #251816; font: inherit;
+    }
+    .learner-profile-preview { width: 76px; height: 76px; border: 1px solid #E0BFB8; border-radius: 50%; object-fit: cover; background: white; }
+    .learner-profile-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .learner-profile-actions button {
+      min-height: 44px; flex: 1 1 120px; padding: 10px 14px;
+      border: 1px solid #A93119; border-radius: 10px;
+      background: #A93119; color: white; font: 600 15px Outfit, sans-serif; cursor: pointer;
+    }
+    .learner-profile-actions button[type="button"] { border-color: #E0BFB8; background: white; color: #251816; }
+    #kiddos-reward-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: rgba(37, 24, 22, 0.58);
+      opacity: 0; pointer-events: none; transition: opacity 180ms ease-out;
+    }
+    #kiddos-reward-overlay.open { opacity: 1; pointer-events: auto; }
+    .kiddos-reward-card {
+      width: min(92vw, 360px); background: #FFF8F6; border: 2px solid #FEAE2C;
+      border-radius: 24px; padding: 26px 22px; text-align: center;
+      font-family: Outfit, sans-serif; color: #251816;
+      transform: scale(0.86); transition: transform 240ms cubic-bezier(0.2, 1.25, 0.4, 1);
+    }
+    #kiddos-reward-overlay.open .kiddos-reward-card { transform: scale(1); }
+    .kiddos-stars-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+    .kiddos-star-pop { font-size: 38px; color: #FEAE2C; animation: kiddosBounce 0.6s ease infinite alternate; }
+    .kiddos-star-pop:nth-child(2) { font-size: 46px; animation-delay: 0.12s; }
+    .kiddos-star-pop:nth-child(3) { animation-delay: 0.24s; }
+    @keyframes kiddosBounce { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+    [hidden] { display: none !important; }
+  `;
+  document.head.append(globalStyle);
+
+  // --- Inject Smart Top Bar (Mode Switcher + Dynamic Kid Day + Smart Nav Links) ---
+  const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const navItems = [
+    { href: rootPrefix + 'index.html', label: 'Home', icon: 'home', match: 'index.html' },
+    { href: prefix + 'learning-home-map/LearningHomeMap.html', label: 'Map', icon: 'route', match: 'learninghomemap.html' },
+    { href: prefix + 'phonics-42-sounds/Phonics42Sounds.html', label: '42 Sounds', icon: 'graphic_eq', match: 'phonics42sounds.html' },
+    { href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html', label: 'Blend Lab', icon: 'join_inner', match: 'phonicsblendinglab.html' },
+    { href: prefix + 'sight-words-deck/SightWordsDeck.html', label: 'Sight Words', icon: 'style', match: 'sightwordsdeck.html' },
+    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents', icon: 'family_restroom', match: 'grownupshub.html' }
+  ];
+
+  const smartBar = document.createElement('div');
+  smartBar.id = 'kiddos-smart-bar';
+  smartBar.innerHTML = `
+    <div id="kiddos-smart-bar-inner">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span data-learner-name style="font-weight:700;font-size:14px;color:#251816;">Reader</span>
+        <span data-kid-day style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#FEAE2C;color:#6B4500;">Day 1</span>
+        <span id="kiddos-mode-label" style="font-size:11px;font-weight:600;color:#59413C;">Kids Mode</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" id="kiddos-mode-switch-btn"></button>
+      </div>
+    </div>
+    <nav class="kiddos-nav-strip" aria-label="Smart quick navigation">
+      ${navItems.map((item) => {
+        const isActive = currentFile === (item.match || item.href).toLowerCase();
+        return `<a href="${item.href}" class="kiddos-nav-pill ${isActive ? 'active' : ''}">
+          <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">${item.icon}</span>
+          <span>${item.label}</span>
+        </a>`;
+      }).join('')}
+    </nav>
+  `;
+  document.body.prepend(smartBar);
+
+  // --- Parent Gate Dialog (Grown-up Check to enter Parents Mode) ---
+  const gateDialog = document.createElement('dialog');
+  gateDialog.id = 'kiddos-parent-gate-dialog';
+  let gateA = 4, gateB = 3;
+  gateDialog.innerHTML = `
+    <form class="learner-dialog-inner" id="kiddos-parent-gate-form">
+      <div>
+        <p style="color:#A93119;font-weight:700;font-size:13px;">Grown-up Verification</p>
+        <h2>Switch to Parents Mode</h2>
+        <p>Quick check so kids stay in their learning space. Solve this to open Parent controls &amp; Day/Time reports.</p>
+      </div>
+      <label for="kiddos-gate-answer" id="kiddos-gate-question">What is 4 + 3?
+        <input id="kiddos-gate-answer" type="number" inputmode="numeric" required placeholder="Enter answer">
+      </label>
+      <p id="kiddos-gate-error" style="color:#BA1A1A;font-size:13px;min-height:18px;"></p>
+      <div class="learner-profile-actions">
+        <button type="submit">Unlock Parents Mode</button>
+        <button type="button" id="kiddos-gate-cancel">Stay in Kids Mode</button>
+      </div>
+    </form>
+  `;
+  document.body.append(gateDialog);
+
+  const openParentGate = () => {
+    gateA = Math.floor(Math.random() * 6) + 3;
+    gateB = Math.floor(Math.random() * 5) + 2;
+    gateDialog.querySelector('#kiddos-gate-question').firstChild.textContent = `What is ${gateA} + ${gateB}? `;
+    gateDialog.querySelector('#kiddos-gate-answer').value = '';
+    gateDialog.querySelector('#kiddos-gate-error').textContent = '';
+    gateDialog.showModal();
+  };
+
+  window.kiddosOpenParentGate = openParentGate;
+
+  gateDialog.querySelector('#kiddos-gate-cancel').addEventListener('click', () => gateDialog.close());
+  gateDialog.querySelector('#kiddos-parent-gate-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = parseInt(gateDialog.querySelector('#kiddos-gate-answer').value, 10);
+    if (val === gateA + gateB) {
+      appMode = 'parents';
+      safeWrite(MODE_KEY, appMode);
+      applyModeUI();
+      gateDialog.close();
+    } else {
+      gateDialog.querySelector('#kiddos-gate-error').textContent = 'Not quite—try adding the two numbers.';
+    }
+  });
+
+  document.getElementById('kiddos-mode-switch-btn').addEventListener('click', () => {
+    if (appMode === 'parents') {
+      appMode = 'kids';
+      safeWrite(MODE_KEY, appMode);
+      applyModeUI();
+    } else {
+      openParentGate();
+    }
+  });
+
+  // --- Candy-Crush-Style Reward Celebration Popup ---
+  const rewardPhrases = [
+    'Yeah, you nailed it!',
+    'Fantastic!',
+    'Smart!',
+    'Superstar!',
+    'Awesome job!',
+    'You did it!'
+  ];
+  const rewardOverlay = document.createElement('div');
+  rewardOverlay.id = 'kiddos-reward-overlay';
+  rewardOverlay.setAttribute('role', 'dialog');
+  rewardOverlay.setAttribute('aria-modal', 'true');
+  rewardOverlay.innerHTML = `
+    <div class="kiddos-reward-card">
+      <div class="kiddos-stars-row" aria-hidden="true">
+        <span class="material-symbols-outlined kiddos-star-pop" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined kiddos-star-pop" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined kiddos-star-pop" style="font-variation-settings:'FILL' 1;">star</span>
+      </div>
+      <h2 id="kiddos-reward-title" style="margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;line-height:1.15;color:#A93119;">Yeah, you nailed it!</h2>
+      <p id="kiddos-reward-sub" style="margin:0 0 18px;font-size:15px;color:#59413C;">You earned a star for your learning path!</p>
+      <button type="button" id="kiddos-reward-close" style="width:100%;min-height:48px;border:0;border-radius:14px;background:#1F7A4C;color:#FFFFFF;font-family:Outfit,sans-serif;font-size:16px;font-weight:700;cursor:pointer;">Keep Going!</button>
+    </div>
+  `;
+  document.body.append(rewardOverlay);
+
+  const playChime = () => {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.08);
+        osc.stop(ctx.currentTime + i * 0.08 + 0.26);
+      });
+    } catch (e) {}
+  };
+
+  window.kiddosCelebrate = (customTitle, customSub) => {
+    const kid = getActiveKid();
+    kid.stars = (kid.stars || 0) + 1;
+    safeWrite(PROFILES_KEY, profiles);
+    updateDayAndTimeUI();
+
+    const phrase = customTitle || rewardPhrases[Math.floor(Math.random() * rewardPhrases.length)];
+    document.getElementById('kiddos-reward-title').textContent = phrase;
+    document.getElementById('kiddos-reward-sub').textContent = customSub || `${kid.name} now has ${kid.stars} star${kid.stars === 1 ? '' : 's'}!`;
+    rewardOverlay.classList.add('open');
+    playChime();
+  };
+
+  document.getElementById('kiddos-reward-close').addEventListener('click', () => {
+    rewardOverlay.classList.remove('open');
+  });
+  rewardOverlay.addEventListener('click', (e) => {
+    if (e.target === rewardOverlay) rewardOverlay.classList.remove('open');
+  });
+
+  // --- Parent Kid Switcher & Add-Kid Renderer (for grown_ups_stage_hub.html) ---
+  function renderParentKidList() {
+    const container = document.getElementById('parent-kid-list');
+    if (!container) return;
+    container.innerHTML = '';
+    const t = todayKey();
+    profiles.forEach((kid) => {
+      ensureTodayForKid(kid);
+      const isCurrent = kid.id === getActiveKid().id;
+      const dayNum = Math.max(1, kid.activeDays.length);
+      const card = document.createElement('div');
+      card.className = `rounded-lg p-gutter-md border flex items-center justify-between gap-gutter-sm ${isCurrent ? 'bg-light-surface-container-lowest border-light-primary' : 'bg-light-surface-container-low border-light-outline-variant'}`;
+      card.innerHTML = `
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg text-light-on-surface">${kid.name} ${isCurrent ? '· Active' : ''}</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Day ${dayNum} · Today: ${formatDuration(kid.dailySeconds[t] || 0)} · Total: ${formatDuration(kid.totalSeconds || 0)}</span>
+        </div>
+        <button type="button" class="min-h-10 px-3 rounded-md text-xs font-semibold ${isCurrent ? 'bg-success-container text-on-success-container' : 'bg-light-primary text-light-on-primary'}">${isCurrent ? 'Selected' : 'Switch'}</button>
+      `;
+      card.querySelector('button').addEventListener('click', () => {
+        activeKidId = kid.id;
+        safeWrite(ACTIVE_KID_KEY, activeKidId);
+        syncLegacyProfile();
+        setProfileDisplay();
+      });
+      container.appendChild(card);
+    });
+  }
+
+  // --- Kid Profile Edit / Add Dialog ---
+  const dialog = document.createElement('dialog');
+  dialog.id = 'learner-profile-dialog';
+  dialog.setAttribute('aria-labelledby', 'learner-profile-heading');
+  dialog.innerHTML = `
+    <form class="learner-dialog-inner" id="learner-profile-form">
+      <div>
+        <p style="color:#A93119;font-weight:700;font-size:13px;">Kid Learning Profile</p>
+        <h2 id="learner-profile-heading">Set up kid profile</h2>
+        <p>Each kid gets their own Day counter, time spent tracker, and star rewards on this device.</p>
+      </div>
+      <label for="learner-profile-name">Kid's name
+        <input id="learner-profile-name" name="name" type="text" maxlength="30" autocomplete="given-name" required>
+      </label>
+      <div style="display:flex;align-items:center;gap:14px">
+        <img class="learner-profile-preview" id="learner-profile-preview" alt="Profile photo preview">
+        <label for="learner-profile-photo" style="flex:1">Profile photo (optional)
+          <input id="learner-profile-photo" name="photo" type="file" accept="image/*">
+        </label>
+      </div>
+      <button type="button" id="learner-profile-remove-photo" style="justify-self:start;min-height:40px;padding:6px 12px;border:1px solid #E0BFB8;border-radius:10px;background:white;color:#251816;font:600 14px Outfit,sans-serif">Use mascot bird</button>
+      <p id="learner-profile-message" role="status" aria-live="polite" style="min-height:20px;font-size:13px;"></p>
+      <div class="learner-profile-actions">
+        <button type="submit">Save profile</button>
+        <button type="button" id="learner-profile-cancel">Close</button>
+      </div>
+    </form>`;
+  document.body.append(dialog);
+
+  const nameInput = dialog.querySelector('#learner-profile-name');
+  const photoInput = dialog.querySelector('#learner-profile-photo');
+  const preview = dialog.querySelector('#learner-profile-preview');
+  const profileMessage = dialog.querySelector('#learner-profile-message');
+  let selectedPhoto;
+  let creatingNewKid = false;
+
+  const openDialog = (isNew = false) => {
+    creatingNewKid = isNew;
+    const kid = getActiveKid();
+    nameInput.value = isNew ? '' : (kid.name === 'Reader' ? '' : kid.name);
+    preview.src = isNew ? DEFAULT_AVATAR : (kid.photo || DEFAULT_AVATAR);
+    selectedPhoto = undefined;
+    photoInput.value = '';
+    profileMessage.textContent = '';
+    dialog.querySelector('#learner-profile-heading').textContent = isNew ? 'Add another kid' : 'Edit kid profile';
+    dialog.showModal();
+    nameInput.focus();
+  };
+
+  document.querySelectorAll('[data-profile-edit]').forEach((btn) => btn.addEventListener('click', () => openDialog(false)));
+  document.querySelectorAll('[data-profile-add]').forEach((btn) => btn.addEventListener('click', () => openDialog(true)));
+  dialog.querySelector('#learner-profile-cancel').addEventListener('click', () => dialog.close());
+
+  photoInput.addEventListener('change', () => {
+    const [file] = photoInput.files || [];
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) {
+      photoInput.value = '';
+      selectedPhoto = undefined;
+      profileMessage.textContent = 'Choose a JPEG, PNG, or WebP image under 8 MB.';
+      return;
+    }
+    const objectUrl = URL.createObjectURL(file);
+    preview.onload = () => URL.revokeObjectURL(objectUrl);
+    preview.src = objectUrl;
+    selectedPhoto = file;
+  });
+
+  dialog.querySelector('#learner-profile-remove-photo').addEventListener('click', () => {
+    selectedPhoto = null;
+    photoInput.value = '';
+    preview.src = DEFAULT_AVATAR;
+  });
+
+  const makeSmallPhoto = (file) => new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const side = Math.min(image.naturalWidth, image.naturalHeight);
+      const x = (image.naturalWidth - side) / 2;
+      const y = (image.naturalHeight - side) / 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 320;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, x, y, side, side, 0, 0, 320, 320);
+      resolve(canvas.toDataURL('image/jpeg', 0.78));
+    };
+    image.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('Could not read image.')); };
+    image.src = objectUrl;
+  });
+
+  dialog.querySelector('#learner-profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = nameInput.value.trim();
+    if (!name) return;
+    try {
+      const active = getActiveKid();
+      const photo = selectedPhoto instanceof File
+        ? await makeSmallPhoto(selectedPhoto)
+        : selectedPhoto === null ? '' : (creatingNewKid ? '' : active.photo || '');
+
+      if (creatingNewKid) {
+        const newKid = {
+          id: 'kid-' + Date.now(),
+          name,
+          photo,
+          activeDays: [todayKey()],
+          totalSeconds: 0,
+          dailySeconds: { [todayKey()]: 0 },
+          stars: 0
+        };
+        profiles.push(newKid);
+        activeKidId = newKid.id;
+        safeWrite(ACTIVE_KID_KEY, activeKidId);
+      } else {
+        active.name = name;
+        active.photo = photo;
+      }
+      safeWrite(PROFILES_KEY, profiles);
+      syncLegacyProfile();
+      setProfileDisplay();
+      dialog.close();
+    } catch (err) {
+      profileMessage.textContent = err.message || 'Could not save profile.';
+    }
+  });
+
+  // --- Stage & Certificates ---
+  const allowedStages = Object.keys(stages);
+  let selectedStage = safeRead(STAGE_KEY, 'early');
+  if (!allowedStages.includes(selectedStage)) selectedStage = 'early';
+
+  const rememberStage = (stage) => {
+    if (allowedStages.includes(stage)) {
+      selectedStage = stage;
+      safeWrite(STAGE_KEY, stage);
+    }
+  };
+  document.querySelectorAll('.stage-btn').forEach((btn) => btn.addEventListener('click', () => rememberStage(btn.dataset.stage)));
+  document.querySelectorAll('.stage-pick-card').forEach((btn) => btn.addEventListener('click', () => {
+    rememberStage(btn.dataset.stagePick);
+    renderCertificates();
+  }));
+
+  const certificateList = document.getElementById('certificate-stage-list');
+  const certificatePreview = document.getElementById('certificate-preview');
+  let certificates = safeRead(CERTIFICATE_KEY, {});
+  if (!certificates || typeof certificates !== 'object' || Array.isArray(certificates)) certificates = {};
+
+  const getCompleted = (stage) => {
+    const possible = Array.isArray(certificates[stage]) ? certificates[stage] : [];
+    return possible.filter((item) => stages[stage].milestones.some((m) => m.id === item));
+  };
+
+  const setCertificateStatus = (msg) => {
+    const el = document.getElementById('certificate-status');
+    if (el) el.textContent = msg;
+  };
+
+  refreshCertificate = () => {
+    if (!certificatePreview || !certificateList) return;
+    const stage = stages[selectedStage];
+    const completed = getCompleted(selectedStage);
+    const ready = completed.length === stage.milestones.length;
+    certificatePreview.hidden = !ready;
+    const name = getActiveKid()?.name || 'Reader';
+    if (ready) {
+      document.getElementById('certificate-heading').textContent = `A certificate for ${name}!`;
+      document.getElementById('certificate-copy').textContent = `For completing the ${stage.title} stage (${stage.age}). Awarded ${new Date().toLocaleDateString()}.`;
+      setCertificateStatus(`${name} has completed all ${stage.milestones.length} ${stage.title} milestones.`);
+    } else {
+      setCertificateStatus(`${completed.length} of ${stage.milestones.length} ${stage.title} milestones complete.`);
+    }
+  };
+
+  const renderCertificates = () => {
+    if (!certificateList) return;
+    const stage = stages[selectedStage];
+    const completed = getCompleted(selectedStage);
+    const card = document.createElement('article');
+    card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm';
+    const title = document.createElement('h3');
+    title.className = 'font-headline text-headline-sm text-light-on-surface';
+    title.textContent = `${stage.title} · ${stage.age}`;
+    card.append(title);
+
+    stage.milestones.forEach((milestone) => {
+      const row = document.createElement('label');
+      row.className = 'flex items-start gap-gutter-sm py-gutter-xs';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = completed.includes(milestone.id);
+      checkbox.addEventListener('change', () => {
+        const next = new Set(getCompleted(selectedStage));
+        if (checkbox.checked) next.add(milestone.id);
+        else next.delete(milestone.id);
+        certificates[selectedStage] = [...next];
+        safeWrite(CERTIFICATE_KEY, certificates);
+        refreshCertificate();
+        if (checkbox.checked && next.size === stage.milestones.length) {
+          window.kiddosCelebrate('Certificate Unlocked!', `${getActiveKid().name} finished all ${stage.title} milestones!`);
+        }
+      });
+      const label = document.createElement('span');
+      label.className = 'font-body text-body-sm text-light-on-surface';
+      label.textContent = milestone.label;
+      const link = document.createElement('a');
+      link.className = 'font-body text-body-sm text-light-primary underline';
+      link.href = milestone.href;
+      link.textContent = `Open ${milestone.lesson}`;
+      row.append(checkbox, label);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex flex-col gap-gutter-xs border-t border-light-outline-variant pt-gutter-sm';
+      wrapper.append(row, link);
+      card.append(wrapper);
+    });
+    certificateList.replaceChildren(card);
+    refreshCertificate();
+  };
+
+  renderCertificates();
+  setProfileDisplay();
+  applyModeUI();
+
+  // --- Auto-attach Candy-Crush Celebration Bar on Activity Pages ---
+  const nonActivityPages = new Set([
+    'index.html',
+    'learninghomemap.html',
+    'grownupshub.html',
+    'phonics42sounds.html',
+    'phonicsblendinglab.html',
+    'sightwordsdeck.html'
+  ]);
+  if (!nonActivityPages.has(currentFile)) {
+    const finishWrap = document.createElement('div');
+    finishWrap.style.cssText = 'max-width:448px;margin:16px auto 96px;padding:0 20px;';
+    finishWrap.innerHTML = `
+      <button type="button" id="kiddos-finish-activity-btn" style="width:100%;min-height:52px;border:0;border-radius:16px;background:#1F7A4C;color:#FFFFFF;font-family:Outfit,sans-serif;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span class="material-symbols-outlined" style="font-size:22px;font-variation-settings:'FILL' 1;" aria-hidden="true">star</span>
+        <span>Finish Activity &amp; Claim Star!</span>
+      </button>
+    `;
+    document.body.append(finishWrap);
+    document.getElementById('kiddos-finish-activity-btn').addEventListener('click', () => {
+      window.kiddosCelebrate();
+    });
+  }
+})();
+
+</script>
+
+</body></html>

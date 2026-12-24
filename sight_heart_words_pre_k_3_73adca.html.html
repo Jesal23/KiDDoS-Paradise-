@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiDDoS Paradise — Sight &amp; Heart Words (Pre-K–3)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F7A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E2',
+        'on-success-container': '#0B3B22',
+        'light-primary': '#A93119',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CB492F',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#835500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAE2C',
+        'light-on-secondary-container': '#6B4500',
+        'light-tertiary': '#006578',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#008098',
+        'light-on-tertiary-container': '#F9FDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251816',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EDD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E5',
+        'light-surface-container-high': '#FBE3DE',
+        'light-surface-container-highest': '#F6DDD8',
+        'light-on-surface': '#251816',
+        'light-surface-variant': '#FEDBD4',
+        'light-on-surface-variant': '#59413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB8',
+        'light-inverse-surface': '#3C2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640C00',
+        'dark-primary-container': '#F06447',
+        'dark-on-primary-container': '#330300',
+        'dark-secondary': '#FFB955',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#DC9100',
+        'dark-on-secondary-container': '#4F3100',
+        'dark-tertiary': '#6FD4F0',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#2D9DB8',
+        'dark-on-tertiary-container': '#00191F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C100E',
+        'dark-on-background': '#F6DDD8',
+        'dark-surface': '#1C100E',
+        'dark-surface-dim': '#1C100E',
+        'dark-surface-bright': '#453632',
+        'dark-surface-container-lowest': '#170B09',
+        'dark-surface-container-low': '#251816',
+        'dark-surface-container': '#2A1C1A',
+        'dark-surface-container-high': '#352724',
+        'dark-surface-container-highest': '#40312E',
+        'dark-on-surface': '#F6DDD8',
+        'dark-surface-variant': '#59413C',
+        'dark-on-surface-variant': '#E0BFB8',
+        'dark-outline': '#A88A84',
+        'dark-outline-variant': '#59413C',
+        'dark-inverse-surface': '#F6DDD8',
+        'dark-inverse-on-surface': '#3C2D2A',
+        'dark-inverse-primary': '#AC331B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-gutter-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <a href="learning_home_map.html" aria-label="Back to learning path" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="flex flex-col items-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">KiDDoS Super Kit</span>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Sight &amp; Heart Words</h1>
+        </div>
+
+        <span id="known-counter" data-design-text-token="label-md" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums shrink-0">
+          0 known
+        </span>
+      </div>
+
+      <!-- Grade Level Tabs -->
+      <div role="tablist" aria-label="Dolch sight word levels" class="grid grid-cols-5 gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container border border-light-outline-variant">
+        <button type="button" data-level="prek" aria-selected="true" class="lvl-btn min-h-10 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">Pre-K</button>
+        <button type="button" data-level="primer" aria-selected="false" class="lvl-btn min-h-10 rounded-md text-light-on-surface-variant font-label text-label-sm">Primer</button>
+        <button type="button" data-level="g1" aria-selected="false" class="lvl-btn min-h-10 rounded-md text-light-on-surface-variant font-label text-label-sm">Gr 1</button>
+        <button type="button" data-level="g2" aria-selected="false" class="lvl-btn min-h-10 rounded-md text-light-on-surface-variant font-label text-label-sm">Gr 2</button>
+        <button type="button" data-level="g3" aria-selected="false" class="lvl-btn min-h-10 rounded-md text-light-on-surface-variant font-label text-label-sm">Gr 3</button>
+      </div>
+    </header>
+
+    <!-- Main Sight Words Flashcard & List -->
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Active Flashcard -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center gap-gutter-md text-center">
+        <div class="w-full flex items-center justify-between">
+          <span id="word-badge" data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container/40 text-light-on-secondary-container font-label text-label-sm">Heart Word</span>
+          <button id="card-hear-btn" type="button" aria-label="Hear sight word" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-tertiary text-light-on-tertiary hover:bg-light-tertiary-container">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">volume_up</span>
+          </button>
+        </div>
+
+        <h2 id="active-word" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface py-gutter-sm">the</h2>
+        <p id="active-tip" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">th + e (learn the &#34;e&#34; by heart)</p>
+
+        <div class="w-full grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+          <button id="prev-word-btn" type="button" class="min-h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">Prev</button>
+          <button id="know-word-btn" type="button" class="min-h-11 rounded-md bg-success text-on-success font-label text-label-md hover:bg-success/90">Got it!</button>
+          <button id="next-word-btn" type="button" class="min-h-11 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Next</button>
+        </div>
+      </section>
+
+      <!-- Full Level Word Grid -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Level Word List</h3>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tap any word</span>
+        </div>
+        <div id="word-grid" class="flex flex-wrap gap-gutter-xs">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Navigation Footer -->
+      <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+        <a href="blending_segmenting_lab.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-md py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Blending Lab</span>
+        </a>
+
+        <a href="learning_home_map.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-md py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Home Map</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const decks = {
+        prek: [
+          { w: 'the', heart: true, tip: 'th + e (learn the "e" by heart)' },
+          { w: 'said', heart: true, tip: 's + ai(eh) + d (heart vowel)' },
+          { w: 'you', heart: true, tip: 'y + ou(oo) (heart vowel)' },
+          { w: 'and', heart: false, tip: 'Sound it out: a-n-d' },
+          { w: 'can', heart: false, tip: 'Sound it out: c-a-n' },
+          { w: 'see', heart: false, tip: 'Sound it out: s-ee' },
+          { w: 'play', heart: false, tip: 'Sound it out: p-l-ay' },
+          { w: 'little', heart: true, tip: 'lit + tle (silent e)' },
+          { w: 'one', heart: true, tip: 'Sounds like "wun" (heart word)' },
+          { w: 'two', heart: true, tip: 'Silent w (heart word)' },
+          { w: 'yellow', heart: false, tip: 'yel · low' },
+          { w: 'here', heart: true, tip: 'h + ere (heart ending)' }
+        ],
+        primer: [
+          { w: 'all', heart: true, tip: 'a sounds like "aw" before ll' },
+          { w: 'are', heart: true, tip: 'Sounds like "ar" (heart word)' },
+          { w: 'they', heart: true, tip: 'th + ey(ay) (heart vowel)' },
+          { w: 'was', heart: true, tip: 'w + a(uh) + s(z)' },
+          { w: 'what', heart: true, tip: 'wh + a(uh) + t' },
+          { w: 'who', heart: true, tip: 'Silent w, oo sound' },
+          { w: 'good', heart: false, tip: 'g-oo-d (short oo)' },
+          { w: 'like', heart: false, tip: 'Magic e: l-i-k-e' },
+          { w: 'ride', heart: false, tip: 'Magic e: r-i-d-e' },
+          { w: 'soon', heart: false, tip: 's-oo-n (long oo)' }
+        ],
+        g1: [
+          { w: 'after', heart: false, tip: 'af · ter' },
+          { w: 'could', heart: true, tip: 'c + oul(oo) + d (silent l)' },
+          { w: 'every', heart: false, tip: 'ev · er · y' },
+          { w: 'know', heart: true, tip: 'Silent k: kn + ow' },
+          { w: 'once', heart: true, tip: 'Sounds like "wuns"' },
+          { w: 'thank', heart: false, tip: 'th + a + nk' },
+          { w: 'think', heart: false, tip: 'th + i + nk' },
+          { w: 'walk', heart: true, tip: 'Silent l before k' }
+        ],
+        g2: [
+          { w: 'always', heart: false, tip: 'al · ways' },
+          { w: 'because', heart: true, tip: 'be · cause (heart vowel)' },
+          { w: 'before', heart: false, tip: 'be · fore' },
+          { w: 'found', heart: false, tip: 'f-ou-n-d' },
+          { w: 'read', heart: false, tip: 'r-ea-d' },
+          { w: 'their', heart: true, tip: 'th + eir (heart word)' },
+          { w: 'write', heart: true, tip: 'Silent w: wr + ite' },
+          { w: 'which', heart: false, tip: 'wh + i + ch' }
+        ],
+        g3: [
+          { w: 'about', heart: false, tip: 'a · bout' },
+          { w: 'better', heart: false, tip: 'bet · ter (doubled t)' },
+          { w: 'carry', heart: false, tip: 'car · ry' },
+          { w: 'clean', heart: false, tip: 'cl + ea + n' },
+          { w: 'grow', heart: false, tip: 'gr + ow' },
+          { w: 'light', heart: false, tip: 'l + igh + t (trigraph igh)' },
+          { w: 'today', heart: false, tip: 'to · day' },
+          { w: 'together', heart: true, tip: 'to · geth · er' }
+        ]
+      };
+
+      let level = 'prek';
+      let index = 0;
+      const knownSet = new Set();
+
+      function speak(text) {
+        try {
+          if ('speechSynthesis' in window && text) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 0.78;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+
+      function render() {
+        const list = decks[level];
+        if (index >= list.length) index = 0;
+        const item = list[index];
+
+        document.getElementById('active-word').textContent = item.w;
+        document.getElementById('active-tip').textContent = item.tip;
+        const badge = document.getElementById('word-badge');
+        badge.textContent = item.heart ? 'Heart Word' : 'Sound It Out';
+        badge.className = item.heart
+          ? 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container/40 text-light-on-secondary-container font-label text-label-sm'
+          : 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+
+        document.getElementById('known-counter').textContent = knownSet.size + ' known';
+
+        const grid = document.getElementById('word-grid');
+        grid.innerHTML = '';
+        list.forEach((entry, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isCurrent = i === index;
+          const isKnown = knownSet.has(entry.w);
+          btn.className = isCurrent
+            ? 'min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+            : isKnown
+              ? 'min-h-10 px-gutter-md py-gutter-xs rounded-full bg-success-container/50 border border-success/40 font-label text-label-md text-on-success-container'
+              : 'min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low';
+          btn.textContent = entry.w;
+          btn.addEventListener('click', () => {
+            index = i;
+            render();
+            speak(entry.w);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      document.querySelectorAll('.lvl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          level = btn.getAttribute('data-level');
+          index = 0;
+          document.querySelectorAll('.lvl-btn').forEach((b) => {
+            const on = b === btn;
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+            b.className = on
+              ? 'lvl-btn min-h-10 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'lvl-btn min-h-10 rounded-md text-light-on-surface-variant font-label text-label-sm';
+          });
+          render();
+        });
+      });
+
+      document.getElementById('card-hear-btn').addEventListener('click', () => {
+        speak(decks[level][index].w);
+      });
+
+      document.getElementById('prev-word-btn').addEventListener('click', () => {
+        const list = decks[level];
+        index = (index - 1 + list.length) % list.length;
+        render();
+      });
+
+      document.getElementById('next-word-btn').addEventListener('click', () => {
+        const list = decks[level];
+        index = (index + 1) % list.length;
+        render();
+      });
+
+      document.getElementById('know-word-btn').addEventListener('click', () => {
+        const list = decks[level];
+        knownSet.add(list[index].w);
+        index = (index + 1) % list.length;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
