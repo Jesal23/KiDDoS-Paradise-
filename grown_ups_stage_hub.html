@@ -172,7 +172,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="px-page-margin pt-gutter-2xl pb-gutter-lg flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <img data-learner-avatar src="images/mascot-bird.svg" alt="Learner profile photo" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcZNzGo4LQQDPANodJBa9fixNHka-w2jDFrN4Ff33iINB6SQ9RFzs9HIitTtlM4ZqvBt7TJRU-04_qLFC503NMI_tMVgPZfxzihaxHaK6VTrJxC6gcxMuehDUhUZ_WcWR2-Kwf8yr3q6R-fdd3CpKr7wCzGMAFqdEnPFvBFFN2-QUT4ahnJn5zfcUoeTBvmDzk4WnAkRUPy7XLOCY4TOTeE5VNQJyrkCVfD-mbm2nY-A-uzjmo" alt="KiDDoS Paradise the learning bird" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
           <div class="flex flex-col">
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Parent &amp; Child Controls</span>
             <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Grown-ups</h1>
@@ -184,14 +184,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Easy mode
         </span>
       </div>
-      <button type="button" data-profile-edit class="self-start inline-flex items-center gap-gutter-sm min-h-10 px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
-        <span>Edit learner profile</span>
-      </button>
     </header>
 
     <!-- Main Content -->
-    <main id="grownups" class="px-page-margin flex-1 flex flex-col gap-gutter-xl">
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-xl">
 
       <!-- Learner & Stage Card -->
       <section class="flex flex-col gap-gutter-md">
@@ -225,54 +221,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Skill Progress Overview -->
       <section class="flex flex-col gap-gutter-md">
-        <h2 data-learner-title data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">2. Learner progress</h2>
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">2. Maya&#39;s gradual progress</h2>
         <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl grid grid-cols-2 gap-gutter-lg">
           <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-success">Sound tries</span>
-            <span id="report-sound-tries" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-success">Phonics</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">8 / 12 sounds</span>
           </div>
           <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Adventures finished</span>
-            <span id="report-adventures" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 4</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Writing</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">5 letters</span>
           </div>
           <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Real-world sound hunts</span>
-            <span id="report-missions" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 3</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Spelling</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">14 words</span>
           </div>
           <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary">Cartoon sound quests</span>
-            <span id="report-episodes" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Stories read</span>
-            <span id="report-stories" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Alphabet activities</span>
-            <span id="report-alphabet-activities" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 520</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary">Speaking</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">6 phrases</span>
           </div>
         </div>
-        <div class="rounded-lg bg-light-tertiary/10 border border-light-tertiary/30 p-gutter-lg">
-          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">A helpful next step</h3>
-          <p id="report-next-step" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Practice a few sounds to start a gentle progress snapshot.</p>
-        </div>
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">These counts stay on this device. Sound tries are practice activity, not a reading score.</p>
-      </section>
-
-      <section id="certificates-panel" class="flex flex-col gap-gutter-md">
-        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Stage certificates</h2>
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Celebrate skills your child can show confidently. A grown-up can check off each milestone; the certificate unlocks when all four are complete.</p>
-        <div id="certificate-stage-list" class="grid grid-cols-1 gap-gutter-sm"></div>
-        <div id="certificate-preview" hidden class="rounded-lg bg-light-secondary-container/25 border border-light-secondary-container p-gutter-xl text-center" aria-live="polite">
-          <span class="material-symbols-outlined text-[36px] text-light-secondary" aria-hidden="true">workspace_premium</span>
-          <h3 id="certificate-heading" class="font-headline text-headline-md text-light-on-surface">A certificate for a super learner!</h3>
-          <p id="certificate-copy" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm"></p>
-          <div class="grid grid-cols-1 gap-gutter-sm mt-gutter-lg">
-            <button type="button" id="download-certificate" class="min-h-12 px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">Download certificate (SVG)</button>
-            <button type="button" id="print-certificate" class="min-h-12 px-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Print or save as PDF</button>
-          </div>
-        </div>
-        <p id="certificate-status" class="font-body text-body-sm text-light-on-surface-variant" role="status" aria-live="polite"></p>
       </section>
 
       <!-- Parent Pace & Audio Controls -->
@@ -304,15 +271,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Bottom Navigation Shell (Matches Learning Home Map verbatim) -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant">
       <div class="max-w-md mx-auto px-page-margin py-gutter-sm grid grid-cols-3 gap-gutter-sm">
-        <a href="learning_home_map.html" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-on-surface-variant hover:text-light-on-surface gap-gutter-xs">
+        <a href="../learning-home-map/LearningHomeMap.html" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-on-surface-variant hover:text-light-on-surface gap-gutter-xs">
           <span class="material-symbols-outlined text-[24px]" aria-hidden="true">route</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Path</span>
         </a>
-        <a href="say_good_morning.html" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-on-surface-variant hover:text-light-on-surface gap-gutter-xs">
+        <a href="../speak-good-morning/SpeakGoodMorning.html" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-on-surface-variant hover:text-light-on-surface gap-gutter-xs">
           <span class="material-symbols-outlined text-[24px]" aria-hidden="true">record_voice_over</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
         </a>
-        <a href="grown_ups_stage_hub.html" aria-current="page" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-primary gap-gutter-xs">
+        <a href="#grownups" aria-current="page" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-primary gap-gutter-xs">
           <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">family_restroom</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Grown-ups</span>
         </a>
@@ -369,9 +336,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
   </script>
-
-  <script src="learner_profile.js" defer></script>
-  <script src="phonics_learning.js" defer></script>
 
 
 </body></html>
