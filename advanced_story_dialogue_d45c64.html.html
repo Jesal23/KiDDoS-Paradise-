@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiDDoS Paradise — Advanced: Story &amp; Dialogue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F7A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E2',
+        'on-success-container': '#0B3B22',
+        'light-primary': '#A93119',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CB492F',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#835500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAE2C',
+        'light-on-secondary-container': '#6B4500',
+        'light-tertiary': '#006578',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#008098',
+        'light-on-tertiary-container': '#F9FDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251816',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EDD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E5',
+        'light-surface-container-high': '#FBE3DE',
+        'light-surface-container-highest': '#F6DDD8',
+        'light-on-surface': '#251816',
+        'light-surface-variant': '#FEDBD4',
+        'light-on-surface-variant': '#59413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB8',
+        'light-inverse-surface': '#3C2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640C00',
+        'dark-primary-container': '#F06447',
+        'dark-on-primary-container': '#330300',
+        'dark-secondary': '#FFB955',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#DC9100',
+        'dark-on-secondary-container': '#4F3100',
+        'dark-tertiary': '#6FD4F0',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#2D9DB8',
+        'dark-on-tertiary-container': '#00191F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C100E',
+        'dark-on-background': '#F6DDD8',
+        'dark-surface': '#1C100E',
+        'dark-surface-dim': '#1C100E',
+        'dark-surface-bright': '#453632',
+        'dark-surface-container-lowest': '#170B09',
+        'dark-surface-container-low': '#251816',
+        'dark-surface-container': '#2A1C1A',
+        'dark-surface-container-high': '#352724',
+        'dark-surface-container-highest': '#40312E',
+        'dark-on-surface': '#F6DDD8',
+        'dark-surface-variant': '#59413C',
+        'dark-on-surface-variant': '#E0BFB8',
+        'dark-outline': '#A88A84',
+        'dark-outline-variant': '#59413C',
+        'dark-inverse-surface': '#F6DDD8',
+        'dark-inverse-on-surface': '#3C2D2A',
+        'dark-inverse-primary': '#AC331B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-gutter-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <a href="learning_home_map.html" aria-label="Back to learning path" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="flex flex-col items-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stage 3 · Advanced (10+)</span>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Story &amp; Dialogue</h1>
+        </div>
+
+        <span id="step-counter" data-design-text-token="label-md" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-tertiary/15 text-light-tertiary font-label text-label-md tabular-nums shrink-0">
+          1 / 3
+        </span>
+      </div>
+
+      <!-- 3-Segment Progress Bar -->
+      <div class="grid grid-cols-3 gap-gutter-xs" aria-label="Advanced activity progress">
+        <div id="adv-prog-1" class="h-2 rounded-full bg-light-tertiary transition-colors duration-state-change"></div>
+        <div id="adv-prog-2" class="h-2 rounded-full bg-light-surface-container-high transition-colors duration-state-change"></div>
+        <div id="adv-prog-3" class="h-2 rounded-full bg-light-surface-container-high transition-colors duration-state-change"></div>
+      </div>
+    </header>
+
+    <!-- Main Advanced Fluency Flow -->
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Scene Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+        <img src="images/park-path.svg" alt="Peaceful sunny park path with a wooden bench under a leafy tree" class="w-full h-36 object-cover">
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span id="panel-eyebrow" data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary/15 text-light-tertiary font-label text-label-sm">1. Read &amp; Listen</span>
+            <button id="adv-speed-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-9 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">speed</span>
+              <span id="adv-speed-label" data-design-text-token="label-sm">0.8x</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Story & Vocabulary -->
+          <div id="panel-1" class="flex flex-col gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty">
+              My <strong>favorite</strong> place is the <strong>quiet</strong> park near our street. Every morning, birds sing above the <strong>wooden</strong> bench while I read an <strong>adventure</strong> book.
+            </p>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tap a word to hear its syllables:</span>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-word="favorite" data-syl="fa · vor · ite" class="vocab-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-secondary-container/30">favorite</button>
+                <button type="button" data-word="quiet" data-syl="qui · et" class="vocab-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-secondary-container/30">quiet</button>
+                <button type="button" data-word="wooden" data-syl="wood · en" class="vocab-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-secondary-container/30">wooden</button>
+                <button type="button" data-word="adventure" data-syl="ad · ven · ture" class="vocab-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-secondary-container/30">adventure</button>
+              </div>
+              <p id="vocab-syl-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary pt-gutter-xs">fa · vor · ite</p>
+            </div>
+          </div>
+
+          <!-- Panel 2: Vocabulary Meaning & Spelling Check -->
+          <div id="panel-2" hidden class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface text-balance">Which word from the story means &#34;an exciting journey&#34;?</h2>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" data-choice="quiet" class="quiz-choice min-h-12 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">quiet</button>
+              <button type="button" data-choice="adventure" class="quiz-choice min-h-12 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">adventure</button>
+              <button type="button" data-choice="wooden" class="quiz-choice min-h-12 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">wooden</button>
+              <button type="button" data-choice="morning" class="quiz-choice min-h-12 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">morning</button>
+            </div>
+            <div id="quiz-feedback" hidden class="rounded-md p-gutter-md border font-body text-body-sm"></div>
+          </div>
+
+          <!-- Panel 3: 3-Turn English Dialogue -->
+          <div id="panel-3" hidden class="flex flex-col gap-gutter-md">
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">KiDDoS Paradise asks:</span>
+              <p id="dialogue-prompt" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">&#34;Where is your favorite place to read?&#34;</p>
+            </div>
+
+            <div class="rounded-md bg-light-secondary-container/25 border border-light-secondary-container p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Your reply (read aloud):</span>
+              <p id="dialogue-reply" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">&#34;My favorite place is the quiet park!&#34;</p>
+            </div>
+
+            <button id="dialogue-mic-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg py-gutter-md rounded-md bg-light-tertiary text-light-on-tertiary font-label text-label-lg hover:bg-light-tertiary-container">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+              <span id="dialogue-mic-label" data-design-text-token="label-lg">Tap to speak your reply</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Action Row -->
+      <div class="grid grid-cols-3 gap-gutter-md pt-gutter-xs">
+        <button id="adv-hear-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-md py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">volume_up</span>
+          <span data-design-text-token="label-lg">Hear</span>
+        </button>
+
+        <button id="adv-next-btn" type="button" class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span id="adv-next-label" data-design-text-token="label-lg">Next: Word Check</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <a id="adv-finish-link" href="learning_home_map.html" hidden class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Finish &amp; Back to Path</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let step = 1;
+      let rate = 0.8;
+
+      const storyText = 'My favorite place is the quiet park near our street. Every morning, birds sing above the wooden bench while I read an adventure book.';
+      const quizText = 'Which word from the story means an exciting journey?';
+      const dialogueText = 'Where is your favorite place to read? My favorite place is the quiet park!';
+
+      function speak(text) {
+        try {
+          if ('speechSynthesis' in window && text) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = rate;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+
+      function updateView() {
+        document.getElementById('step-counter').textContent = step + ' / 3';
+        document.getElementById('panel-1').toggleAttribute('hidden', step !== 1);
+        document.getElementById('panel-2').toggleAttribute('hidden', step !== 2);
+        document.getElementById('panel-3').toggleAttribute('hidden', step !== 3);
+
+        const p2 = document.getElementById('adv-prog-2');
+        const p3 = document.getElementById('adv-prog-3');
+        p2.className = 'h-2 rounded-full transition-colors duration-state-change ' + (step >= 2 ? 'bg-light-tertiary' : 'bg-light-surface-container-high');
+        p3.className = 'h-2 rounded-full transition-colors duration-state-change ' + (step >= 3 ? 'bg-light-tertiary' : 'bg-light-surface-container-high');
+
+        const eyebrow = document.getElementById('panel-eyebrow');
+        const nextLabel = document.getElementById('adv-next-label');
+        const nextBtn = document.getElementById('adv-next-btn');
+        const finishLink = document.getElementById('adv-finish-link');
+        if (step === 1) {
+          eyebrow.textContent = '1. Read & Listen';
+          nextLabel.textContent = 'Next: Word Check';
+          nextBtn.removeAttribute('hidden');
+          finishLink.setAttribute('hidden', '');
+        } else if (step === 2) {
+          eyebrow.textContent = '2. Vocabulary Check';
+          nextLabel.textContent = 'Next: Dialogue';
+          nextBtn.removeAttribute('hidden');
+          finishLink.setAttribute('hidden', '');
+        } else {
+          eyebrow.textContent = '3. Speak Naturally';
+          nextBtn.setAttribute('hidden', '');
+          finishLink.removeAttribute('hidden');
+        }
+      }
+
+      document.querySelectorAll('.vocab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const w = btn.getAttribute('data-word');
+          const syl = btn.getAttribute('data-syl');
+          document.getElementById('vocab-syl-readout').textContent = syl;
+          speak(w);
+        });
+      });
+
+      document.querySelectorAll('.quiz-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const choice = btn.getAttribute('data-choice');
+          const fb = document.getElementById('quiz-feedback');
+          fb.removeAttribute('hidden');
+          if (choice === 'adventure') {
+            fb.className = 'rounded-md p-gutter-md border bg-success-container/40 border-success/40 text-on-success-container font-body text-body-sm';
+            fb.textContent = 'Correct! "Adventure" (ad-ven-ture) means an exciting journey.';
+            speak('Correct! Adventure.');
+          } else {
+            fb.className = 'rounded-md p-gutter-md border bg-light-secondary-container/35 border-light-secondary-container text-light-on-surface font-body text-body-sm';
+            fb.textContent = 'Not quite—try another word from the story!';
+            speak(choice);
+          }
+        });
+      });
+
+      document.getElementById('dialogue-mic-btn').addEventListener('click', () => {
+        document.getElementById('dialogue-mic-label').textContent = 'Great fluency! KiDDoS Paradise heard you.';
+      });
+
+      document.getElementById('adv-speed-btn').addEventListener('click', () => {
+        rate = rate === 0.8 ? 1.0 : 0.8;
+        document.getElementById('adv-speed-label').textContent = rate === 0.8 ? '0.8x' : '1.0x';
+      });
+
+      document.getElementById('adv-hear-btn').addEventListener('click', () => {
+        if (step === 1) speak(storyText);
+        else if (step === 2) speak(quizText);
+        else speak(dialogueText);
+      });
+
+      document.getElementById('adv-next-btn').addEventListener('click', () => {
+        if (step < 3) {
+          step++;
+          updateView();
+        }
+      });
+
+      updateView();
+    })();
+  </script>
+
+
+</body></html>
