@@ -180,14 +180,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         </div>
 
         <span id="round-counter" data-design-text-token="label-md" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md tabular-nums shrink-0">
-          1 / 2
+          Level 1 / 100
         </span>
       </div>
 
-      <!-- 2-Segment Progress Bar -->
-      <div class="grid grid-cols-2 gap-gutter-xs" aria-label="Sentence progress">
-        <div id="prog-1" class="h-2 rounded-full bg-light-primary transition-colors duration-state-change"></div>
-        <div id="prog-2" class="h-2 rounded-full bg-light-surface-container-high transition-colors duration-state-change"></div>
+      <!-- 100-Level Progress Bar + Tier Jump -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between text-label-sm font-label text-light-on-surface-variant">
+          <span id="tier-label">Tier 1 · Short Vowels &amp; CVC</span>
+          <span id="mastered-count" class="tabular-nums text-success">0 / 100 mastered</span>
+        </div>
+        <div class="h-2.5 w-full rounded-full bg-light-surface-container-high overflow-hidden" aria-label="100-level mastery progress">
+          <div id="prog-bar" class="h-full rounded-full bg-light-primary transition-all duration-state-change" style="width: 1%;"></div>
+        </div>
+        <div id="tier-pills" class="flex items-center gap-1 overflow-x-auto py-1 no-scrollbar" aria-label="Jump to phonics tier"></div>
       </div>
     </header>
 
@@ -196,10 +202,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
 
       <!-- Scene & Audio Card -->
       <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
-        <img id="scene-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBdvfGFEFTkMfBTDWf92n7iFUa2hZnP67LRrSV3u3YfRd4ibuB13o96QY3EvwDZhBXhHUHSc1xOzQ3oL3KGnxPjPUWq0YRgdWgytuX_B1_2Tyr6E6m_JZijeINZAfqxcG2mZ7NUE0Z8pyMkVYpu9xajnQzdFmqOpFwSZj85RSHb700HGZMI5Rg5A0se1x10VGOjm1V315Btqu9UBYysr5k24VBvWPvKnFX7tvrSPddGKmcXiK0b1_KQ" alt="Cozy window looking out at gentle rain drops and green leaves" class="w-full h-36 object-cover">
+        <img id="scene-image" src="https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu" alt="Cozy window looking out at gentle rain drops and green leaves" class="w-full h-36 object-cover">
         <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Listen &amp; build the sentence</span>
+            <span id="phonics-rule-badge" data-design-text-token="label-sm" class="inline-flex self-start items-center px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm">Focus: Short Vowels</span>
             <p id="hint-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap the word tiles in order.</p>
           </div>
           <div class="flex items-center gap-gutter-xs shrink-0">
@@ -248,19 +254,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       </section>
 
       <!-- Action Row -->
-      <div class="grid grid-cols-3 gap-gutter-md pt-gutter-xs">
-        <button id="clear-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-md py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
-          <span data-design-text-token="label-lg">Clear</span>
+      <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-xs">
+        <button id="prev-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-sm py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Prev</span>
         </button>
 
-        <button id="next-btn" type="button" class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
-          <span id="next-label" data-design-text-token="label-lg">Next sentence</span>
+        <button id="clear-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-sm py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span>Clear</span>
+        </button>
+
+        <button id="next-btn" type="button" class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span id="next-label" data-design-text-token="label-lg">Next level</span>
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
         </button>
 
-        <a id="next-link" href="../advanced-story-speak/AdvancedStorySpeak.html" hidden class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
-          <span data-design-text-token="label-lg">Try Advanced Level</span>
+        <a id="next-link" href="../advanced-story-speak/AdvancedStorySpeak.html" hidden class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg py-gutter-md rounded-md bg-success text-on-success font-label text-label-lg">
+          <span data-design-text-token="label-lg">5.2 Advanced</span>
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
         </a>
       </div>
@@ -268,24 +279,109 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     </main>
   </div>
 
-  <script data-stitch-original-script="adaf5b57062b3838===../../images/rainy_day_window.jpg|||59850f9134565669===../../images/morning_window.jpg">
+  <script data-stitch-original-script="2626c968711675f0===../../images/rainy_day_window.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg">
     (function () {
-      const rounds = [
-        {
-          sentence: ['It', 'is', 'a', 'rainy', 'day.'],
-          shuffled: ['rainy', 'It', 'day.', 'is', 'a'],
-          speak: 'It is a rainy day.',
-          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBdvfGFEFTkMfBTDWf92n7iFUa2hZnP67LRrSV3u3YfRd4ibuB13o96QY3EvwDZhBXhHUHSc1xOzQ3oL3KGnxPjPUWq0YRgdWgytuX_B1_2Tyr6E6m_JZijeINZAfqxcG2mZ7NUE0Z8pyMkVYpu9xajnQzdFmqOpFwSZj85RSHb700HGZMI5Rg5A0se1x10VGOjm1V315Btqu9UBYysr5k24VBvWPvKnFX7tvrSPddGKmcXiK0b1_KQ',
-          alt: 'Cozy window looking out at gentle rain drops and green leaves'
-        },
-        {
-          sentence: ['The', 'bright', 'sun', 'shines.'],
-          shuffled: ['shines.', 'The', 'sun', 'bright'],
-          speak: 'The bright sun shines.',
-          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCsnWY-sXCaM0H3_yRDfM1prXIltQ9Y5W4F9qsCnmCw1y85J0ITaRHCsNyM4g0Q4q4mvr_QFmWhMe1TZ2vWsF7lzJNSO_zrMr1G5lsgfcHmCzYqNe2EgrJQxdy29ZtPcjXBMasKHXvCyUm18NXkCm23s98NIDLw7k7HrInSjCpz-u27E6rcrtBfQefxgSaG5SZ1thRTGnUwr6r26F7dG8cGFyKWDSTLOhHciYq--qyC_ZQrJz3Hww',
-          alt: 'Warm morning window with bright sunlight'
-        }
+      const MASTERY_KEY = 'kiddos-mastery-progress-v1';
+      const ACTIVE_KID_KEY = 'kiddos-active-kid-v2';
+
+      const TIERS = [
+        { name: 'Tier 1 · Short Vowels & CVC', rule: 'Short Vowels (a, e, i, o, u)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu', alt: 'Cozy window looking out at gentle rain drops' },
+        { name: 'Tier 2 · Consonant Blends', rule: 'Initial & Final Blends (bl, cr, st, tr)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg', alt: 'Warm morning window with bright sunlight' },
+        { name: 'Tier 3 · Consonant Digraphs', rule: 'Digraphs (ch, sh, th, wh, ph, ck)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA', alt: 'Sunny park path with a wooden bench' },
+        { name: 'Tier 4 · Magic E (CVCe)', rule: 'Silent E Long Vowels (a_e, i_e, o_e, u_e)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg', alt: 'Warm morning window with bright sunlight' },
+        { name: 'Tier 5 · Vowel Teams', rule: 'Vowel Teams (ai, ay, ee, ea, oa, ow)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu', alt: 'Cozy window looking out at gentle rain drops' },
+        { name: 'Tier 6 · R-Controlled Vowels', rule: 'Bossy R (ar, er, ir, or, ur)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA', alt: 'Sunny park path with a wooden bench' },
+        { name: 'Tier 7 · Diphthongs', rule: 'Diphthongs (oi, oy, ou, ow, au, aw)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg', alt: 'Warm morning window with bright sunlight' },
+        { name: 'Tier 8 · Soft C/G & Silent Letters', rule: 'Soft C/G & Silent kn, wr, mb', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu', alt: 'Cozy window looking out at gentle rain drops' },
+        { name: 'Tier 9 · Prefixes & Suffixes', rule: 'Prefixes (un-, re-) & Suffixes (-ful, -ing)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA', alt: 'Sunny park path with a wooden bench' },
+        { name: 'Tier 10 · Multisyllabic Mastery', rule: 'Fluent Multisyllabic Sentences', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg', alt: 'Warm morning window with bright sunlight' }
       ];
+
+      const RAW_SENTENCES = [
+        // Tier 1: Short Vowels & CVC (1-10)
+        'It is a rainy day.', 'The red fox sat on a log.', 'Sam has a big tan hat.', 'A fat cat naps on the mat.', 'Ben fed his pet hen.',
+        'The wet pup ran in mud.', 'Mom put jam in a cup.', 'Six bugs sit on a rug.', 'Dad can fix the red van.', 'Ten men hop on a bus.',
+        // Tier 2: Consonant Blends (11-20)
+        'The bright sun shines.', 'Brad slid down the green sled.', 'A small frog swims fast.', 'Clara grabs a crisp plum.', 'Stan spots a black crab.',
+        'The brown truck stops here.', 'Fran plans a fun trip.', 'The glad twin claps hands.', 'Greg drops his blue drum.', 'A swift swan glides past.',
+        // Tier 3: Consonant Digraphs (21-30)
+        'Beth has a shiny shell.', 'The white ship sails west.', 'Chad chops fresh thick cheese.', 'Phil took a photo of whales.', 'The black duck sits by rocks.',
+        'That king sings a long song.', 'The thin moth lands on cloth.', 'She checks the clock at lunch.', 'Rich chips crunch in a dish.', 'Whales splash in the deep sea.',
+        // Tier 4: Magic E (31-40)
+        'Kate bakes a warm date cake.', 'Mike rides his bike five miles.', 'Hope wrote a nice note home.', 'Luke plays a tune on flute.', 'Jane made a kite with tape.',
+        'The brave snake hides in shade.', 'Cole drives to the pine lake.', 'Rose gave a huge bone away.', 'Pete smiles at the cute mule.', 'Grace saves a slice of lime.',
+        // Tier 5: Vowel Teams (41-50)
+        'The gray snail waits in rain.', 'May plays by the blue bay.', 'Three green sheep sleep deep.', 'Dean eats sweet peaches and tea.', 'The oak boat floats on foam.',
+        'Crowns glow in yellow snow.', 'Sue rescues a blue statue.', 'Ray paints a train on clay.', 'The clean stream gleams bright.', 'Joan loads oats onto the coach.',
+        // Tier 6: R-Controlled Vowels (51-60)
+        'Mark parks his car near barn.', 'Her fern grows in dark dirt.', 'The first bird chirps at dawn.', 'Thor blows a short horn north.', 'Curt turns the purple purse.',
+        'A smart shark swims far out.', 'Fern serves warm corn and tarts.', 'The girl twirls her bright skirt.', 'Storm clouds form over the fort.', 'Nurses work hard with warm hearts.',
+        // Tier 7: Diphthongs (61-70)
+        'Roy drops a coin in soil.', 'Joy enjoys her new wooden toy.', 'Loud clouds bounce around town.', 'The brown owl hoots down south.', 'Paul saw a hawk at dawn.',
+        'A cool moose chews smooth food.', 'Choice oysters boil in foil.', 'The proud hound found a crown.', 'Dawn draws claws on the lawn.', 'Scoot the broom across the room.',
+        // Tier 8: Soft C/G & Silent Letters (71-80)
+        'Celia cycles past the city.', 'Gentle giraffes nibble giant gems.', 'The knight kneels with a knife.', 'Wren writes a wrong word twice.', 'Lambs climb up the high ridge.',
+        'Bright lights shine at midnight.', 'Prince Cedric races on ice.', 'George arranges large orange cages.', 'Knock softly on the wooden knob.', 'Wrap the crumb in clean cloth.',
+        // Tier 9: Prefixes & Suffixes (81-90)
+        'Untie the neat ribbon slowly.', 'We will replay the fun game.', 'Careful readers preview each page.', 'The fearless hiker feels hopeful.', 'She quickly painted three signs.',
+        'Kindness makes our class joyful.', 'The restless puppy barked loudly.', 'Preheated ovens bake muffins evenly.', 'Unlock the box and unpack books.', 'Helpful friends cheered us onward.',
+        // Tier 10: Multisyllabic Mastery (91-100)
+        'Every morning brings fresh adventure.', 'Curious explorers discover hidden valleys.', 'Careful pronunciation builds reading fluency.', 'Together we celebrate every milestone.', 'Delightful stories spark bright imagination.',
+        'Confident speakers express ideas clearly.', 'Wonderful libraries hold endless treasures.', 'Persistent practice turns effort into skill.', 'Respectful listeners understand different views.', 'Master readers unlock the entire world!'
+      ];
+
+      function deterministicShuffle(arr, seed) {
+        const copy = arr.slice();
+        let s = seed * 9301 + 49297;
+        for (let i = copy.length - 1; i > 0; i--) {
+          s = (s * 9301 + 49297) % 233280;
+          const j = s % (i + 1);
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        if (copy.join(' ') === arr.join(' ') && copy.length > 1) {
+          [copy[0], copy[1]] = [copy[1], copy[0]];
+        }
+        return copy;
+      }
+
+      const rounds = RAW_SENTENCES.map((text, idx) => {
+        const words = text.split(' ');
+        const tier = TIERS[Math.floor(idx / 10)];
+        return {
+          level: idx + 1,
+          tierName: tier.name,
+          rule: tier.rule,
+          sentence: words,
+          shuffled: deterministicShuffle(words, idx + 7),
+          speak: text,
+          image: tier.img,
+          alt: tier.alt
+        };
+      });
+
+      function getKidId() {
+        try { return JSON.parse(localStorage.getItem(ACTIVE_KID_KEY)) || 'kid-1'; } catch (e) { return 'kid-1'; }
+      }
+      function readMastery() {
+        try {
+          const all = JSON.parse(localStorage.getItem(MASTERY_KEY)) || {};
+          const kidId = getKidId();
+          if (!all[kidId]) all[kidId] = { growing: [], advanced: [] };
+          if (!Array.isArray(all[kidId].growing)) all[kidId].growing = [];
+          if (!Array.isArray(all[kidId].advanced)) all[kidId].advanced = [];
+          return { all, kidId, data: all[kidId] };
+        } catch (e) {
+          return { all: {}, kidId: 'kid-1', data: { growing: [], advanced: [] } };
+        }
+      }
+      function markLevelMastered(lvl) {
+        const state = readMastery();
+        if (!state.data.growing.includes(lvl)) {
+          state.data.growing.push(lvl);
+          state.all[state.kidId] = state.data;
+          try { localStorage.setItem(MASTERY_KEY, JSON.stringify(state.all)); } catch (e) {}
+        }
+      }
 
       let currentRound = 0;
       let chosenIndices = [];
@@ -299,8 +395,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       const feedbackTitle = document.getElementById('feedback-title');
       const feedbackSub = document.getElementById('feedback-sub');
       const roundCounter = document.getElementById('round-counter');
-      const prog2 = document.getElementById('prog-2');
-      const nextLabel = document.getElementById('next-label');
+      const progBar = document.getElementById('prog-bar');
+      const tierLabel = document.getElementById('tier-label');
+      const masteredCountEl = document.getElementById('mastered-count');
+      const ruleBadge = document.getElementById('phonics-rule-badge');
+      const tierPillsEl = document.getElementById('tier-pills');
       const sceneImg = document.getElementById('scene-image');
 
       function speak(text) {
@@ -314,22 +413,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         } catch (e) {}
       }
 
+      function renderTierPills() {
+        if (!tierPillsEl) return;
+        const activeTier = Math.floor(currentRound / 10);
+        tierPillsEl.innerHTML = '';
+        for (let t = 0; t < 10; t++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isCur = t === activeTier;
+          btn.className = isCur
+            ? 'shrink-0 px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container';
+          btn.textContent = 'L' + (t * 10 + 1);
+          btn.title = TIERS[t].name;
+          btn.addEventListener('click', () => {
+            currentRound = t * 10;
+            chosenIndices = [];
+            feedbackBox.setAttribute('hidden', '');
+            renderRound();
+          });
+          tierPillsEl.appendChild(btn);
+        }
+      }
+
       function renderRound() {
         const r = rounds[currentRound];
-        roundCounter.textContent = (currentRound + 1) + ' / ' + rounds.length;
+        const mastery = readMastery();
+        const masteredTotal = mastery.data.growing.length;
+        roundCounter.textContent = 'Level ' + r.level + ' / ' + rounds.length;
+        if (tierLabel) tierLabel.textContent = r.tierName;
+        if (masteredCountEl) masteredCountEl.textContent = masteredTotal + ' / 100 mastered';
+        if (ruleBadge) ruleBadge.textContent = 'Focus: ' + r.rule;
+        if (progBar) progBar.style.width = Math.max(1, r.level) + '%';
         sceneImg.src = r.image;
         sceneImg.alt = r.alt;
+        renderTierPills();
 
+        const prevBtnEl = document.getElementById('prev-btn');
         const nextBtnEl = document.getElementById('next-btn');
         const nextLinkEl = document.getElementById('next-link');
-        if (currentRound === 1) {
-          prog2.classList.remove('bg-light-surface-container-high');
-          prog2.classList.add('bg-light-primary');
+        if (prevBtnEl) prevBtnEl.disabled = currentRound === 0;
+        if (currentRound === rounds.length - 1) {
           nextBtnEl.setAttribute('hidden', '');
           nextLinkEl.removeAttribute('hidden');
         } else {
-          prog2.classList.add('bg-light-surface-container-high');
-          prog2.classList.remove('bg-light-primary');
           nextBtnEl.removeAttribute('hidden');
           nextLinkEl.setAttribute('hidden', '');
         }
@@ -343,7 +470,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
             slot.className = 'inline-flex items-center px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-primary text-light-on-surface font-label text-label-lg';
             slot.textContent = word;
           } else {
-            slot.className = 'inline-flex items-center justify-center min-w-14 h-11 px-gutter-md rounded-md border border-dashed border-light-outline text-light-on-surface-variant font-label text-label-sm';
+            slot.className = 'inline-flex items-center justify-center min-w-12 h-11 px-gutter-md rounded-md border border-dashed border-light-outline text-light-on-surface-variant font-label text-label-sm';
             slot.textContent = (i + 1);
           }
           slotsEl.appendChild(slot);
@@ -380,11 +507,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         const target = r.sentence.join(' ');
         feedbackBox.removeAttribute('hidden');
         if (built === target) {
+          markLevelMastered(r.level);
+          const masteredTotal = readMastery().data.growing.length;
+          if (masteredCountEl) masteredCountEl.textContent = masteredTotal + ' / 100 mastered';
           feedbackBox.className = 'rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md border bg-success-container/40 border-success/40';
           feedbackIcon.textContent = 'check_circle';
           feedbackIcon.className = 'material-symbols-outlined text-[24px] text-success shrink-0';
-          feedbackTitle.textContent = 'Spot on! "' + target + '"';
-          feedbackSub.textContent = 'Tap the mic to read it aloud slowly.';
+          feedbackTitle.textContent = 'Level ' + r.level + ' mastered! "' + target + '"';
+          feedbackSub.textContent = 'Tap Next level to continue your 100-level quest!';
           speak(target);
         } else {
           feedbackBox.className = 'rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md border bg-light-secondary-container/35 border-light-secondary-container';
@@ -415,6 +545,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         feedbackSub.textContent = 'KiDDoS Paradise heard you read clearly and smoothly.';
       });
 
+      document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentRound > 0) {
+          currentRound--;
+          chosenIndices = [];
+          feedbackBox.setAttribute('hidden', '');
+          renderRound();
+        }
+      });
+
       document.getElementById('next-btn').addEventListener('click', () => {
         if (currentRound < rounds.length - 1) {
           currentRound++;
@@ -428,7 +567,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     })();
   </script>
 
-<script id="kiddos-app-shell" data-stitch-original-script="cbba337ade088f45===images/pipkin_mascot.jpg">
+<script id="kiddos-app-shell" data-stitch-original-script="2a171a0ccd93d562===images/pipkin_mascot.jpg">
 (() => {
   const PROFILE_KEY = 'kiddos-learner-profile-v1';
   const PROFILES_KEY = 'kiddos-profiles-v2';
@@ -454,7 +593,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     'phonicsspellingrules.html': 'phonics_c_g_spelling_rules.html',
     'phonics42sounds.html': '42_phonics_sounds_7_groups.html',
     'phonicsblendinglab.html': 'blending_segmenting_lab.html',
-    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html'
+    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html',
+    'phonicsplayground.html': 'playful_phonics_adventures.html',
+    'alphabetpractice.html': 'alphabet_adventure_20_rounds.html',
+    'storybook.html': 'animated_phonics_storybook.html'
   };
   const isFlatHost = !inScreens && Object.values(FLAT_MAP).some((f) => window.location.pathname.toLowerCase().endsWith('/' + f));
   const resolveFlatHref = (raw) => {
@@ -483,7 +625,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       a.setAttribute('href', next);
     }
   }, true);
-  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrDMyBTY9A86BYOz0yX2p_5nDivWtj5gGG2MA1_wYm-8U59X1_OeytQhu1noHvc1qL6f7wS_2HAXoIm4tddygImDmrdqo6a08kOqwGaV-LzBhxM-Bs92wP6kXg7_LtlHbz40QOpM2segc8f2vMqhKftpRD0WqNcnGQ5IOec97o_7-k7ah1PH1h0C6Yjyul-xV1NP1SbIvYDgERrWRVTOMSV20-C0PxmLkUIbQp4eSF6Gzvp8TcDI';
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrAWTgWxy3zczHp_1FNYaeOK9916w5xVXmpLEsUKcN-Wfzpg5aqQ4kYgDfIV_RlDotqUSZYe9iUB4BXf32ue_iFM29BOgPVUTULxV7ih7yyxo4YQuy9h3VPb9wM62GADPRMLJvE-dA70-s451fD0xZKOr963RL215xPEOlTv_D9Aj3jSr1u7N5puEuN6lGLh4B_qL5_qLRQ828-fUBkvsCQbY9khRrwD3UmJJdyQDxprJSVXiAhV';
 
   const stages = {
     early: {

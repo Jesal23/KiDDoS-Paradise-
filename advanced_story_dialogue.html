@@ -180,15 +180,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         </div>
 
         <span id="step-counter" data-design-text-token="label-md" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-tertiary/15 text-light-tertiary font-label text-label-md tabular-nums shrink-0">
-          1 / 3
+          Level 1 / 100
         </span>
       </div>
 
-      <!-- 3-Segment Progress Bar -->
-      <div class="grid grid-cols-3 gap-gutter-xs" aria-label="Advanced activity progress">
-        <div id="adv-prog-1" class="h-2 rounded-full bg-light-tertiary transition-colors duration-state-change"></div>
-        <div id="adv-prog-2" class="h-2 rounded-full bg-light-surface-container-high transition-colors duration-state-change"></div>
-        <div id="adv-prog-3" class="h-2 rounded-full bg-light-surface-container-high transition-colors duration-state-change"></div>
+      <!-- 100-Level Progress + Unit Quick Jump -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between text-label-sm font-label text-light-on-surface-variant">
+          <span id="adv-unit-label">Unit 1 · Syllable Division</span>
+          <span id="adv-mastered-count" class="tabular-nums text-success">0 / 100 mastered</span>
+        </div>
+        <div class="h-2.5 w-full rounded-full bg-light-surface-container-high overflow-hidden" aria-label="100-level advanced mastery progress">
+          <div id="adv-prog-bar" class="h-full rounded-full bg-light-tertiary transition-all duration-state-change" style="width: 1%;"></div>
+        </div>
+        <div id="adv-unit-pills" class="flex items-center gap-1 overflow-x-auto py-1 no-scrollbar" aria-label="Jump to advanced phonics unit"></div>
       </div>
     </header>
 
@@ -197,42 +202,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
 
       <!-- Scene Card -->
       <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwgn6jR86lPwlRDvSBULqkow5ZQGbR3wqMw6cWeM5JYiLhlKBKxkZ0clETXndYpltqWOk3g2jZiJ9lC29hKvNuaCqKv6htuNbfRZV4Gna1t9F3zf9e6YIP5qGW4Tf-fqJtbq0_DmrJ9CvDSeiEfRwN_SMlZfnxRb_KiYcMKInBxNC6hAjMSvqoJxZWowMF1HfYUtF9bq0-H-4MyQAS1soXhMAmOkVnlKmo6hF_a1F_MWdVq1CAREn9eA" alt="Peaceful sunny park path with a wooden bench under a leafy tree" class="w-full h-36 object-cover">
+        <img id="adv-scene-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA" alt="Peaceful sunny park path with a wooden bench under a leafy tree" class="w-full h-36 object-cover">
         <div class="p-gutter-lg flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between gap-gutter-md">
-            <span id="panel-eyebrow" data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary/15 text-light-tertiary font-label text-label-sm">1. Read &amp; Listen</span>
-            <button id="adv-speed-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-9 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">speed</span>
-              <span id="adv-speed-label" data-design-text-token="label-sm">0.8x</span>
-            </button>
+            <span id="panel-eyebrow" data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary/15 text-light-tertiary font-label text-label-sm">1. Read &amp; Syllabify</span>
+            <div class="flex items-center gap-gutter-xs">
+              <span id="adv-step-pill" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Step 1/3</span>
+              <button id="adv-speed-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-9 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">speed</span>
+                <span id="adv-speed-label" data-design-text-token="label-sm">0.8x</span>
+              </button>
+            </div>
           </div>
 
           <!-- Panel 1: Story & Vocabulary -->
           <div id="panel-1" class="flex flex-col gap-gutter-md">
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty">
-              My <strong>favorite</strong> place is the <strong>quiet</strong> park near our street. Every morning, birds sing above the <strong>wooden</strong> bench while I read an <strong>adventure</strong> book.
-            </p>
+            <p id="adv-rule-note" class="text-label-sm font-label text-light-primary bg-light-primary/10 px-2.5 py-1 rounded-md self-start">Rule: Divide syllables between consonants (VC/CV)</p>
+            <p id="adv-story-body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty"></p>
             <div class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tap a word to hear its syllables:</span>
-              <div class="flex flex-wrap gap-gutter-xs">
-                <button type="button" data-word="favorite" data-syl="fa · vor · ite" class="vocab-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-secondary-container/30">favorite</button>
-                <button type="button" data-word="quiet" data-syl="qui · et" class="vocab-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-secondary-container/30">quiet</button>
-                <button type="button" data-word="wooden" data-syl="wood · en" class="vocab-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-secondary-container/30">wooden</button>
-                <button type="button" data-word="adventure" data-syl="ad · ven · ture" class="vocab-btn min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-secondary-container/30">adventure</button>
-              </div>
-              <p id="vocab-syl-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary pt-gutter-xs">fa · vor · ite</p>
+              <div id="adv-vocab-chips" class="flex flex-wrap gap-gutter-xs"></div>
+              <p id="vocab-syl-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary pt-gutter-xs"></p>
             </div>
           </div>
 
           <!-- Panel 2: Vocabulary Meaning & Spelling Check -->
           <div id="panel-2" hidden class="flex flex-col gap-gutter-md">
-            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface text-balance">Which word from the story means &#34;an exciting journey&#34;?</h2>
-            <div class="grid grid-cols-2 gap-gutter-sm">
-              <button type="button" data-choice="quiet" class="quiz-choice min-h-12 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">quiet</button>
-              <button type="button" data-choice="adventure" class="quiz-choice min-h-12 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">adventure</button>
-              <button type="button" data-choice="wooden" class="quiz-choice min-h-12 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">wooden</button>
-              <button type="button" data-choice="morning" class="quiz-choice min-h-12 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container">morning</button>
-            </div>
+            <h2 id="adv-quiz-question" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface text-balance"></h2>
+            <div id="adv-quiz-choices" class="grid grid-cols-2 gap-gutter-sm"></div>
             <div id="quiz-feedback" hidden class="rounded-md p-gutter-md border font-body text-body-sm"></div>
           </div>
 
@@ -240,51 +237,234 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
           <div id="panel-3" hidden class="flex flex-col gap-gutter-md">
             <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary">KiDDoS Paradise asks:</span>
-              <p id="dialogue-prompt" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">&#34;Where is your favorite place to read?&#34;</p>
+              <p id="dialogue-prompt" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
             </div>
 
             <div class="rounded-md bg-light-secondary-container/25 border border-light-secondary-container p-gutter-md flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Your reply (read aloud):</span>
-              <p id="dialogue-reply" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">&#34;My favorite place is the quiet park!&#34;</p>
+              <p id="dialogue-reply" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
             </div>
 
             <button id="dialogue-mic-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg py-gutter-md rounded-md bg-light-tertiary text-light-on-tertiary font-label text-label-lg hover:bg-light-tertiary-container">
               <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
               <span id="dialogue-mic-label" data-design-text-token="label-lg">Tap to speak your reply</span>
             </button>
+
+            <div id="adv-cert-banner" hidden class="rounded-lg p-gutter-md border-2 border-light-secondary-container bg-light-secondary-container/20 flex flex-col gap-gutter-xs text-center">
+              <span class="font-label text-label-md text-light-primary">🏆 Grown-Up Phonics Excellency Unlocked!</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant">You completed Level 100! Open the Grown-ups Hub to view &amp; download your vibrant Excellency Certificate.</p>
+              <a href="../grownups-hub/GrownupsHub.html#certificates-panel" class="inline-flex items-center justify-center min-h-10 px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-md mt-1">Claim Excellency Certificate →</a>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- Bottom Action Row -->
-      <div class="grid grid-cols-3 gap-gutter-md pt-gutter-xs">
-        <button id="adv-hear-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-md py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">volume_up</span>
-          <span data-design-text-token="label-lg">Hear</span>
+      <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-xs">
+        <button id="adv-prev-lvl-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-sm py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Prev</span>
         </button>
 
-        <button id="adv-next-btn" type="button" class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+        <button id="adv-hear-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-sm py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">volume_up</span>
+          <span>Hear</span>
+        </button>
+
+        <button id="adv-next-btn" type="button" class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
           <span id="adv-next-label" data-design-text-token="label-lg">Next: Word Check</span>
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
         </button>
 
-        <a id="adv-finish-link" href="../learning-home-map/LearningHomeMap.html" hidden class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
-          <span data-design-text-token="label-lg">Finish &amp; Back to Path</span>
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
-        </a>
+        <button id="adv-complete-lvl-btn" type="button" hidden class="col-span-2 inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg py-gutter-md rounded-md bg-success text-on-success font-label text-label-lg">
+          <span id="adv-complete-label" data-design-text-token="label-lg">Complete &amp; Next →</span>
+        </button>
       </div>
 
     </main>
   </div>
 
-  <script>
+  <script data-stitch-original-script="e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg">
     (function () {
+      const MASTERY_KEY = 'kiddos-mastery-progress-v1';
+      const ACTIVE_KID_KEY = 'kiddos-active-kid-v2';
+
+      const UNITS = [
+        { name: 'Unit 1 · Syllable Division', rule: 'Divide syllables (VC/CV, V/CV, C+le)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA' },
+        { name: 'Unit 2 · Schwa (/ə/) Mastery', rule: 'Unstressed vowels often say /ə/ (uh)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg' },
+        { name: 'Unit 3 · Latin & Greek Roots', rule: 'Word roots carry core meaning across words', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu' },
+        { name: 'Unit 4 · Advanced Prefixes', rule: 'Prefixes change a root word’s meaning', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA' },
+        { name: 'Unit 5 · Derivational Suffixes', rule: 'Suffixes shift word class & pronunciation', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg' },
+        { name: 'Unit 6 · Silent Letter Clusters', rule: 'Silent kn, wr, gn, mb, bt, rh, ps patterns', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu' },
+        { name: 'Unit 7 · Tricky Alternations', rule: 'ough, eigh, augh, -ture, -sure & soft ch', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA' },
+        { name: 'Unit 8 · Homophones in Context', rule: 'Same sound, different spelling & meaning', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg' },
+        { name: 'Unit 9 · Idioms & Expressive Phrasing', rule: 'Natural rhythm, stress & figurative meaning', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu' },
+        { name: 'Unit 10 · Master Orator Capstone', rule: 'Complete grown-up phonics & dialogue fluency', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA' }
+      ];
+
+      // 50 curated core grown-up words & concepts expanded into 100 distinct levels
+      const CORE_TOPICS = [
+        // Unit 1: Syllable Division (1-10)
+        ['favorite', 'fa · vor · ite', 'My favorite place is the quiet park where I read an adventure book every morning.', 'quiet', 'qui · et', 'wooden', 'wood · en', 'adventure', 'ad · ven · ture', 'Which word means an exciting journey?', 'Where is your favorite place to read?', 'My favorite place is the quiet park!'],
+        ['lantern', 'lan · tern', 'We carried a bright lantern across the garden while crickets sang in the basket.', 'garden', 'gar · den', 'basket', 'bas · ket', 'cricket', 'crick · et', 'Which word divides between two middle consonants (VC/CV)?', 'What did you carry in the garden?', 'We carried a bright lantern in the garden!'],
+        ['puzzle', 'puz · zle', 'Every gentle drizzle outside makes me want to solve a wooden puzzle on the table.', 'gentle', 'gen · tle', 'table', 'ta · ble', 'drizzle', 'driz · zle', 'Which word ends with a consonant + le syllable?', 'What do you enjoy on a rainy afternoon?', 'I enjoy solving a gentle wooden puzzle!'],
+        ['tiger', 'ti · ger', 'The silent tiger padded beside the open river under a glowing crescent moon.', 'silent', 'si · lent', 'river', 'riv · er', 'open', 'o · pen', 'Which word splits after the first open vowel (V/CV)?', 'How did the tiger move by the river?', 'The tiger moved in a silent, graceful way!'],
+        ['compass', 'com · pass', 'With a brass compass and a scribbled napkin map, we explored the hidden valley.', 'napkin', 'nap · kin', 'hidden', 'hid · den', 'valley', 'val · ley', 'Which tool helps explorers find north?', 'What helps you find your way on a trail?', 'A trusty compass helps me find my way!'],
+        ['dolphin', 'dol · phin', 'A playful dolphin leaped over the harbor ripple while seagulls watched from the dock.', 'harbor', 'har · bor', 'ripple', 'rip · ple', 'seagull', 'sea · gull', 'Which ocean mammal divides as dol-phin?', 'What did you spot in the harbor?', 'I spotted a playful dolphin near the harbor!'],
+        ['carpet', 'car · pet', 'Soft velvet drapes hung beside the woven carpet in the quiet corner library.', 'velvet', 'vel · vet', 'corner', 'cor · ner', 'woven', 'wo · ven', 'Which word means a thick floor covering?', 'Describe your cozy reading spot.', 'My cozy spot has a soft woven carpet!'],
+        ['cactus', 'cac · tus', 'A prickly cactus stood in the desert canyon where a lizard rested on a boulder.', 'desert', 'des · ert', 'canyon', 'can · yon', 'lizard', 'liz · ard', 'Which word names a deep rocky gorge?', 'What grows in the sunny desert canyon?', 'A tall green cactus grows in the canyon!'],
+        ['goblin', 'gob · lin', 'In the comic chapter, a friendly goblin baked a pumpkin muffin for the dragon.', 'chapter', 'chap · ter', 'pumpkin', 'pump · kin', 'muffin', 'muf · fin', 'Which word names a section of a book?', 'What happened in that story chapter?', 'A friendly goblin baked a pumpkin muffin!'],
+        ['plastic', 'plas · tic', 'We sorted every plastic bottle and metal magnet into neat labeled bins today.', 'bottle', 'bot · tle', 'metal', 'met · al', 'magnet', 'mag · net', 'Which word ends in consonant + le?', 'How do we help keep our park clean?', 'We sort plastic bottles into recycling bins!'],
+        // Unit 2: Schwa Mastery (11-20)
+        ['banana', 'ba · na · na', 'For breakfast, Elena sliced a yellow banana and poured vanilla yogurt into a bowl.', 'vanilla', 'va · nil · la', 'breakfast', 'break · fast', 'yellow', 'yel · low', 'Which word has two unstressed schwa (/ə/) sounds?', 'What fruit did you add to breakfast?', 'I added a sweet yellow banana!'],
+        ['elephant', 'el · e · phant', 'An enormous elephant sprayed cool water near the savannah acacia tree.', 'enormous', 'e · nor · mous', 'water', 'wa · ter', 'savannah', 'sa · van · nah', 'Which word means very large?', 'What did the elephant do by the tree?', 'The enormous elephant sprayed cool water!'],
+        ['pencil', 'pen · cil', 'With a sharp pencil, Marco sketched a spiral galaxy on a blank envelope.', 'spiral', 'spi · ral', 'galaxy', 'gal · ax · y', 'envelope', 'en · ve · lope', 'Which word has a schwa in its second syllable (-cil)?', 'What did you draw with your pencil?', 'I sketched a bright spiral galaxy!'],
+        ['family', 'fam · i · ly', 'Our whole family gathered around the sofa to share a joyful holiday album.', 'gather', 'gath · er', 'holiday', 'hol · i · day', 'album', 'al · bum', 'Which word means a book of treasured photos?', 'What does your family enjoy together?', 'My family loves looking through our photo album!'],
+        ['balloon', 'bal · loon', 'A crimson balloon floated above the festival parade as musicians played.', 'crimson', 'crim · son', 'festival', 'fes · ti · val', 'parade', 'pa · rade', 'Which word starts with an unstressed schwa syllable (ba-)?', 'What floated above the parade?', 'A bright crimson balloon floated overhead!'],
+        ['compassion', 'com · pas · sion', 'Showing kindness and compassion helps every new student feel welcome at school.', 'student', 'stu · dent', 'welcome', 'wel · come', 'kindness', 'kind · ness', 'Which word means deep care for others?', 'How do we welcome a new classmate?', 'We greet them with kindness and compassion!'],
+        ['camera', 'cam · e · ra', 'She focused her camera on the distant mountain summit before sunset.', 'distant', 'dis · tant', 'mountain', 'moun · tain', 'summit', 'sum · mit', 'Which word means the highest peak of a mountain?', 'What did she capture with her camera?', 'She captured the distant mountain summit!'],
+        ['chocolate', 'choc · o · late', 'Warm chocolate aroma drifted from the bakery kitchen onto the quiet avenue.', 'aroma', 'a · ro · ma', 'kitchen', 'kitch · en', 'avenue', 'av · e · nue', 'Which word means a pleasant smell?', 'What smelled delicious on the avenue?', 'Warm chocolate drifted from the bakery!'],
+        ['animal', 'an · i · mal', 'Every woodland animal prepares a cozy shelter before the winter season arrives.', 'shelter', 'shel · ter', 'winter', 'win · ter', 'season', 'sea · son', 'Which word has a schwa in -mal?', 'What do woodland animals build before winter?', 'They prepare a warm, cozy shelter!'],
+        ['calendar', 'cal · en · dar', 'We circled the science carnival date on our kitchen calendar with a green marker.', 'science', 'sci · ence', 'carnival', 'car · ni · val', 'marker', 'mar · ker', 'Which word tracks days and months?', 'What date did you circle on the calendar?', 'We circled the school science carnival!'],
+        // Unit 3: Latin & Greek Roots (21-30)
+        ['biology', 'bi · ol · o · gy', 'In biology class, we studied how ocean habitats support colorful coral reefs.', 'habitat', 'hab · i · tat', 'colorful', 'col · or · ful', 'ocean', 'o · cean', 'Which root means "life" (bio)?', 'What do you learn in biology?', 'In biology we learn about living things!'],
+        ['geography', 'ge · og · ra · phy', 'Studying geography helps us map rivers, deserts, and continents around the globe.', 'continent', 'con · ti · nent', 'globe', 'globe', 'atlas', 'at · las', 'Which root means "earth" (geo)?', 'Why is geography helpful?', 'Geography helps us understand Earth and maps!'],
+        ['telescope', 'tel · e · scope', 'Through a backyard telescope, we spotted Saturn’s rings and distant starlight.', 'distant', 'dis · tant', 'starlight', 'star · light', 'planet', 'plan · et', 'Which root means "far" (tele)?', 'What can you see through a telescope?', 'We can spot planets and distant stars!'],
+        ['autograph', 'au · to · graph', 'The kind author signed an autograph inside my favorite hardcover mystery novel.', 'author', 'au · thor', 'mystery', 'mys · ter · y', 'novel', 'nov · el', 'Which root means "write" (graph)?', 'What did the author sign in your book?', 'The author signed a neat autograph!'],
+        ['transport', 'trans · port', 'Cargo ships transport fresh grain and fruit across wide oceans to busy ports.', 'cargo', 'car · go', 'harbor', 'har · bor', 'export', 'ex · port', 'Which root means "carry" (port)?', 'How do ships help communities?', 'Cargo ships transport food across the ocean!'],
+        ['construct', 'con · struct', 'Young engineers construct sturdy bridges using wooden beams and clever geometry.', 'engineer', 'en · gi · neer', 'sturdy', 'stur · dy', 'structure', 'struc · ture', 'Which root means "build" (struct)?', 'What did the young engineers construct?', 'They constructed a sturdy wooden bridge!'],
+        ['predict', 'pre · dict', 'Weather scientists predict tomorrow’s forecast by tracking swirling cloud patterns.', 'forecast', 'fore · cast', 'pattern', 'pat · tern', 'radar', 'ra · dar', 'Which root means "say or tell" (dict)?', 'How do scientists predict the weather?', 'They track clouds and radar to predict it!'],
+        ['visible', 'vis · i · ble', 'After the morning fog cleared, the snowy lighthouse became clearly visible.', 'lighthouse', 'light · house', 'clear', 'clear', 'vision', 'vi · sion', 'Which root means "see" (vis)?', 'What became visible after the fog lifted?', 'The tall snowy lighthouse became visible!'],
+        ['chronicle', 'chron · i · cle', 'Grandpa’s journal is a lively chronicle of family adventures across fifty years.', 'journal', 'jour · nal', 'memory', 'mem · o · ry', 'history', 'his · to · ry', 'Which root means "time" (chron)?', 'What is inside Grandpa’s chronicle?', 'It holds fifty years of family adventures!'],
+        ['thermometer', 'ther · mom · e · ter', 'A silver thermometer measures exact temperature inside our cozy greenhouse.', 'temperature', 'tem · per · a · ture', 'greenhouse', 'green · house', 'measure', 'meas · ure', 'Which root means "heat" (therm)?', 'What does a thermometer measure?', 'A thermometer measures exact temperature!'],
+        // Unit 4: Advanced Prefixes (31-40)
+        ['discover', 'dis · cov · er', 'Curious hikers often discover rare wildflowers hidden beside mossy boulders.', 'wildflower', 'wild · flow · er', 'curious', 'cu · ri · ous', 'mossy', 'moss · y', 'Which prefix means "not" or "uncover" (dis-)?', 'What did the hikers discover?', 'They discovered rare wildflowers by the rocks!'],
+        ['misunderstand', 'mis · un · der · stand', 'When we listen patiently, we rarely misunderstand a friend’s message.', 'patiently', 'pa · tient · ly', 'message', 'mes · sage', 'listen', 'lis · ten', 'Which prefix means "wrongly" (mis-)?', 'How can we avoid misunderstanding others?', 'We can listen patiently and ask kindly!'],
+        ['international', 'in · ter · na · tion · al', 'Athletes from many countries cheered at the international sports festival.', 'country', 'coun · try', 'athlete', 'ath · lete', 'festival', 'fes · ti · val', 'Which prefix means "between or among" (inter-)?', 'Who joined the international festival?', 'Athletes from many countries joined together!'],
+        ['submarine', 'sub · ma · rine', 'A yellow research submarine dove deep beneath the glowing ocean waves.', 'beneath', 'be · neath', 'research', 're · search', 'ocean', 'o · cean', 'Which prefix means "under" (sub-)?', 'Where did the submarine travel?', 'It dove deep beneath the ocean waves!'],
+        ['transform', 'trans · form', 'Warm sunlight and water transform a tiny seed into a towering sunflower.', 'sunflower', 'sun · flow · er', 'sunlight', 'sun · light', 'towering', 'tow · er · ing', 'Which prefix means "across or change" (trans-)?', 'What transforms a seed into a flower?', 'Sunlight and water transform the tiny seed!'],
+        ['superhero', 'su · per · he · ro', 'Even without a cape, a helpful neighbor can be an everyday superhero.', 'neighbor', 'neigh · bor', 'helpful', 'help · ful', 'everyday', 'ev · ery · day', 'Which prefix means "above or extra" (super-)?', 'How can someone be an everyday superhero?', 'By being a kind and helpful neighbor!'],
+        ['antiseptic', 'an · ti · sep · tic', 'Clean water and gentle soap help keep scraped knees safe and healthy.', 'healthy', 'heal · thy', 'gentle', 'gen · tle', 'safety', 'safe · ty', 'Which prefix means "against" (anti-)?', 'What keeps a scraped knee clean?', 'Clean water and gentle soap keep it safe!'],
+        ['multicolor', 'mul · ti · col · or', 'A multicolor quilt kept us warm while we told stories by the fireplace.', 'fireplace', 'fire · place', 'quilt', 'quilt', 'story', 'sto · ry', 'Which prefix means "many" (multi-)?', 'What kept you warm by the fireplace?', 'A bright multicolor quilt kept us warm!'],
+        ['preview', 'pre · view', 'Good readers preview the headings and pictures before reading a new chapter.', 'heading', 'head · ing', 'picture', 'pic · ture', 'chapter', 'chap · ter', 'Which prefix means "before" (pre-)?', 'What do good readers do before reading?', 'They preview the headings and pictures!'],
+        ['unbelievable', 'un · be · liev · a · ble', 'The magician’s disappearing coin trick looked completely unbelievable to the crowd.', 'magician', 'ma · gi · cian', 'crowd', 'crowd', 'trick', 'trick', 'Which prefix makes "believable" mean "not believable"?', 'How was the magic show?', 'The coin trick was unbelievable!'],
+        // Unit 5: Derivational Suffixes (41-50)
+        ['celebration', 'cel · e · bra · tion', 'The whole neighborhood joined the joyful celebration with music and lanterns.', 'neighborhood', 'neigh · bor · hood', 'joyful', 'joy · ful', 'lantern', 'lan · tern', 'Which suffix turns "celebrate" into a noun (-tion)?', 'What made the celebration special?', 'Music, lanterns, and neighbors made it special!'],
+        ['comprehension', 'com · pre · hen · sion', 'Reading slowly and asking questions builds strong story comprehension.', 'question', 'ques · tion', 'reading', 'read · ing', 'strong', 'strong', 'Which suffix means "the act of understanding" (-sion)?', 'How do we build reading comprehension?', 'By reading carefully and asking questions!'],
+        ['courageous', 'cou · ra · geous', 'The courageous firefighter rescued a frightened kitten from the tall oak tree.', 'firefighter', 'fire · fight · er', 'rescue', 'res · cue', 'kitten', 'kit · ten', 'Which suffix means "full of" (-ous)?', 'Who rescued the kitten from the tree?', 'The courageous firefighter rescued it!'],
+        ['achievement', 'a · chieve · ment', 'Finishing a hundred phonics levels is an awesome achievement to celebrate!', 'celebrate', 'cel · e · brate', 'awesome', 'awe · some', 'level', 'lev · el', 'Which suffix turns "achieve" into a noun (-ment)?', 'What is a big achievement for you?', 'Finishing my phonics levels is a huge achievement!'],
+        ['kindness', 'kind · ness', 'One small act of kindness can brighten someone’s entire afternoon.', 'brighten', 'brigh · ten', 'entire', 'en · tire', 'afternoon', 'af · ter · noon', 'Which suffix means "the state of being" (-ness)?', 'What can brighten a friend’s day?', 'One small act of kindness!'],
+        ['comfortable', 'com · fort · a · ble', 'This sunny window seat is the most comfortable spot for reading poetry.', 'poetry', 'po · et · ry', 'window', 'win · dow', 'sunny', 'sun · ny', 'Which suffix means "able to give comfort" (-able)?', 'Where do you like to read poetry?', 'On this comfortable sunny window seat!'],
+        ['incredible', 'in · cred · i · ble', 'We saw an incredible meteor shower streak across the midnight sky.', 'meteor', 'me · te · or', 'midnight', 'mid · night', 'shower', 'show · er', 'Which suffix means "capable of being" (-ible)?', 'What did you see in the midnight sky?', 'We saw an incredible meteor shower!'],
+        ['technology', 'tech · nol · o · gy', 'Modern technology lets learners practice English anywhere in the world.', 'modern', 'mod · ern', 'learner', 'learn · er', 'practice', 'prac · tice', 'Which suffix means "the study or craft of" (-logy)?', 'How does technology help learners?', 'It lets us practice anywhere in the world!'],
+        ['scientist', 'sci · en · tist', 'A curious scientist tests careful experiments in the bright laboratory.', 'experiment', 'ex · per · i · ment', 'curious', 'cu · ri · ous', 'laboratory', 'lab · o · ra · to · ry', 'Which suffix means "a person who practices" (-ist)?', 'What does a scientist do in a lab?', 'A scientist tests careful experiments!'],
+        ['curiosity', 'cu · ri · os · i · ty', 'Healthy curiosity inspires explorers to ask thoughtful questions every day.', 'explorer', 'ex · plor · er', 'thoughtful', 'thought · ful', 'inspire', 'in · spire', 'Which suffix turns "curious" into a noun (-ity)?', 'What inspires explorers to ask questions?', 'Healthy curiosity inspires them!'],
+        // Unit 6: Silent Letter Clusters (51-60)
+        ['knowledge', 'knowl · edge', 'Sharing knowledge with younger siblings makes learning twice as fun.', 'sibling', 'sib · ling', 'learning', 'learn · ing', 'share', 'share', 'Which word starts with a silent k (kn-)?', 'What makes learning even more fun?', 'Sharing knowledge with others!'],
+        ['wrestle', 'wres · tle', 'The playful puppies wrestle gently on the soft green lawn.', 'playful', 'play · ful', 'puppy', 'pup · py', 'gentle', 'gen · tle', 'Which word has a silent w AND silent t?', 'What are the puppies doing on the lawn?', 'The puppies wrestle playfully on the grass!'],
+        ['gnome', 'gnome', 'A tiny painted garden gnome stood beside the blooming tulip bed.', 'garden', 'gar · den', 'tulip', 'tu · lip', 'bloom', 'bloom', 'Which word starts with a silent g (gn-)?', 'What stood beside the tulip bed?', 'A tiny painted garden gnome!'],
+        ['climb', 'climb', 'Careful hikers climb the winding trail to reach the misty overlook.', 'winding', 'wind · ing', 'trail', 'trail', 'misty', 'mis · ty', 'Which word ends with a silent b (-mb)?', 'Where did the hikers climb?', 'They climbed up to the misty overlook!'],
+        ['doubt', 'doubt', 'There is no doubt that daily reading builds confidence and vocabulary.', 'daily', 'dai · ly', 'confidence', 'con · fi · dence', 'build', 'build', 'Which word has a silent b before t (-bt)?', 'What builds reading confidence?', 'Daily reading builds confidence without a doubt!'],
+        ['whistle', 'whis · tle', 'The coach blew a silver whistle to start the friendly relay race.', 'silver', 'sil · ver', 'relay', 're · lay', 'coach', 'coach', 'Which word has a silent t in -stle?', 'What started the relay race?', 'The coach blew a silver whistle!'],
+        ['autumn', 'au · tumn', 'Crisp autumn breezes swirl orange maple leaves across the quiet street.', 'breeze', 'breeze', 'maple', 'ma · ple', 'swirl', 'swirl', 'Which word ends with a silent n (-mn)?', 'What happens in autumn?', 'Crisp breezes swirl orange maple leaves!'],
+        ['rhythm', 'rhythm', 'Clapping to the steady rhythm helped everyone sing in harmony.', 'steady', 'stead · y', 'harmony', 'har · mo · ny', 'clap', 'clap', 'Which word starts with a silent h (rh-)?', 'What helped everyone sing together?', 'Clapping to the steady rhythm!'],
+        ['psychology', 'psy · chol · o · gy', 'Understanding how memory works is an exciting part of psychology.', 'memory', 'mem · o · ry', 'exciting', 'ex · cit · ing', 'mind', 'mind', 'Which word starts with a silent p (ps-)?', 'What does psychology study?', 'It studies how our mind and memory work!'],
+        ['knight', 'knight', 'A brave knight polished his shield before riding through the castle gate.', 'shield', 'shield', 'castle', 'cas · tle', 'brave', 'brave', 'Which word has both silent k and silent gh?', 'Where did the knight ride?', 'He rode through the castle gate!'],
+        // Unit 7: Tricky Alternations (61-70)
+        ['through', 'through', 'Sunlight streamed through the tall pine branches onto the forest path.', 'sunlight', 'sun · light', 'forest', 'for · est', 'branch', 'branch', 'Which word uses "ough" to make the /oo/ sound?', 'Where did the sunlight stream?', 'Sunlight streamed through the pine branches!'],
+        ['neighbor', 'neigh · bor', 'Our friendly neighbor brought freshly baked sourdough bread this morning.', 'sourdough', 'sour · dough', 'freshly', 'fresh · ly', 'morning', 'morn · ing', 'Which word uses "eigh" to make the long /a/ sound?', 'What did your neighbor bring?', 'Our neighbor brought fresh sourdough bread!'],
+        ['laughter', 'laugh · ter', 'Warm laughter filled the living room during our family board game night.', 'family', 'fam · i · ly', 'living', 'liv · ing', 'board', 'board', 'Which word uses "augh" with an /f/ sound?', 'What filled the living room?', 'Warm laughter filled the room!'],
+        ['adventure', 'ad · ven · ture', 'Every nature walk feels like a miniature adventure when you look closely.', 'nature', 'na · ture', 'miniature', 'min · i · a · ture', 'closely', 'close · ly', 'Which ending makes the /cher/ sound (-ture)?', 'What makes a nature walk exciting?', 'Looking closely turns it into a miniature adventure!'],
+        ['treasure', 'trea · sure', 'The museum displayed a golden treasure chest from an ancient sunken ship.', 'museum', 'mu · se · um', 'ancient', 'an · cient', 'golden', 'gold · en', 'Which ending makes the /zher/ sound (-sure)?', 'What was displayed in the museum?', 'A golden treasure chest from an ancient ship!'],
+        ['orchestra', 'or · ches · tra', 'The school orchestra tuned their violins before the spring concert began.', 'violin', 'vi · o · lin', 'concert', 'con · cert', 'spring', 'spring', 'Which word uses "ch" to make the /k/ sound?', 'What did the orchestra do before the concert?', 'They tuned their violins together!'],
+        ['chef', 'chef', 'The talented chef prepared a delicious spinach quiche for lunch.', 'quiche', 'quiche', 'delicious', 'de · li · cious', 'spinach', 'spin · ach', 'Which word uses "ch" to make the /sh/ sound?', 'What did the chef prepare for lunch?', 'The chef prepared a delicious spinach quiche!'],
+        ['science', 'sci · ence', 'In science lab, we observed how crystals form under a microscope.', 'crystal', 'crys · tal', 'microscope', 'mi · cro · scope', 'observe', 'ob · serve', 'Which word uses "sc" to make the /s/ sound?', 'What did you observe in science lab?', 'We observed crystals under a microscope!'],
+        ['station', 'sta · tion', 'The express train arrived at the central station right on schedule.', 'express', 'ex · press', 'central', 'cen · tral', 'schedule', 'sched · ule', 'Which ending uses "ti" to make the /sh/ sound?', 'Where did the express train arrive?', 'It arrived at the central station on time!'],
+        ['special', 'spe · cial', 'Receiving a handwritten letter from a pen pal feels truly special.', 'letter', 'let · ter', 'pen pal', 'pen · pal', 'truly', 'tru · ly', 'Which word uses "ci" to make the /sh/ sound?', 'What feels special to receive?', 'A handwritten letter from a pen pal!'],
+        // Unit 8: Homophones in Context (71-80)
+        ['whether', 'wheth · er', 'We checked the weather forecast to see whether to bring umbrellas.', 'weather', 'weath · er', 'umbrella', 'um · brel · la', 'check', 'check', 'Which word means "if" (whether vs. weather)?', 'Why did you check the forecast?', 'To see whether we needed umbrellas!'],
+        ['their', 'their', 'The students hung their coats over there before they’re called to line up.', 'there', 'there', 'they’re', 'they’re', 'coat', 'coat', 'Which spelling shows ownership (their/there/they’re)?', 'Where did the students hang their coats?', 'They hung their coats over there!'],
+        ['peace', 'peace', 'Sharing a warm piece of pie brought sweet peace to the afternoon.', 'piece', 'piece', 'sweet', 'sweet', 'pie', 'pie', 'Which word means "calm and quiet" (peace/piece)?', 'What did everyone share this afternoon?', 'Everyone shared a warm piece of pie!'],
+        ['brake', 'brake', 'Tap the bike brake gently so you don’t break the spokes on the curb.', 'break', 'break', 'spoke', 'spoke', 'curb', 'curb', 'Which spelling means "to stop a wheel" (brake/break)?', 'How should you stop your bike?', 'Tap the bike brake gently!'],
+        ['flour', 'flour', 'We sifted white flour to bake a loaf shaped like a daisy flower.', 'flower', 'flow · er', 'daisy', 'dai · sy', 'sift', 'sift', 'Which word is used for baking bread (flour/flower)?', 'What did you bake with the flour?', 'We baked a loaf shaped like a flower!'],
+        ['stationary', 'sta · tion · a · ry', 'The stationary easel held colorful stationery paper for painting letters.', 'stationery', 'sta · tion · er · y', 'easel', 'ea · sel', 'letter', 'let · ter', 'Which word means "not moving" (-ary vs. -ery)?', 'What was resting on the easel?', 'Colorful stationery paper for writing letters!'],
+        ['principal', 'prin · ci · pal', 'Our kind school principal taught an important principle about fairness.', 'principle', 'prin · ci · ple', 'fairness', 'fair · ness', 'school', 'school', 'Which word means "head of a school" (-pal vs. -ple)?', 'What did the principal teach?', 'She taught an important principle of fairness!'],
+        ['dessert', 'des · sert', 'After crossing the sandy desert, we enjoyed cold mango ice cream for dessert.', 'desert', 'des · ert', 'mango', 'man · go', 'sandy', 'sand · y', 'Which word has two s’s and means a sweet treat?', 'What did you have for dessert?', 'We enjoyed cold mango ice cream!'],
+        ['aloud', 'a · loud', 'Reading stories aloud is always allowed inside our lively reading club.', 'allowed', 'al · lowed', 'lively', 'live · ly', 'club', 'club', 'Which word means "with your voice" (aloud/allowed)?', 'What is encouraged in the reading club?', 'Reading stories aloud is always welcome!'],
+        ['patience', 'pa · tience', 'Doctors care for their patients with calm skill and steady patience.', 'patients', 'pa · tients', 'doctor', 'doc · tor', 'steady', 'stead · y', 'Which word means "staying calm while waiting" (-ce vs. -ts)?', 'How do doctors care for patients?', 'With calm skill and steady patience!'],
+        // Unit 9: Idioms & Expressive Phrasing (81-90)
+        ['curious', 'cu · ri · ous', 'Always "read between the lines" to discover the deeper meaning in a story.', 'meaning', 'mean · ing', 'deeper', 'deep · er', 'story', 'sto · ry', 'What does "read between the lines" mean?', 'How do we find deeper meaning in stories?', 'We look for clues and read between the lines!'],
+        ['confident', 'con · fi · dent', 'Before the school play, Mia told her friend, "Break a leg!" with a big smile.', 'smile', 'smile', 'friend', 'friend', 'play', 'play', 'What does the idiom "Break a leg!" mean?', 'What do you say to wish a performer luck?', 'We smile and say, "Break a leg!"'],
+        ['breeze', 'breeze', 'After practicing all week, the spelling quiz felt like "a piece of cake!"', 'spelling', 'spell · ing', 'practice', 'prac · tice', 'quiz', 'quiz', 'What does "a piece of cake" mean here?', 'How did the quiz feel after practicing?', 'It felt like a piece of cake!'],
+        ['enthusiasm', 'en · thu · si · asm', 'With great enthusiasm, Leo jumped right in to "lend a hand" with cleanup.', 'cleanup', 'clean · up', 'jump', 'jump', 'help', 'help', 'What does "lend a hand" mean?', 'How did Leo help with cleanup?', 'He jumped in to lend a hand!'],
+        ['weather', 'weath · er', 'Even when someone feels "under the weather," a cheerful card lifts their spirits.', 'cheerful', 'cheer · ful', 'spirit', 'spir · it', 'card', 'card', 'What does "under the weather" mean?', 'How can you cheer up a sick friend?', 'Send a cheerful card to lift their spirits!'],
+        ['observe', 'ob · serve', 'As an "early bird," Maya catches the quiet sunrise before the neighborhood wakes.', 'sunrise', 'sun · rise', 'early', 'ear · ly', 'quiet', 'qui · et', 'What does being an "early bird" mean?', 'What does Maya enjoy in the morning?', 'She catches the quiet sunrise!'],
+        ['harmony', 'har · mo · ny', 'When teammates "pull together," even the biggest project finishes smoothly.', 'teammate', 'team · mate', 'project', 'proj · ect', 'smoothly', 'smooth · ly', 'What does "pull together" mean?', 'How do teammates finish big projects?', 'They pull together in harmony!'],
+        ['imagination', 'i · mag · i · na · tion', 'A great book lets your imagination "sail away" to distant galaxies.', 'galaxy', 'gal · ax · y', 'distant', 'dis · tant', 'sail', 'sail', 'Which word means "forming creative pictures in your mind"?', 'Where does a great book take you?', 'It lets my imagination sail away!'],
+        ['perseverance', 'per · se · ver · an · ce', 'With steady perseverance, you can "weather any storm" and reach your goals.', 'steady', 'stead · y', 'goal', 'goal', 'storm', 'storm', 'Which word means "never giving up"?', 'What helps you reach big goals?', 'Steady perseverance helps me reach my goals!'],
+        ['articulate', 'ar · tic · u · late', 'Speaking clearly helps you "get your point across" to any audience.', 'audience', 'au · di · ence', 'clearly', 'clear · ly', 'point', 'point', 'Which word means "speaking clearly and effectively"?', 'Why is clear speaking helpful?', 'It helps us get our point across!'],
+        // Unit 10: Master Orator Capstone (91-100)
+        ['eloquent', 'el · o · quent', 'An eloquent speaker chooses vivid words that paint clear pictures for listeners.', 'vivid', 'viv · id', 'listener', 'lis · ten · er', 'speaker', 'speak · er', 'Which word means "fluent, persuasive, and expressive"?', 'How does an eloquent speaker sound?', 'They use vivid words that paint clear pictures!'],
+        ['phonology', 'pho · nol · o · gy', 'Understanding phonology—how sounds form words—unlocks thousands of new books.', 'thousand', 'thou · sand', 'unlock', 'un · lock', 'sound', 'sound', 'Which word means "the system of speech sounds"?', 'What does understanding phonology unlock?', 'It unlocks thousands of new books!'],
+        ['morphology', 'mor · phol · o · gy', 'Exploring morphology shows how prefixes, roots, and suffixes snap together like bricks.', 'prefix', 'pre · fix', 'suffix', 'suf · fix', 'root', 'root', 'Which word means "the study of word parts"?', 'How do word parts work together?', 'Prefixes, roots, and suffixes snap together!'],
+        ['orthography', 'or · thog · ra · phy', 'English orthography blends sound patterns, word history, and clever spelling rules.', 'pattern', 'pat · tern', 'history', 'his · to · ry', 'rule', 'rule', 'Which word means "the conventional spelling system"?', 'What shapes English spelling?', 'Sound patterns, history, and spelling rules!'],
+        ['comprehend', 'com · pre · hend', 'Strong readers pause, visualize scenes, and comprehend both facts and feelings.', 'visualize', 'vis · u · al · ize', 'feeling', 'feel · ing', 'pause', 'pause', 'Which word means "to understand fully"?', 'What do strong readers do as they read?', 'They pause, visualize, and comprehend!'],
+        ['articulation', 'ar · tic · u · la · tion', 'Crisp articulation makes every syllable shine when reading poetry on stage.', 'syllable', 'syl · la · ble', 'poetry', 'po · et · ry', 'stage', 'stage', 'Which word means "clear pronunciation of sounds"?', 'What helps poetry shine on stage?', 'Crisp articulation of every syllable!'],
+        ['vocabulary', 'vo · cab · u · lar · y', 'Every new chapter expands your vocabulary and sharpens how you express ideas.', 'expand', 'ex · pand', 'sharpen', 'shar · pen', 'idea', 'i · de · a', 'Which word means "all the words you know and use"?', 'How do new chapters help you grow?', 'They expand my vocabulary and sharpen ideas!'],
+        ['enthusiastic', 'en · thu · si · as · tic', 'An enthusiastic reader brings characters to life with warm tone and expression.', 'character', 'char · ac · ter', 'expression', 'ex · pres · sion', 'tone', 'tone', 'Which word means "showing lively excitement"?', 'How do you bring characters to life?', 'With warm tone and enthusiastic expression!'],
+        ['accomplishment', 'ac · com · plish · ment', 'Mastering every phonics pattern is a proud accomplishment that lasts a lifetime.', 'lifetime', 'life · time', 'master', 'mas · ter', 'proud', 'proud', 'Which word means "something achieved with effort"?', 'How do you feel after mastering phonics?', 'It is a proud accomplishment for life!'],
+        ['excellence', 'ex · cel · lence', 'Congratulations! Your curiosity, fluency, and dedication shine with true excellence!', 'curiosity', 'cu · ri · os · i · ty', 'fluency', 'flu · en · cy', 'dedication', 'ded · i · ca · tion', 'Which word crowns your 100-level phonics mastery?', 'Are you ready for your Grown-Up Excellency Certificate?', 'Yes! I mastered all 100 phonics levels with excellence!']
+      ];
+
+      const levels = CORE_TOPICS.map((t, idx) => {
+        const unit = UNITS[Math.floor(idx / 10)];
+        return {
+          level: idx + 1,
+          unitName: unit.name,
+          rule: unit.rule,
+          img: unit.img,
+          story: t[2],
+          vocab: [
+            { word: t[0], syl: t[1] },
+            { word: t[3], syl: t[4] },
+            { word: t[5], syl: t[6] },
+            { word: t[7], syl: t[8] }
+          ],
+          quizQ: t[9],
+          quizAnswer: t[0],
+          quizChoices: [t[3], t[0], t[5], t[7]],
+          dialogueQ: t[10],
+          dialogueA: t[11]
+        };
+      });
+
+      function getKidId() {
+        try { return JSON.parse(localStorage.getItem(ACTIVE_KID_KEY)) || 'kid-1'; } catch (e) { return 'kid-1'; }
+      }
+      function readMastery() {
+        try {
+          const all = JSON.parse(localStorage.getItem(MASTERY_KEY)) || {};
+          const kidId = getKidId();
+          if (!all[kidId]) all[kidId] = { growing: [], advanced: [] };
+          if (!Array.isArray(all[kidId].growing)) all[kidId].growing = [];
+          if (!Array.isArray(all[kidId].advanced)) all[kidId].advanced = [];
+          return { all, kidId, data: all[kidId] };
+        } catch (e) {
+          return { all: {}, kidId: 'kid-1', data: { growing: [], advanced: [] } };
+        }
+      }
+      function markAdvancedMastered(lvl) {
+        const state = readMastery();
+        if (!state.data.advanced.includes(lvl)) {
+          state.data.advanced.push(lvl);
+          state.all[state.kidId] = state.data;
+          try { localStorage.setItem(MASTERY_KEY, JSON.stringify(state.all)); } catch (e) {}
+        }
+      }
+
+      let currentIdx = 0;
       let step = 1;
       let rate = 0.8;
-
-      const storyText = 'My favorite place is the quiet park near our street. Every morning, birds sing above the wooden bench while I read an adventure book.';
-      const quizText = 'Which word from the story means an exciting journey?';
-      const dialogueText = 'Where is your favorite place to read? My favorite place is the quiet park!';
 
       function speak(text) {
         try {
@@ -297,66 +477,120 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         } catch (e) {}
       }
 
+      function renderUnitPills() {
+        const wrap = document.getElementById('adv-unit-pills');
+        if (!wrap) return;
+        const activeUnit = Math.floor(currentIdx / 10);
+        wrap.innerHTML = '';
+        for (let u = 0; u < 10; u++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = u === activeUnit
+            ? 'shrink-0 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm'
+            : 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container';
+          btn.textContent = 'U' + (u + 1);
+          btn.title = UNITS[u].name;
+          btn.addEventListener('click', () => {
+            currentIdx = u * 10;
+            step = 1;
+            updateView();
+          });
+          wrap.appendChild(btn);
+        }
+      }
+
       function updateView() {
-        document.getElementById('step-counter').textContent = step + ' / 3';
+        const lv = levels[currentIdx];
+        const masteredTotal = readMastery().data.advanced.length;
+        document.getElementById('step-counter').textContent = 'Level ' + lv.level + ' / ' + levels.length;
+        document.getElementById('adv-unit-label').textContent = lv.unitName;
+        document.getElementById('adv-mastered-count').textContent = masteredTotal + ' / 100 mastered';
+        document.getElementById('adv-prog-bar').style.width = Math.max(1, lv.level) + '%';
+        document.getElementById('adv-scene-img').src = lv.img;
+        document.getElementById('adv-rule-note').textContent = 'Rule: ' + lv.rule;
+        document.getElementById('adv-step-pill').textContent = 'Step ' + step + '/3';
+        renderUnitPills();
+
         document.getElementById('panel-1').toggleAttribute('hidden', step !== 1);
         document.getElementById('panel-2').toggleAttribute('hidden', step !== 2);
         document.getElementById('panel-3').toggleAttribute('hidden', step !== 3);
 
-        const p2 = document.getElementById('adv-prog-2');
-        const p3 = document.getElementById('adv-prog-3');
-        p2.className = 'h-2 rounded-full transition-colors duration-state-change ' + (step >= 2 ? 'bg-light-tertiary' : 'bg-light-surface-container-high');
-        p3.className = 'h-2 rounded-full transition-colors duration-state-change ' + (step >= 3 ? 'bg-light-tertiary' : 'bg-light-surface-container-high');
+        // Panel 1 content
+        document.getElementById('adv-story-body').textContent = lv.story;
+        const chipsWrap = document.getElementById('adv-vocab-chips');
+        chipsWrap.innerHTML = '';
+        lv.vocab.forEach((v) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-secondary-container/30';
+          btn.textContent = v.word;
+          btn.addEventListener('click', () => {
+            document.getElementById('vocab-syl-readout').textContent = v.syl;
+            speak(v.word);
+          });
+          chipsWrap.appendChild(btn);
+        });
+        document.getElementById('vocab-syl-readout').textContent = lv.vocab[0].syl;
+
+        // Panel 2 content
+        document.getElementById('adv-quiz-question').textContent = lv.quizQ;
+        const quizWrap = document.getElementById('adv-quiz-choices');
+        const fb = document.getElementById('quiz-feedback');
+        fb.setAttribute('hidden', '');
+        quizWrap.innerHTML = '';
+        lv.quizChoices.forEach((choice) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'min-h-12 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container';
+          btn.textContent = choice;
+          btn.addEventListener('click', () => {
+            fb.removeAttribute('hidden');
+            if (choice === lv.quizAnswer) {
+              fb.className = 'rounded-md p-gutter-md border bg-success-container/40 border-success/40 text-on-success-container font-body text-body-sm';
+              fb.textContent = 'Correct! "' + lv.quizAnswer + '" (' + lv.vocab[0].syl + ') fits the rule!';
+              speak('Correct! ' + lv.quizAnswer);
+            } else {
+              fb.className = 'rounded-md p-gutter-md border bg-light-secondary-container/35 border-light-secondary-container text-light-on-surface font-body text-body-sm';
+              fb.textContent = 'Not quite—check the syllables and try another word!';
+              speak(choice);
+            }
+          });
+          quizWrap.appendChild(btn);
+        });
+
+        // Panel 3 content
+        document.getElementById('dialogue-prompt').textContent = '"' + lv.dialogueQ + '"';
+        document.getElementById('dialogue-reply').textContent = '"' + lv.dialogueA + '"';
+        document.getElementById('dialogue-mic-label').textContent = 'Tap to speak your reply';
+        document.getElementById('adv-cert-banner').toggleAttribute('hidden', lv.level < 100 && masteredTotal < 100);
 
         const eyebrow = document.getElementById('panel-eyebrow');
         const nextLabel = document.getElementById('adv-next-label');
         const nextBtn = document.getElementById('adv-next-btn');
-        const finishLink = document.getElementById('adv-finish-link');
+        const completeBtn = document.getElementById('adv-complete-lvl-btn');
+        document.getElementById('adv-prev-lvl-btn').disabled = currentIdx === 0 && step === 1;
+
         if (step === 1) {
-          eyebrow.textContent = '1. Read & Listen';
+          eyebrow.textContent = '1. Read & Syllabify';
           nextLabel.textContent = 'Next: Word Check';
           nextBtn.removeAttribute('hidden');
-          finishLink.setAttribute('hidden', '');
+          completeBtn.setAttribute('hidden', '');
         } else if (step === 2) {
-          eyebrow.textContent = '2. Vocabulary Check';
+          eyebrow.textContent = '2. Mastery Check';
           nextLabel.textContent = 'Next: Dialogue';
           nextBtn.removeAttribute('hidden');
-          finishLink.setAttribute('hidden', '');
+          completeBtn.setAttribute('hidden', '');
         } else {
           eyebrow.textContent = '3. Speak Naturally';
           nextBtn.setAttribute('hidden', '');
-          finishLink.removeAttribute('hidden');
+          completeBtn.removeAttribute('hidden');
+          document.getElementById('adv-complete-label').textContent = currentIdx === levels.length - 1 ? 'Finish Level 100! 🏆' : 'Complete & Next →';
         }
       }
 
-      document.querySelectorAll('.vocab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const w = btn.getAttribute('data-word');
-          const syl = btn.getAttribute('data-syl');
-          document.getElementById('vocab-syl-readout').textContent = syl;
-          speak(w);
-        });
-      });
-
-      document.querySelectorAll('.quiz-choice').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const choice = btn.getAttribute('data-choice');
-          const fb = document.getElementById('quiz-feedback');
-          fb.removeAttribute('hidden');
-          if (choice === 'adventure') {
-            fb.className = 'rounded-md p-gutter-md border bg-success-container/40 border-success/40 text-on-success-container font-body text-body-sm';
-            fb.textContent = 'Correct! "Adventure" (ad-ven-ture) means an exciting journey.';
-            speak('Correct! Adventure.');
-          } else {
-            fb.className = 'rounded-md p-gutter-md border bg-light-secondary-container/35 border-light-secondary-container text-light-on-surface font-body text-body-sm';
-            fb.textContent = 'Not quite—try another word from the story!';
-            speak(choice);
-          }
-        });
-      });
-
       document.getElementById('dialogue-mic-btn').addEventListener('click', () => {
         document.getElementById('dialogue-mic-label').textContent = 'Great fluency! KiDDoS Paradise heard you.';
+        speak(levels[currentIdx].dialogueA);
       });
 
       document.getElementById('adv-speed-btn').addEventListener('click', () => {
@@ -365,9 +599,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       });
 
       document.getElementById('adv-hear-btn').addEventListener('click', () => {
-        if (step === 1) speak(storyText);
-        else if (step === 2) speak(quizText);
-        else speak(dialogueText);
+        const lv = levels[currentIdx];
+        if (step === 1) speak(lv.story);
+        else if (step === 2) speak(lv.quizQ);
+        else speak(lv.dialogueQ + ' ' + lv.dialogueA);
+      });
+
+      document.getElementById('adv-prev-lvl-btn').addEventListener('click', () => {
+        if (step > 1) {
+          step--;
+          updateView();
+        } else if (currentIdx > 0) {
+          currentIdx--;
+          step = 1;
+          updateView();
+        }
       });
 
       document.getElementById('adv-next-btn').addEventListener('click', () => {
@@ -377,11 +623,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         }
       });
 
+      document.getElementById('adv-complete-lvl-btn').addEventListener('click', () => {
+        const lv = levels[currentIdx];
+        markAdvancedMastered(lv.level);
+        if (currentIdx < levels.length - 1) {
+          currentIdx++;
+          step = 1;
+          updateView();
+        } else {
+          updateView();
+          if (window.kiddosCelebrate) {
+            window.kiddosCelebrate('Phonics Excellency Unlocked!', 'You mastered all 100 Grown-Up Phonics levels!');
+          }
+        }
+      });
+
       updateView();
     })();
   </script>
 
-<script id="kiddos-app-shell" data-stitch-original-script="cbba337ade088f45===images/pipkin_mascot.jpg">
+<script id="kiddos-app-shell" data-stitch-original-script="2a171a0ccd93d562===images/pipkin_mascot.jpg">
 (() => {
   const PROFILE_KEY = 'kiddos-learner-profile-v1';
   const PROFILES_KEY = 'kiddos-profiles-v2';
@@ -407,7 +668,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     'phonicsspellingrules.html': 'phonics_c_g_spelling_rules.html',
     'phonics42sounds.html': '42_phonics_sounds_7_groups.html',
     'phonicsblendinglab.html': 'blending_segmenting_lab.html',
-    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html'
+    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html',
+    'phonicsplayground.html': 'playful_phonics_adventures.html',
+    'alphabetpractice.html': 'alphabet_adventure_20_rounds.html',
+    'storybook.html': 'animated_phonics_storybook.html'
   };
   const isFlatHost = !inScreens && Object.values(FLAT_MAP).some((f) => window.location.pathname.toLowerCase().endsWith('/' + f));
   const resolveFlatHref = (raw) => {
@@ -436,7 +700,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       a.setAttribute('href', next);
     }
   }, true);
-  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrDMyBTY9A86BYOz0yX2p_5nDivWtj5gGG2MA1_wYm-8U59X1_OeytQhu1noHvc1qL6f7wS_2HAXoIm4tddygImDmrdqo6a08kOqwGaV-LzBhxM-Bs92wP6kXg7_LtlHbz40QOpM2segc8f2vMqhKftpRD0WqNcnGQ5IOec97o_7-k7ah1PH1h0C6Yjyul-xV1NP1SbIvYDgERrWRVTOMSV20-C0PxmLkUIbQp4eSF6Gzvp8TcDI';
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrAWTgWxy3zczHp_1FNYaeOK9916w5xVXmpLEsUKcN-Wfzpg5aqQ4kYgDfIV_RlDotqUSZYe9iUB4BXf32ue_iFM29BOgPVUTULxV7ih7yyxo4YQuy9h3VPb9wM62GADPRMLJvE-dA70-s451fD0xZKOr963RL215xPEOlTv_D9Aj3jSr1u7N5puEuN6lGLh4B_qL5_qLRQ828-fUBkvsCQbY9khRrwD3UmJJdyQDxprJSVXiAhV';
 
   const stages = {
     early: {

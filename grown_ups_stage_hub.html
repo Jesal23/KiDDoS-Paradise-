@@ -131,7 +131,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="px-page-margin pt-gutter-2xl pb-gutter-lg flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <img data-learner-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrBqiPTaMKpF8yx1W3JjjdfonC077l2JRi5D4XQEOvv7e3kIH9EOfIXGb4OwQEz5dCESlsS6aJpbCVNxLpTLt_D4c-4P29a5GcKqJ9b5L7iTetH3Iok_IJZosBVW_fZmGGRgnjQSb6w9toDmqH08G9MqeKcNhdbFmCjfB10Ft-gm0dFHXnf8fB0ngLUKDLN_tbbWnH1A0SkJGvGizzjt5tWokrgD-4P1fXnKxHMQAGmhebugPHj6" alt="Learner profile photo" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <img data-learner-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrAWTgWxy3zczHp_1FNYaeOK9916w5xVXmpLEsUKcN-Wfzpg5aqQ4kYgDfIV_RlDotqUSZYe9iUB4BXf32ue_iFM29BOgPVUTULxV7ih7yyxo4YQuy9h3VPb9wM62GADPRMLJvE-dA70-s451fD0xZKOr963RL215xPEOlTv_D9Aj3jSr1u7N5puEuN6lGLh4B_qL5_qLRQ828-fUBkvsCQbY9khRrwD3UmJJdyQDxprJSVXiAhV" alt="Learner profile photo" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
           <div class="flex flex-col">
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Parent &amp; Child Controls</span>
             <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Grown-ups</h1>
@@ -260,6 +260,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span id="report-alphabet-activities" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 520</span>
             </div>
           </div>
+
+          <!-- Dynamic Parent Progress Chart -->
+          <div id="parent-progress-chart-card" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Dynamic growth chart</h3>
+                <p id="chart-subtitle" class="font-body text-body-sm text-light-on-surface-variant">Live phonics mastery across stages &amp; 100-level tracks</p>
+              </div>
+              <span id="chart-overall-pct" class="px-3 py-1 rounded-full bg-light-tertiary/15 border border-light-tertiary/30 font-mono text-xs font-bold text-light-tertiary tabular-nums">0%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 bg-light-surface-container-low p-1 rounded-lg border border-light-outline-variant" role="tablist" aria-label="Progress chart views">
+              <button type="button" data-chart-tab="bars" role="tab" aria-selected="true" class="chart-tab-btn min-h-9 px-2 rounded-md bg-light-surface-container-lowest border border-light-primary text-light-primary font-label text-xs font-semibold">Skill Mastery</button>
+              <button type="button" data-chart-tab="curve" role="tab" aria-selected="false" class="chart-tab-btn min-h-9 px-2 rounded-md text-light-on-surface-variant font-label text-xs font-semibold">Growth Curve</button>
+              <button type="button" data-chart-tab="levels" role="tab" aria-selected="false" class="chart-tab-btn min-h-9 px-2 rounded-md text-light-on-surface-variant font-label text-xs font-semibold">100-Level Grid</button>
+            </div>
+            <div id="parent-chart-canvas" class="w-full"></div>
+          </div>
+
           <div class="rounded-lg bg-light-tertiary/10 border border-light-tertiary/30 p-gutter-lg">
             <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">A helpful next step</h3>
             <p id="report-next-step" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Practice a few sounds to start a gentle progress snapshot.</p>
@@ -270,12 +288,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- 4. Stage certificates -->
         <section id="certificates-panel" class="flex flex-col gap-gutter-md">
           <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">4. Stage certificates</h2>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Celebrate skills your child can show confidently. A grown-up can check off each milestone; the certificate unlocks when all four are complete.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Celebrate skills your child can show confidently. A grown-up can check off each milestone; the Grown-Up Excellency Certificate also unlocks automatically at 100/100 Advanced levels.</p>
           <div id="certificate-stage-list" class="grid grid-cols-1 gap-gutter-sm"></div>
           <div id="certificate-preview" hidden class="rounded-lg bg-light-secondary-container/25 border border-light-secondary-container p-gutter-xl text-center" aria-live="polite">
-            <span class="material-symbols-outlined text-[36px] text-light-secondary" aria-hidden="true">workspace_premium</span>
+            <div id="certificate-ribbon" hidden class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-xs font-bold tracking-wide uppercase mb-2">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">military_tech</span>
+              <span>Excellency Certificate · Grown-Up Master</span>
+            </div>
+            <div id="certificate-crest" class="flex justify-center mb-2">
+              <span class="material-symbols-outlined text-[36px] text-light-secondary" aria-hidden="true">workspace_premium</span>
+            </div>
             <h3 id="certificate-heading" class="font-headline text-headline-md text-light-on-surface">A certificate for a super learner!</h3>
             <p id="certificate-copy" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm"></p>
+            <p id="certificate-mastery-badge" hidden class="mt-2 inline-block px-3 py-1 rounded-md bg-light-secondary-container/40 border border-light-secondary-container font-mono text-xs font-bold text-light-on-surface"></p>
             <div class="grid grid-cols-1 gap-gutter-sm mt-gutter-lg">
               <button type="button" id="download-certificate" class="min-h-12 px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">Download certificate (SVG)</button>
               <button type="button" id="print-certificate" class="min-h-12 px-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Print or save as PDF</button>
@@ -385,7 +410,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   
 
 
-<script id="kiddos-app-shell" data-stitch-original-script="d1ea8c8f26d07217===images/pipkin_mascot.jpg">
+<script id="kiddos-app-shell" data-stitch-original-script="2a171a0ccd93d562===images/pipkin_mascot.jpg">
 (() => {
   const PROFILE_KEY = 'kiddos-learner-profile-v1';
   const PROFILES_KEY = 'kiddos-profiles-v2';
@@ -411,7 +436,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     'phonicsspellingrules.html': 'phonics_c_g_spelling_rules.html',
     'phonics42sounds.html': '42_phonics_sounds_7_groups.html',
     'phonicsblendinglab.html': 'blending_segmenting_lab.html',
-    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html'
+    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html',
+    'phonicsplayground.html': 'playful_phonics_adventures.html',
+    'alphabetpractice.html': 'alphabet_adventure_20_rounds.html',
+    'storybook.html': 'animated_phonics_storybook.html'
   };
   const isFlatHost = !inScreens && Object.values(FLAT_MAP).some((f) => window.location.pathname.toLowerCase().endsWith('/' + f));
   const resolveFlatHref = (raw) => {
@@ -440,7 +468,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       a.setAttribute('href', next);
     }
   }, true);
-  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrBqiPTaMKpF8yx1W3JjjdfonC077l2JRi5D4XQEOvv7e3kIH9EOfIXGb4OwQEz5dCESlsS6aJpbCVNxLpTLt_D4c-4P29a5GcKqJ9b5L7iTetH3Iok_IJZosBVW_fZmGGRgnjQSb6w9toDmqH08G9MqeKcNhdbFmCjfB10Ft-gm0dFHXnf8fB0ngLUKDLN_tbbWnH1A0SkJGvGizzjt5tWokrgD-4P1fXnKxHMQAGmhebugPHj6';
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrAWTgWxy3zczHp_1FNYaeOK9916w5xVXmpLEsUKcN-Wfzpg5aqQ4kYgDfIV_RlDotqUSZYe9iUB4BXf32ue_iFM29BOgPVUTULxV7ih7yyxo4YQuy9h3VPb9wM62GADPRMLJvE-dA70-s451fD0xZKOr963RL215xPEOlTv_D9Aj3jSr1u7N5puEuN6lGLh4B_qL5_qLRQ828-fUBkvsCQbY9khRrwD3UmJJdyQDxprJSVXiAhV';
 
   const stages = {
     early: {
@@ -1054,6 +1082,156 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   let certificates = safeRead(CERTIFICATE_KEY, {});
   if (!certificates || typeof certificates !== 'object' || Array.isArray(certificates)) certificates = {};
 
+  const getKidMastery = () => {
+    const kid = getActiveKid();
+    const all = safeRead('kiddos-mastery-progress-v1', {});
+    const entry = (all && typeof all === 'object' && all[kid.id]) ? all[kid.id] : {};
+    const growing = Array.isArray(entry.growing) ? entry.growing : [];
+    const advanced = Array.isArray(entry.advanced) ? entry.advanced : [];
+    return { growing, advanced };
+  };
+
+  let activeChartTab = 'bars';
+  const renderParentProgressAndChart = () => {
+    const kid = getActiveKid();
+    const { growing, advanced } = getKidMastery();
+    const playground = safeRead('kiddos-playground-v1', {});
+    const storybook = safeRead('kiddos-storybook-v1', {});
+    const alphabet = safeRead('kiddos-alphabet-v1', {});
+
+    const gCount = Math.min(100, growing.length);
+    const aCount = Math.min(100, advanced.length);
+    const storiesDone = Array.isArray(storybook.read) ? storybook.read.length : (Array.isArray(storybook.completed) ? storybook.completed.length : Number(storybook.storiesRead || 0));
+    const alphaDone = Array.isArray(alphabet.completed) ? alphabet.completed.length : Number(alphabet.activitiesDone || 0);
+    const advDone = Array.isArray(playground.completed) ? playground.completed.length : Number(playground.adventuresFinished || 0);
+    const missionsDone = Number(playground.missionsDone || 0);
+    const episodesDone = Number(playground.episodesWatched || 0);
+    const soundTries = Number(playground.soundTries || 0) + gCount + aCount + alphaDone;
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+    setTxt('report-sound-tries', soundTries);
+    setTxt('report-adventures', `${Math.min(4, advDone)} / 4`);
+    setTxt('report-missions', `${Math.min(3, missionsDone)} / 3`);
+    setTxt('report-episodes', episodesDone);
+    setTxt('report-stories', `${Math.min(40, storiesDone)} / 40`);
+    setTxt('report-alphabet-activities', `${Math.min(520, alphaDone)} / 520`);
+
+    const nextStepEl = document.getElementById('report-next-step');
+    if (nextStepEl) {
+      if (aCount >= 100) {
+        nextStepEl.textContent = `${kid.name} completed all 100 Grown-Up Phonics levels! Open Section 4 below to claim the Excellency Certificate.`;
+      } else if (aCount > 0) {
+        nextStepEl.textContent = `${kid.name} is on Advanced Level ${aCount + 1} of 100. Keep building fluency in Story & Dialogue!`;
+      } else if (gCount > 0) {
+        nextStepEl.textContent = `${kid.name} has completed ${gCount}/100 Growing levels. Continue Build & Read or try Advanced Stage!`;
+      } else {
+        nextStepEl.textContent = 'Start 5.1 Growing Build & Read or 5.2 Advanced Story & Dialogue to see the live growth curve fill in.';
+      }
+    }
+
+    const totalMilestones = Object.keys(stages).reduce((sum, k) => sum + getCompleted(k).length, 0);
+    const overallPct = Math.round(((gCount / 100) * 30 + (aCount / 100) * 35 + (Math.min(40, storiesDone) / 40) * 15 + (Math.min(520, alphaDone) / 520) * 10 + (totalMilestones / 12) * 10));
+    setTxt('chart-overall-pct', `${Math.min(100, overallPct)}%`);
+
+    const canvas = document.getElementById('parent-chart-canvas');
+    if (!canvas) return;
+
+    if (activeChartTab === 'bars') {
+      const rows = [
+        { label: '5.1 Growing Build & Read', val: gCount, max: 100, color: '#1F7A4C' },
+        { label: '5.2 Advanced Story & Dialogue', val: aCount, max: 100, color: '#006578' },
+        { label: 'Storybook Quests', val: Math.min(40, storiesDone), max: 40, color: '#A93119' },
+        { label: 'Alphabet Adventure', val: Math.min(520, alphaDone), max: 520, color: '#835500' },
+        { label: 'Stage Milestones', val: totalMilestones, max: 12, color: '#FEAE2C' }
+      ];
+      canvas.innerHTML = `<div class="flex flex-col gap-3">` + rows.map((r) => {
+        const pct = Math.round((r.val / r.max) * 100);
+        return `
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between text-xs font-label">
+              <span class="text-light-on-surface font-semibold">${r.label}</span>
+              <span class="font-mono text-light-on-surface-variant tabular-nums">${r.val} / ${r.max} (${pct}%)</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+              <div style="width:${Math.max(pct, r.val > 0 ? 3 : 0)}%;background:${r.color};" class="h-full rounded-full transition-all duration-300"></div>
+            </div>
+          </div>`;
+      }).join('') + `</div>`;
+    } else if (activeChartTab === 'curve') {
+      const tierBuckets = Array.from({ length: 10 }, (_, idx) => {
+        const lo = idx * 10 + 1;
+        const hi = (idx + 1) * 10;
+        const gIn = growing.filter((n) => n >= lo && n <= hi).length;
+        const aIn = advanced.filter((n) => n >= lo && n <= hi).length;
+        return { unit: `U${idx + 1}`, gIn, aIn };
+      });
+      const W = 320, H = 136, padL = 24, padR = 10, padT = 12, padB = 24;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const ptX = (i) => padL + (i / 9) * plotW;
+      const ptY = (v) => padT + plotH - (v / 10) * plotH;
+      const gPts = tierBuckets.map((b, i) => `${ptX(i).toFixed(1)},${ptY(b.gIn).toFixed(1)}`).join(' ');
+      const aPts = tierBuckets.map((b, i) => `${ptX(i).toFixed(1)},${ptY(b.aIn).toFixed(1)}`).join(' ');
+      const aArea = `${ptX(0).toFixed(1)},${(padT + plotH).toFixed(1)} ${aPts} ${ptX(9).toFixed(1)},${(padT + plotH).toFixed(1)}`;
+      canvas.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="10-unit phonics growth curve">
+          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#E0BFB8" stroke-dasharray="3 3" stroke-width="1"/>
+          <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="#E0BFB8" stroke-dasharray="3 3" stroke-width="1"/>
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#E0BFB8" stroke-width="1"/>
+          <polygon points="${aArea}" fill="#006578" fill-opacity="0.12"/>
+          <polyline fill="none" stroke="#1F7A4C" stroke-width="2" stroke-dasharray="4 3" points="${gPts}"/>
+          <polyline fill="none" stroke="#006578" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${aPts}"/>
+          ${tierBuckets.map((b, i) => `
+            <circle cx="${ptX(i).toFixed(1)}" cy="${ptY(b.aIn).toFixed(1)}" r="3.2" fill="#FEAE2C" stroke="#006578" stroke-width="1.5"/>
+            <text x="${ptX(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9" font-family="Fragment Mono, monospace" fill="#59413C">${b.unit}</text>
+          `).join('')}
+          <text x="4" y="${padT + 4}" font-size="8" font-family="Fragment Mono, monospace" fill="#59413C">10</text>
+          <text x="4" y="${padT + plotH}" font-size="8" font-family="Fragment Mono, monospace" fill="#59413C">0</text>
+        </svg>
+        <div class="flex items-center justify-between text-xs font-body text-light-on-surface-variant mt-1">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#006578] inline-block"></span>5.2 Advanced (${aCount}/100)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#1F7A4C] inline-block"></span>5.1 Growing (${gCount}/100)</span>
+          <span class="font-mono text-[11px] font-semibold text-light-on-surface">${kid.stars || 0} stars</span>
+        </div>`;
+    } else {
+      const renderMiniGrid = (title, doneArr, color, href) => {
+        const set = new Set(doneArr);
+        const cells = Array.from({ length: 100 }, (_, i) => {
+          const lvl = i + 1;
+          const active = set.has(lvl);
+          return `<span title="Level ${lvl}" style="background:${active ? color : '#F4EAE7'};" class="h-2 rounded-[2px] block"></span>`;
+        }).join('');
+        const nextLvl = Math.min(100, doneArr.length + 1);
+        return `
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-label font-semibold text-light-on-surface">${title}</span>
+              <a href="${href}" class="font-mono text-[11px] font-bold text-light-primary underline">L${nextLvl} →</a>
+            </div>
+            <div class="grid grid-cols-10 gap-1">${cells}</div>
+          </div>`;
+      };
+      canvas.innerHTML = `<div class="flex flex-col gap-3">
+        ${renderMiniGrid(`5.1 Growing (${gCount}/100)`, growing, '#1F7A4C', prefix + 'growing-sentence-builder/GrowingSentenceBuilder.html')}
+        ${renderMiniGrid(`5.2 Advanced (${aCount}/100)`, advanced, '#006578', prefix + 'advanced-story-speak/AdvancedStorySpeak.html')}
+      </div>`;
+    }
+  };
+
+  document.querySelectorAll('.chart-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeChartTab = btn.dataset.chartTab || 'bars';
+      document.querySelectorAll('.chart-tab-btn').forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.className = on
+          ? 'chart-tab-btn min-h-9 px-2 rounded-md bg-light-surface-container-lowest border border-light-primary text-light-primary font-label text-xs font-semibold'
+          : 'chart-tab-btn min-h-9 px-2 rounded-md text-light-on-surface-variant font-label text-xs font-semibold';
+      });
+      renderParentProgressAndChart();
+    });
+  });
+
   const getCompleted = (stage) => {
     const possible = Array.isArray(certificates[stage]) ? certificates[stage] : [];
     return possible.filter((item) => stages[stage].milestones.some((m) => m.id === item));
@@ -1068,17 +1246,89 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!certificatePreview || !certificateList) return;
     const stage = stages[selectedStage];
     const completed = getCompleted(selectedStage);
-    const ready = completed.length === stage.milestones.length;
+    const { growing, advanced } = getKidMastery();
+    const isExcellency = selectedStage === 'advanced';
+    const ready = completed.length === stage.milestones.length || (isExcellency && advanced.length >= 100);
     certificatePreview.hidden = !ready;
     const name = getActiveKid()?.name || 'Reader';
+
+    const ribbon = document.getElementById('certificate-ribbon');
+    const crest = document.getElementById('certificate-crest');
+    const masteryBadge = document.getElementById('certificate-mastery-badge');
+
+    if (isExcellency) {
+      certificatePreview.className = 'rounded-lg bg-light-surface-container-lowest border-2 border-[#FEAE2C] p-gutter-xl text-center';
+      certificatePreview.style.boxShadow = 'inset 0 0 0 3px #006578';
+      if (ribbon) ribbon.hidden = false;
+      if (crest) {
+        crest.innerHTML = `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" fill="#FEAE2C" fill-opacity="0.22" stroke="#FEAE2C" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="21" fill="#006578"/>
+          <path d="M32 15 L36.4 24.4 L46.8 25.8 L39.2 33 L41.1 43.3 L32 38.3 L22.9 43.3 L24.8 33 L17.2 25.8 L27.6 24.4 Z" fill="#FEAE2C"/>
+          <path d="M22 52 L26 42 L32 45 L38 42 L42 52 L32 48 Z" fill="#A93119"/>
+        </svg>`;
+      }
+      if (masteryBadge) {
+        masteryBadge.hidden = false;
+        masteryBadge.textContent = `5.2 Advanced: ${advanced.length}/100 · 5.1 Growing: ${growing.length}/100`;
+      }
+    } else {
+      certificatePreview.className = 'rounded-lg bg-light-secondary-container/25 border border-light-secondary-container p-gutter-xl text-center';
+      certificatePreview.style.boxShadow = '';
+      if (ribbon) ribbon.hidden = true;
+      if (crest) {
+        crest.innerHTML = '<span class="material-symbols-outlined text-[36px] text-light-secondary" aria-hidden="true">workspace_premium</span>';
+      }
+      if (masteryBadge) masteryBadge.hidden = true;
+    }
+
     if (ready) {
-      document.getElementById('certificate-heading').textContent = `A certificate for ${name}!`;
-      document.getElementById('certificate-copy').textContent = `For completing the ${stage.title} stage (${stage.age}). Awarded ${new Date().toLocaleDateString()}.`;
-      setCertificateStatus(`${name} has completed all ${stage.milestones.length} ${stage.title} milestones.`);
+      document.getElementById('certificate-heading').textContent = isExcellency
+        ? `Excellency Certificate for ${name}!`
+        : `A certificate for ${name}!`;
+      document.getElementById('certificate-copy').textContent = isExcellency
+        ? `Awarded for mastering Grown-Up Phonics, Multisyllabic Fluency & Expressive Dialogue (${stage.age}). Issued ${new Date().toLocaleDateString()}.`
+        : `For completing the ${stage.title} stage (${stage.age}). Awarded ${new Date().toLocaleDateString()}.`;
+      setCertificateStatus(isExcellency && advanced.length >= 100
+        ? `${name} unlocked the Grown-Up Excellency Certificate by mastering 100/100 Advanced levels!`
+        : `${name} has completed all ${stage.milestones.length} ${stage.title} milestones.`);
     } else {
       setCertificateStatus(`${completed.length} of ${stage.milestones.length} ${stage.title} milestones complete.`);
     }
+    renderParentProgressAndChart();
   };
+
+  const downloadCertBtn = document.getElementById('download-certificate');
+  if (downloadCertBtn) {
+    downloadCertBtn.addEventListener('click', () => {
+      const name = (getActiveKid()?.name || 'Reader').replace(/[<>&"]/g, '');
+      const stage = stages[selectedStage];
+      const isExcellency = selectedStage === 'advanced';
+      const dateStr = new Date().toLocaleDateString();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540">
+  <rect width="800" height="540" fill="#FFF8F6"/>
+  <rect x="20" y="20" width="760" height="500" rx="20" fill="#FFFFFF" stroke="${isExcellency ? '#FEAE2C' : '#E0BFB8'}" stroke-width="6"/>
+  <rect x="34" y="34" width="732" height="472" rx="14" fill="none" stroke="${isExcellency ? '#006578' : '#FEAE2C'}" stroke-width="2.5"/>
+  <text x="400" y="95" text-anchor="middle" font-family="Outfit, sans-serif" font-size="16" font-weight="700" fill="${isExcellency ? '#006578' : '#A93119'}" letter-spacing="3">${isExcellency ? 'EXCELLENCY CERTIFICATE · GROWN-UP PHONICS MASTER' : 'KIDDOS PARADISE · STAGE CERTIFICATE'}</text>
+  <text x="400" y="175" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="44" font-weight="800" fill="#251816">${name}</text>
+  <text x="400" y="235" text-anchor="middle" font-family="Outfit, sans-serif" font-size="20" fill="#59413C">Successfully completed the ${stage.title} stage (${stage.age})</text>
+  <circle cx="400" cy="340" r="46" fill="${isExcellency ? '#006578' : '#FEAE2C'}"/>
+  <path d="M400 308 L409 327 L430 330 L415 345 L418 366 L400 356 L382 366 L385 345 L370 330 L391 327 Z" fill="${isExcellency ? '#FEAE2C' : '#FFFFFF'}"/>
+  <text x="400" y="445" text-anchor="middle" font-family="Fragment Mono, monospace" font-size="14" fill="#59413C">KiDDoS Paradise · Awarded ${dateStr}</text>
+</svg>`;
+      const blob = new Blob([svg], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kiddos-${selectedStage}-certificate.svg`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+  const printCertBtn = document.getElementById('print-certificate');
+  if (printCertBtn) {
+    printCertBtn.addEventListener('click', () => window.print());
+  }
 
   const renderCertificates = () => {
     if (!certificateList) return;
