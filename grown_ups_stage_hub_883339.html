@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KiDDoS Paradise — Grown-ups &amp; Stage Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F7A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E2',
+        'on-success-container': '#0B3B22',
+        'light-primary': '#A93119',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CB492F',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#835500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAE2C',
+        'light-on-secondary-container': '#6B4500',
+        'light-tertiary': '#006578',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#008098',
+        'light-on-tertiary-container': '#F9FDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251816',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EDD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E5',
+        'light-surface-container-high': '#FBE3DE',
+        'light-surface-container-highest': '#F6DDD8',
+        'light-on-surface': '#251816',
+        'light-surface-variant': '#FEDBD4',
+        'light-on-surface-variant': '#59413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB8',
+        'light-inverse-surface': '#3C2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640C00',
+        'dark-primary-container': '#F06447',
+        'dark-on-primary-container': '#330300',
+        'dark-secondary': '#FFB955',
+        'dark-on-secondary': '#452B00',
+        'dark-secondary-container': '#DC9100',
+        'dark-on-secondary-container': '#4F3100',
+        'dark-tertiary': '#6FD4F0',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#2D9DB8',
+        'dark-on-tertiary-container': '#00191F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C100E',
+        'dark-on-background': '#F6DDD8',
+        'dark-surface': '#1C100E',
+        'dark-surface-dim': '#1C100E',
+        'dark-surface-bright': '#453632',
+        'dark-surface-container-lowest': '#170B09',
+        'dark-surface-container-low': '#251816',
+        'dark-surface-container': '#2A1C1A',
+        'dark-surface-container-high': '#352724',
+        'dark-surface-container-highest': '#40312E',
+        'dark-on-surface': '#F6DDD8',
+        'dark-surface-variant': '#59413C',
+        'dark-on-surface-variant': '#E0BFB8',
+        'dark-outline': '#A88A84',
+        'dark-outline-variant': '#59413C',
+        'dark-inverse-surface': '#F6DDD8',
+        'dark-inverse-on-surface': '#3C2D2A',
+        'dark-inverse-primary': '#AC331B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-2xl pb-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img data-learner-avatar src="images/mascot-bird.svg" alt="Learner profile photo" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Parent &amp; Child Controls</span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Grown-ups</h1>
+          </div>
+        </div>
+
+        <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock_open</span>
+          Easy mode
+        </span>
+      </div>
+      <button type="button" data-profile-edit class="self-start inline-flex items-center gap-gutter-sm min-h-10 px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+        <span>Edit learner profile</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main id="grownups" class="px-page-margin flex-1 flex flex-col gap-gutter-xl">
+
+      <!-- Learner & Stage Card -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">1. Choose learning stage</h2>
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <button type="button" data-stage-pick="early" aria-pressed="true" class="stage-pick-card rounded-lg bg-light-surface-container-lowest border border-light-primary p-gutter-lg flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Early Learners (Ages 4–6)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Letter sounds, finger tracing, and first 3-letter words.</span>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </button>
+
+          <button type="button" data-stage-pick="growing" aria-pressed="false" class="stage-pick-card rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Growing Readers (Ages 7–9)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Blends, word building, short sentences, and story reading.</span>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-light-outline-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <button type="button" data-stage-pick="advanced" aria-pressed="false" class="stage-pick-card rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Advanced Stage (Ages 10+)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fluent speaking, tricky spelling patterns, and writing prompts.</span>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-light-outline-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Skill Progress Overview -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-learner-title data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">2. Learner progress</h2>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl grid grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-success">Sound tries</span>
+            <span id="report-sound-tries" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Adventures finished</span>
+            <span id="report-adventures" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 4</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Real-world sound hunts</span>
+            <span id="report-missions" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 3</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary">Cartoon sound quests</span>
+            <span id="report-episodes" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Stories read</span>
+            <span id="report-stories" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Alphabet activities</span>
+            <span id="report-alphabet-activities" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">0 / 520</span>
+          </div>
+        </div>
+        <div class="rounded-lg bg-light-tertiary/10 border border-light-tertiary/30 p-gutter-lg">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">A helpful next step</h3>
+          <p id="report-next-step" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Practice a few sounds to start a gentle progress snapshot.</p>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">These counts stay on this device. Sound tries are practice activity, not a reading score.</p>
+      </section>
+
+      <section id="certificates-panel" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Stage certificates</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Celebrate skills your child can show confidently. A grown-up can check off each milestone; the certificate unlocks when all four are complete.</p>
+        <div id="certificate-stage-list" class="grid grid-cols-1 gap-gutter-sm"></div>
+        <div id="certificate-preview" hidden class="rounded-lg bg-light-secondary-container/25 border border-light-secondary-container p-gutter-xl text-center" aria-live="polite">
+          <span class="material-symbols-outlined text-[36px] text-light-secondary" aria-hidden="true">workspace_premium</span>
+          <h3 id="certificate-heading" class="font-headline text-headline-md text-light-on-surface">A certificate for a super learner!</h3>
+          <p id="certificate-copy" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-sm"></p>
+          <div class="grid grid-cols-1 gap-gutter-sm mt-gutter-lg">
+            <button type="button" id="download-certificate" class="min-h-12 px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">Download certificate (SVG)</button>
+            <button type="button" id="print-certificate" class="min-h-12 px-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Print or save as PDF</button>
+          </div>
+        </div>
+        <p id="certificate-status" class="font-body text-body-sm text-light-on-surface-variant" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Parent Pace & Audio Controls -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">3. Voice &amp; daily pace</h2>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Extra-slow voice mode</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pronounces every syllable slowly and clearly.</span>
+            </div>
+            <button type="button" id="slow-voice-toggle" role="switch" aria-checked="true" aria-label="Toggle extra-slow voice mode" class="w-12 h-7 rounded-full bg-light-tertiary p-1 flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-tertiary"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Daily goal</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Gentle 3-step limit per day.</span>
+            </div>
+            <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md tabular-nums">10 min / day</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Shell (Matches Learning Home Map verbatim) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto px-page-margin py-gutter-sm grid grid-cols-3 gap-gutter-sm">
+        <a href="learning_home_map.html" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-on-surface-variant hover:text-light-on-surface gap-gutter-xs">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">route</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Path</span>
+        </a>
+        <a href="say_good_morning.html" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-on-surface-variant hover:text-light-on-surface gap-gutter-xs">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+        </a>
+        <a href="grown_ups_stage_hub.html" aria-current="page" class="flex flex-col items-center justify-center min-h-12 rounded-md text-light-primary gap-gutter-xs">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">family_restroom</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Grown-ups</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const stageCards = document.querySelectorAll('.stage-pick-card');
+      stageCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          stageCards.forEach((c) => {
+            const isSelected = c === card;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            const icon = c.querySelector('.material-symbols-outlined');
+            if (isSelected) {
+              c.classList.remove('bg-light-surface-container-low', 'border-light-outline-variant');
+              c.classList.add('bg-light-surface-container-lowest', 'border-light-primary');
+              if (icon) {
+                icon.textContent = 'check_circle';
+                icon.classList.remove('text-light-outline-variant');
+                icon.classList.add('text-light-primary');
+                icon.style.fontVariationSettings = "'FILL' 1";
+              }
+            } else {
+              c.classList.remove('bg-light-surface-container-lowest', 'border-light-primary');
+              c.classList.add('bg-light-surface-container-low', 'border-light-outline-variant');
+              if (icon) {
+                icon.textContent = 'radio_button_unchecked';
+                icon.classList.remove('text-light-primary');
+                icon.classList.add('text-light-outline-variant');
+                icon.style.fontVariationSettings = "'FILL' 0";
+              }
+            }
+          });
+        });
+      });
+
+      const slowToggle = document.getElementById('slow-voice-toggle');
+      if (slowToggle) {
+        slowToggle.addEventListener('click', () => {
+          const checked = slowToggle.getAttribute('aria-checked') === 'true';
+          slowToggle.setAttribute('aria-checked', checked ? 'false' : 'true');
+          if (checked) {
+            slowToggle.classList.remove('bg-light-tertiary', 'justify-end');
+            slowToggle.classList.add('bg-light-outline-variant', 'justify-start');
+          } else {
+            slowToggle.classList.remove('bg-light-outline-variant', 'justify-start');
+            slowToggle.classList.add('bg-light-tertiary', 'justify-end');
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="learner_profile.js" defer></script>
+  <script src="phonics_learning.js" defer></script>
+
+
+
+</body></html>

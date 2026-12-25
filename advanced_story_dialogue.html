@@ -202,7 +202,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
 
       <!-- Scene Card -->
       <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
-        <img id="adv-scene-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA" alt="Peaceful sunny park path with a wooden bench under a leafy tree" class="w-full h-36 object-cover">
+        <div id="adv-scene-illustration" class="w-full h-36 border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between px-4 gap-3 overflow-hidden" aria-live="polite"></div>
         <div class="p-gutter-lg flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between gap-gutter-md">
             <span id="panel-eyebrow" data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary/15 text-light-tertiary font-label text-label-sm">1. Read &amp; Syllabify</span>
@@ -284,22 +284,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     </main>
   </div>
 
-  <script data-stitch-original-script="e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg">
+  <script data-stitch-original-script="6458358f6cf34893===../../images/quiet_park_bench.jpg|||d63baaf9f609aa24===../../images/morning_window.jpg|||5cc706d291183b39===../../images/rainy_day_window.jpg|||6458358f6cf34893===../../images/quiet_park_bench.jpg|||d63baaf9f609aa24===../../images/morning_window.jpg|||5cc706d291183b39===../../images/rainy_day_window.jpg|||6458358f6cf34893===../../images/quiet_park_bench.jpg|||d63baaf9f609aa24===../../images/morning_window.jpg|||5cc706d291183b39===../../images/rainy_day_window.jpg|||6458358f6cf34893===../../images/quiet_park_bench.jpg">
     (function () {
       const MASTERY_KEY = 'kiddos-mastery-progress-v1';
       const ACTIVE_KID_KEY = 'kiddos-active-kid-v2';
 
       const UNITS = [
-        { name: 'Unit 1 · Syllable Division', rule: 'Divide syllables (VC/CV, V/CV, C+le)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA' },
-        { name: 'Unit 2 · Schwa (/ə/) Mastery', rule: 'Unstressed vowels often say /ə/ (uh)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg' },
-        { name: 'Unit 3 · Latin & Greek Roots', rule: 'Word roots carry core meaning across words', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu' },
-        { name: 'Unit 4 · Advanced Prefixes', rule: 'Prefixes change a root word’s meaning', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA' },
-        { name: 'Unit 5 · Derivational Suffixes', rule: 'Suffixes shift word class & pronunciation', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg' },
-        { name: 'Unit 6 · Silent Letter Clusters', rule: 'Silent kn, wr, gn, mb, bt, rh, ps patterns', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu' },
-        { name: 'Unit 7 · Tricky Alternations', rule: 'ough, eigh, augh, -ture, -sure & soft ch', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA' },
-        { name: 'Unit 8 · Homophones in Context', rule: 'Same sound, different spelling & meaning', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg' },
-        { name: 'Unit 9 · Idioms & Expressive Phrasing', rule: 'Natural rhythm, stress & figurative meaning', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu' },
-        { name: 'Unit 10 · Master Orator Capstone', rule: 'Complete grown-up phonics & dialogue fluency', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA' }
+        { name: 'Unit 1 · Syllable Division', rule: 'Divide syllables (VC/CV, V/CV, C+le)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAppSKdkFn1tmdirfu4sULLbwyraxSiC8T0vC4NmUiATIQfwmH7b7nOyJkYpIqipomNbdY-1biKXxtkAe4oaXi3gA2mAFMPC3Wg8ONqiH828nJG-IyDkfvWmQNMISNpv15cDo3_hpJJPPsCOf_zWlhayZ1NiBS8KVGCGEjMGRxJ-YtcolrsWF-QqWk4OTWMLHiPRCrL0M4Y8OXWlN4UeAvgPwcu76oJ6gAkgF5xkZt2j1MJnzHUYV0KAQ' },
+        { name: 'Unit 2 · Schwa (/ə/) Mastery', rule: 'Unstressed vowels often say /ə/ (uh)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOt107ADnD99oyY9Ty7_k92MkGfJ41aN2aNyRgQUg1irAu_5uHpu66QXFvZ2zIz1_MX7AbQ9LKh6Z4QPtvDl3y9wHGxcYrjz_jsxhtyJDLeJh_ojLx-AOtEsJ9KBczfXWjQQFLL4mCqi9100pmuH3hQf09cgRyuiynY1Y2p3mwXtCwR2nqyBDR-BM-I3UrLf_P4RwBTic80HWMFneveqjNfQwdlTuOgyNMbL5pSn2NalStjLeTOg' },
+        { name: 'Unit 3 · Latin & Greek Roots', rule: 'Word roots carry core meaning across words', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDicI3IUmQ9ybbDU1IMXCbh-JNESgnEKVQ8AsVm9Dzpvtljo-TBSyIQOL_LDCK0YJJcp6Y9X7WnNwuffKv3xAffqsP-31OVluH8KCsPL4yeoMqTg7Es4UKoehcxDNFAi9n44bkagcIgPKX-NaC9Ah04siQMOPG3QShmPWPneg2k3A9Ab6gEWVhc6cHOWEX_hKbfqI1ggG28OgtUJe0V9KaTn-35qZPzqhl1vesIllpTRZvG8SFlvLcE' },
+        { name: 'Unit 4 · Advanced Prefixes', rule: 'Prefixes change a root word’s meaning', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAppSKdkFn1tmdirfu4sULLbwyraxSiC8T0vC4NmUiATIQfwmH7b7nOyJkYpIqipomNbdY-1biKXxtkAe4oaXi3gA2mAFMPC3Wg8ONqiH828nJG-IyDkfvWmQNMISNpv15cDo3_hpJJPPsCOf_zWlhayZ1NiBS8KVGCGEjMGRxJ-YtcolrsWF-QqWk4OTWMLHiPRCrL0M4Y8OXWlN4UeAvgPwcu76oJ6gAkgF5xkZt2j1MJnzHUYV0KAQ' },
+        { name: 'Unit 5 · Derivational Suffixes', rule: 'Suffixes shift word class & pronunciation', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOt107ADnD99oyY9Ty7_k92MkGfJ41aN2aNyRgQUg1irAu_5uHpu66QXFvZ2zIz1_MX7AbQ9LKh6Z4QPtvDl3y9wHGxcYrjz_jsxhtyJDLeJh_ojLx-AOtEsJ9KBczfXWjQQFLL4mCqi9100pmuH3hQf09cgRyuiynY1Y2p3mwXtCwR2nqyBDR-BM-I3UrLf_P4RwBTic80HWMFneveqjNfQwdlTuOgyNMbL5pSn2NalStjLeTOg' },
+        { name: 'Unit 6 · Silent Letter Clusters', rule: 'Silent kn, wr, gn, mb, bt, rh, ps patterns', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDicI3IUmQ9ybbDU1IMXCbh-JNESgnEKVQ8AsVm9Dzpvtljo-TBSyIQOL_LDCK0YJJcp6Y9X7WnNwuffKv3xAffqsP-31OVluH8KCsPL4yeoMqTg7Es4UKoehcxDNFAi9n44bkagcIgPKX-NaC9Ah04siQMOPG3QShmPWPneg2k3A9Ab6gEWVhc6cHOWEX_hKbfqI1ggG28OgtUJe0V9KaTn-35qZPzqhl1vesIllpTRZvG8SFlvLcE' },
+        { name: 'Unit 7 · Tricky Alternations', rule: 'ough, eigh, augh, -ture, -sure & soft ch', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAppSKdkFn1tmdirfu4sULLbwyraxSiC8T0vC4NmUiATIQfwmH7b7nOyJkYpIqipomNbdY-1biKXxtkAe4oaXi3gA2mAFMPC3Wg8ONqiH828nJG-IyDkfvWmQNMISNpv15cDo3_hpJJPPsCOf_zWlhayZ1NiBS8KVGCGEjMGRxJ-YtcolrsWF-QqWk4OTWMLHiPRCrL0M4Y8OXWlN4UeAvgPwcu76oJ6gAkgF5xkZt2j1MJnzHUYV0KAQ' },
+        { name: 'Unit 8 · Homophones in Context', rule: 'Same sound, different spelling & meaning', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOt107ADnD99oyY9Ty7_k92MkGfJ41aN2aNyRgQUg1irAu_5uHpu66QXFvZ2zIz1_MX7AbQ9LKh6Z4QPtvDl3y9wHGxcYrjz_jsxhtyJDLeJh_ojLx-AOtEsJ9KBczfXWjQQFLL4mCqi9100pmuH3hQf09cgRyuiynY1Y2p3mwXtCwR2nqyBDR-BM-I3UrLf_P4RwBTic80HWMFneveqjNfQwdlTuOgyNMbL5pSn2NalStjLeTOg' },
+        { name: 'Unit 9 · Idioms & Expressive Phrasing', rule: 'Natural rhythm, stress & figurative meaning', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDicI3IUmQ9ybbDU1IMXCbh-JNESgnEKVQ8AsVm9Dzpvtljo-TBSyIQOL_LDCK0YJJcp6Y9X7WnNwuffKv3xAffqsP-31OVluH8KCsPL4yeoMqTg7Es4UKoehcxDNFAi9n44bkagcIgPKX-NaC9Ah04siQMOPG3QShmPWPneg2k3A9Ab6gEWVhc6cHOWEX_hKbfqI1ggG28OgtUJe0V9KaTn-35qZPzqhl1vesIllpTRZvG8SFlvLcE' },
+        { name: 'Unit 10 · Master Orator Capstone', rule: 'Complete grown-up phonics & dialogue fluency', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAppSKdkFn1tmdirfu4sULLbwyraxSiC8T0vC4NmUiATIQfwmH7b7nOyJkYpIqipomNbdY-1biKXxtkAe4oaXi3gA2mAFMPC3Wg8ONqiH828nJG-IyDkfvWmQNMISNpv15cDo3_hpJJPPsCOf_zWlhayZ1NiBS8KVGCGEjMGRxJ-YtcolrsWF-QqWk4OTWMLHiPRCrL0M4Y8OXWlN4UeAvgPwcu76oJ6gAkgF5xkZt2j1MJnzHUYV0KAQ' }
       ];
 
       // 50 curated core grown-up words & concepts expanded into 100 distinct levels
@@ -506,7 +506,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         document.getElementById('adv-unit-label').textContent = lv.unitName;
         document.getElementById('adv-mastered-count').textContent = masteredTotal + ' / 100 mastered';
         document.getElementById('adv-prog-bar').style.width = Math.max(1, lv.level) + '%';
-        document.getElementById('adv-scene-img').src = lv.img;
+        const advSceneBox = document.getElementById('adv-scene-illustration');
+        if (advSceneBox) {
+          const txt = (lv.story + ' ' + lv.rule + ' ' + lv.vocab.map((v) => v.word).join(' ')).toLowerCase();
+          const themes = [
+            { re: /cat|dog|fox|owl|bird|bee|lion|bear|whale|wolf|deer|animal|creature/, bg: '#FFF2D6', accent: '#A93119', icon: 'pets', label: 'Wildlife & Critters' },
+            { re: /sun|moon|star|sky|cloud|rain|wind|snow|storm|tree|forest|river|ocean|mountain|weather/, bg: '#E8F6F7', accent: '#006578', icon: 'nature_people', label: 'Earth & Sky' },
+            { re: /bread|cake|fruit|kitchen|cook|bake|market|tea|spice|feast|harvest/, bg: '#FFF0EE', accent: '#835500', icon: 'bakery_dining', label: 'Kitchen & Market' },
+            { re: /book|story|library|school|science|invent|space|planet|music|art|quest|travel/, bg: '#D3F4E2', accent: '#1F7A4C', icon: 'auto_stories', label: 'Discovery & Story' }
+          ];
+          const t = themes.find((x) => x.re.test(txt)) || { bg: '#FFF2D6', accent: '#006578', icon: 'menu_book', label: lv.unitName.split('·')[1]?.trim() || 'Dialogue Scene' };
+          const keyWords = lv.vocab.slice(0, 3).map((v) => v.word).join(' · ');
+          advSceneBox.style.background = t.bg;
+          advSceneBox.innerHTML = `
+            <div class="flex flex-col gap-1 min-w-0">
+              <span class="inline-flex self-start items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 border border-light-outline-variant font-label text-[11px] font-bold" style="color:${t.accent};">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">${t.icon}</span>
+                <span>${t.label} · L${lv.level}</span>
+              </span>
+              <p class="font-headline text-lg font-bold text-light-on-surface truncate">${lv.rule}</p>
+              <p class="font-mono text-xs text-light-on-surface-variant truncate">${keyWords}</p>
+            </div>
+            <svg width="88" height="88" viewBox="0 0 88 88" class="shrink-0" aria-hidden="true">
+              <circle cx="44" cy="44" r="38" fill="#FFFFFF" stroke="${t.accent}" stroke-width="2" stroke-opacity="0.35"/>
+              <circle cx="44" cy="44" r="28" fill="${t.accent}" fill-opacity="0.14"/>
+              <text x="44" y="51" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="22" font-weight="800" fill="${t.accent}">L${lv.level}</text>
+            </svg>`;
+        }
         document.getElementById('adv-rule-note').textContent = 'Rule: ' + lv.rule;
         document.getElementById('adv-step-pill').textContent = 'Step ' + step + '/3';
         renderUnitPills();
@@ -642,7 +668,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     })();
   </script>
 
-<script id="kiddos-app-shell" data-stitch-original-script="2a171a0ccd93d562===images/pipkin_mascot.jpg">
+<script id="kiddos-app-shell" data-stitch-original-script="bb924cffc37a4c9d===images/pipkin_mascot.jpg">
 (() => {
   const PROFILE_KEY = 'kiddos-learner-profile-v1';
   const PROFILES_KEY = 'kiddos-profiles-v2';
@@ -700,7 +726,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       a.setAttribute('href', next);
     }
   }, true);
-  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrAWTgWxy3zczHp_1FNYaeOK9916w5xVXmpLEsUKcN-Wfzpg5aqQ4kYgDfIV_RlDotqUSZYe9iUB4BXf32ue_iFM29BOgPVUTULxV7ih7yyxo4YQuy9h3VPb9wM62GADPRMLJvE-dA70-s451fD0xZKOr963RL215xPEOlTv_D9Aj3jSr1u7N5puEuN6lGLh4B_qL5_qLRQ828-fUBkvsCQbY9khRrwD3UmJJdyQDxprJSVXiAhV';
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrCgkztNeJlP9poN-YSW-zXDFjxAmwELoDl81L6ArilG3rsbxd9iOmraYTH3iO9yTfz3UyUgOuEYX_oVrc44q30xmzQIwIcYw34Bn5LbMoclDJlJiL5IUaCeIatSB3Rz3uon1LaaoCiXax81CztwWDB2a7A0-SIkIMvX7EP0H3dvxTMtpMzM5JJqPBFa8KMKiKrLkqFiJ36senCmlWX7gGdaBwZKXvuzC-uWsGt16rJ4yuRX1T9_';
 
   const stages = {
     early: {
@@ -915,13 +941,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     }
     .kiddos-nav-strip {
       max-width: 448px; margin: 6px auto 0;
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     }
     .kiddos-nav-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 5px 10px; border-radius: 9999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: 9999px;
       background: #FFFFFF; border: 1px solid #E0BFB8;
-      color: #251816; font-size: 12px; font-weight: 600;
+      color: #251816; font-size: 13px; font-weight: 700;
       text-decoration: none; white-space: nowrap;
     }
     .kiddos-nav-pill:hover { background: #FFF0EE; }
@@ -976,12 +1002,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
   // --- Inject Smart Top Bar (Mode Switcher + Dynamic Kid Day + Smart Nav Links) ---
   const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const navItems = [
-    { href: rootPrefix + 'index.html', label: 'Home', icon: 'home', match: 'index.html' },
-    { href: prefix + 'learning-home-map/LearningHomeMap.html', label: 'Map', icon: 'route', match: 'learninghomemap.html' },
-    { href: prefix + 'phonics-42-sounds/Phonics42Sounds.html', label: '42 Sounds', icon: 'graphic_eq', match: 'phonics42sounds.html' },
-    { href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html', label: 'Blend Lab', icon: 'join_inner', match: 'phonicsblendinglab.html' },
-    { href: prefix + 'sight-words-deck/SightWordsDeck.html', label: 'Sight Words', icon: 'style', match: 'sightwordsdeck.html' },
-    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents', icon: 'family_restroom', match: 'grownupshub.html' }
+    { href: rootPrefix + 'index.html', label: 'Learning Path', icon: 'route', match: 'index.html' },
+    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents Hub', icon: 'family_restroom', match: 'grownupshub.html' }
   ];
 
   const smartBar = document.createElement('div');
@@ -999,7 +1021,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     </div>
     <nav class="kiddos-nav-strip" aria-label="Smart quick navigation">
       ${navItems.map((item) => {
-        const isActive = currentFile === (item.match || item.href).toLowerCase() || currentFile === (FLAT_MAP[item.match] || '').toLowerCase();
+        const isParentsPage = currentFile === 'grownupshub.html' || currentFile === 'grown_ups_stage_hub.html';
+        const isActive = item.match === 'grownupshub.html' ? isParentsPage : !isParentsPage;
         return `<a href="${item.href}" class="kiddos-nav-pill ${isActive ? 'active' : ''}">
           <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">${item.icon}</span>
           <span>${item.label}</span>
@@ -1052,6 +1075,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       safeWrite(MODE_KEY, appMode);
       applyModeUI();
       gateDialog.close();
+      if (currentFile !== 'grownupshub.html' && currentFile !== 'grown_ups_stage_hub.html') {
+        const target = prefix + 'grownups-hub/GrownupsHub.html';
+        window.location.href = useFlatLinks ? resolveFlatHref(target) : target;
+      }
     } else {
       gateDialog.querySelector('#kiddos-gate-error').textContent = 'Not quite—try adding the two numbers.';
     }
@@ -1062,6 +1089,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       appMode = 'kids';
       safeWrite(MODE_KEY, appMode);
       applyModeUI();
+      if (currentFile === 'grownupshub.html' || currentFile === 'grown_ups_stage_hub.html') {
+        const homeTarget = rootPrefix + 'index.html';
+        window.location.href = useFlatLinks ? resolveFlatHref(homeTarget) : homeTarget;
+      }
     } else {
       openParentGate();
     }
@@ -1428,6 +1459,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
 })();
 
 </script>
+
+
+ext-body-sm text-light-on-surface&#39;;
+      label.textContent = milestone.label;
+      const link = document.createElement(&#39;a&#39;);
+      link.className = &#39;font-body text-body-sm text-light-primary underline&#39;;
+      link.href = milestone.href;
+      link.textContent = `Open ${milestone.lesson}`;
+      row.append(checkbox, label);
+      const wrapper = document.createElement(&#39;div&#39;);
+      wrapper.className = &#39;flex flex-col gap-gutter-xs border-t border-light-outline-variant pt-gutter-sm&#39;;
+      wrapper.append(row, link);
+      card.append(wrapper);
+    });
+    certificateList.replaceChildren(card);
+    refreshCertificate();
+  };
+
+  renderCertificates();
+  setProfileDisplay();
+  applyModeUI();
+
+  // --- Auto-attach Candy-Crush Celebration Bar on Activity Pages ---
+  const nonActivityPages = new Set([
+    &#39;index.html&#39;,
+    &#39;app_entry_index.html.html&#39;,
+    &#39;learninghomemap.html&#39;,
+    &#39;learning_home_map.html&#39;,
+    &#39;grownupshub.html&#39;,
+    &#39;grown_ups_stage_hub.html&#39;,
+    &#39;phonics42sounds.html&#39;,
+    &#39;42_phonics_sounds_7_groups.html&#39;,
+    &#39;phonicsblendinglab.html&#39;,
+    &#39;blending_segmenting_lab.html&#39;,
+    &#39;sightwordsdeck.html&#39;,
+    &#39;sight_heart_words_pre_k_3.html&#39;
+  ]);
+  if (isFlatHost) {
+    rewriteLinksToFlat();
+  } else if (!inScreens) {
+    fetch(&#39;screens/learning-home-map/LearningHomeMap.html&#39;, { method: &#39;HEAD&#39; })
+      .then((r) =&gt; { if (!r.ok) rewriteLinksToFlat(); })
+      .catch(rewriteLinksToFlat);
+  }
+  if (!nonActivityPages.has(currentFile)) {
+    const finishWrap = document.createElement(&#39;div&#39;);
+    finishWrap.style.cssText = &#39;max-width:448px;margin:16px auto 96px;padding:0 20px;&#39;;
+    finishWrap.innerHTML = `
+      <button type="button" id="kiddos-finish-activity-btn" style="width:100%;min-height:52px;border:0;border-radius:16px;background:#1F7A4C;color:#FFFFFF;font-family:Outfit,sans-serif;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span class="material-symbols-outlined" style="font-size:22px;font-variation-settings:&#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        <span>Finish Activity &amp; Claim Star!</span>
+      </button>
+    `;
+    document.body.append(finishWrap);
+    document.getElementById(&#39;kiddos-finish-activity-btn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+      window.kiddosCelebrate();
+    });
+  }
+})();
+
+
 
 
 </body></html>

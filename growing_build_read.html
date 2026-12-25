@@ -202,7 +202,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
 
       <!-- Scene & Audio Card -->
       <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
-        <img id="scene-image" src="https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu" alt="Cozy window looking out at gentle rain drops and green leaves" class="w-full h-36 object-cover">
+        <div id="scene-illustration" class="w-full h-36 border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between px-4 gap-3 overflow-hidden" aria-live="polite"></div>
         <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <span id="phonics-rule-badge" data-design-text-token="label-sm" class="inline-flex self-start items-center px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm">Focus: Short Vowels</span>
@@ -279,22 +279,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     </main>
   </div>
 
-  <script data-stitch-original-script="2626c968711675f0===../../images/rainy_day_window.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg|||2626c968711675f0===../../images/rainy_day_window.jpg|||e7d5fe6f087ab003===../../images/quiet_park_bench.jpg|||382dc5e70009c9e3===../../images/morning_window.jpg">
+  <script data-stitch-original-script="5cc706d291183b39===../../images/rainy_day_window.jpg|||d63baaf9f609aa24===../../images/morning_window.jpg|||6458358f6cf34893===../../images/quiet_park_bench.jpg|||d63baaf9f609aa24===../../images/morning_window.jpg|||5cc706d291183b39===../../images/rainy_day_window.jpg|||6458358f6cf34893===../../images/quiet_park_bench.jpg|||d63baaf9f609aa24===../../images/morning_window.jpg|||5cc706d291183b39===../../images/rainy_day_window.jpg|||6458358f6cf34893===../../images/quiet_park_bench.jpg|||d63baaf9f609aa24===../../images/morning_window.jpg">
     (function () {
       const MASTERY_KEY = 'kiddos-mastery-progress-v1';
       const ACTIVE_KID_KEY = 'kiddos-active-kid-v2';
 
       const TIERS = [
-        { name: 'Tier 1 · Short Vowels & CVC', rule: 'Short Vowels (a, e, i, o, u)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu', alt: 'Cozy window looking out at gentle rain drops' },
-        { name: 'Tier 2 · Consonant Blends', rule: 'Initial & Final Blends (bl, cr, st, tr)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg', alt: 'Warm morning window with bright sunlight' },
-        { name: 'Tier 3 · Consonant Digraphs', rule: 'Digraphs (ch, sh, th, wh, ph, ck)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA', alt: 'Sunny park path with a wooden bench' },
-        { name: 'Tier 4 · Magic E (CVCe)', rule: 'Silent E Long Vowels (a_e, i_e, o_e, u_e)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg', alt: 'Warm morning window with bright sunlight' },
-        { name: 'Tier 5 · Vowel Teams', rule: 'Vowel Teams (ai, ay, ee, ea, oa, ow)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu', alt: 'Cozy window looking out at gentle rain drops' },
-        { name: 'Tier 6 · R-Controlled Vowels', rule: 'Bossy R (ar, er, ir, or, ur)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA', alt: 'Sunny park path with a wooden bench' },
-        { name: 'Tier 7 · Diphthongs', rule: 'Diphthongs (oi, oy, ou, ow, au, aw)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg', alt: 'Warm morning window with bright sunlight' },
-        { name: 'Tier 8 · Soft C/G & Silent Letters', rule: 'Soft C/G & Silent kn, wr, mb', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAjD-0hisPXmmIEjASDFfas_AFfqIRwMCiogFikz6yTvbScZsdGq5gVnlyaixqPrN8k2hM_5SHFQIRUXS5_OfJvWX7xmK0C9XpJlMzoM7qibk3e7tsMAHYH18O0cr7Swnc2lqauyj_Dg7BmQTvLFoYGCJ0_e4lGfJauj6TgWpN5RoCOV-7AvnidTcWGLHPkcB5doWdgHPjeYHyfW8v2c1sXBirxRdyYxeV76nmQZTba3_ZGkNS8Slqu', alt: 'Cozy window looking out at gentle rain drops' },
-        { name: 'Tier 9 · Prefixes & Suffixes', rule: 'Prefixes (un-, re-) & Suffixes (-ful, -ing)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnGqdtyqFJuMPdJ3sXAqpGewCFOLU1fROxq-AGeDTjRbq7Quzh_T_MwyKPRG__2BrxQ0QVA-LjzvPZK8m8FBWP2MoNNeKpIsT6JENPPtvouiNXalilpWHMc8-xHS57H32xAFLt1x5-fO4tJUzy92RMzdD5POX0FFxne0j5_ZOj0XK0RfUlJeWPX49M8a0V2z_nS2lvZirzigEjzXldl4MhxVXECrZcgygReVoAgT44n7DDUkgYGCRaUA', alt: 'Sunny park path with a wooden bench' },
-        { name: 'Tier 10 · Multisyllabic Mastery', rule: 'Fluent Multisyllabic Sentences', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOwl0dTSRUxWY37ZYsEs56ayN98sw2fJC1zRxDwrUzSNcxs2d-cpge6N7xgoDu5l41egS2eoglM9bZ9CL6J7KERDF_z01nwYRQdCNA3wxfq8Q51FDemq74E4tuFNXpEXisBfTNc7Pxf-y7RZ8WOHp7R8aB3Rc49sw4KWl4_gVWMZGxkaeH24OFpGnYpgPF6CQDljOqSLdZV9vnACKkeaQo1BtZqVGwf5NzUQFo74ZSzLA1j6wpSg', alt: 'Warm morning window with bright sunlight' }
+        { name: 'Tier 1 · Short Vowels & CVC', rule: 'Short Vowels (a, e, i, o, u)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDicI3IUmQ9ybbDU1IMXCbh-JNESgnEKVQ8AsVm9Dzpvtljo-TBSyIQOL_LDCK0YJJcp6Y9X7WnNwuffKv3xAffqsP-31OVluH8KCsPL4yeoMqTg7Es4UKoehcxDNFAi9n44bkagcIgPKX-NaC9Ah04siQMOPG3QShmPWPneg2k3A9Ab6gEWVhc6cHOWEX_hKbfqI1ggG28OgtUJe0V9KaTn-35qZPzqhl1vesIllpTRZvG8SFlvLcE', alt: 'Cozy window looking out at gentle rain drops' },
+        { name: 'Tier 2 · Consonant Blends', rule: 'Initial & Final Blends (bl, cr, st, tr)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOt107ADnD99oyY9Ty7_k92MkGfJ41aN2aNyRgQUg1irAu_5uHpu66QXFvZ2zIz1_MX7AbQ9LKh6Z4QPtvDl3y9wHGxcYrjz_jsxhtyJDLeJh_ojLx-AOtEsJ9KBczfXWjQQFLL4mCqi9100pmuH3hQf09cgRyuiynY1Y2p3mwXtCwR2nqyBDR-BM-I3UrLf_P4RwBTic80HWMFneveqjNfQwdlTuOgyNMbL5pSn2NalStjLeTOg', alt: 'Warm morning window with bright sunlight' },
+        { name: 'Tier 3 · Consonant Digraphs', rule: 'Digraphs (ch, sh, th, wh, ph, ck)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAppSKdkFn1tmdirfu4sULLbwyraxSiC8T0vC4NmUiATIQfwmH7b7nOyJkYpIqipomNbdY-1biKXxtkAe4oaXi3gA2mAFMPC3Wg8ONqiH828nJG-IyDkfvWmQNMISNpv15cDo3_hpJJPPsCOf_zWlhayZ1NiBS8KVGCGEjMGRxJ-YtcolrsWF-QqWk4OTWMLHiPRCrL0M4Y8OXWlN4UeAvgPwcu76oJ6gAkgF5xkZt2j1MJnzHUYV0KAQ', alt: 'Sunny park path with a wooden bench' },
+        { name: 'Tier 4 · Magic E (CVCe)', rule: 'Silent E Long Vowels (a_e, i_e, o_e, u_e)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOt107ADnD99oyY9Ty7_k92MkGfJ41aN2aNyRgQUg1irAu_5uHpu66QXFvZ2zIz1_MX7AbQ9LKh6Z4QPtvDl3y9wHGxcYrjz_jsxhtyJDLeJh_ojLx-AOtEsJ9KBczfXWjQQFLL4mCqi9100pmuH3hQf09cgRyuiynY1Y2p3mwXtCwR2nqyBDR-BM-I3UrLf_P4RwBTic80HWMFneveqjNfQwdlTuOgyNMbL5pSn2NalStjLeTOg', alt: 'Warm morning window with bright sunlight' },
+        { name: 'Tier 5 · Vowel Teams', rule: 'Vowel Teams (ai, ay, ee, ea, oa, ow)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDicI3IUmQ9ybbDU1IMXCbh-JNESgnEKVQ8AsVm9Dzpvtljo-TBSyIQOL_LDCK0YJJcp6Y9X7WnNwuffKv3xAffqsP-31OVluH8KCsPL4yeoMqTg7Es4UKoehcxDNFAi9n44bkagcIgPKX-NaC9Ah04siQMOPG3QShmPWPneg2k3A9Ab6gEWVhc6cHOWEX_hKbfqI1ggG28OgtUJe0V9KaTn-35qZPzqhl1vesIllpTRZvG8SFlvLcE', alt: 'Cozy window looking out at gentle rain drops' },
+        { name: 'Tier 6 · R-Controlled Vowels', rule: 'Bossy R (ar, er, ir, or, ur)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAppSKdkFn1tmdirfu4sULLbwyraxSiC8T0vC4NmUiATIQfwmH7b7nOyJkYpIqipomNbdY-1biKXxtkAe4oaXi3gA2mAFMPC3Wg8ONqiH828nJG-IyDkfvWmQNMISNpv15cDo3_hpJJPPsCOf_zWlhayZ1NiBS8KVGCGEjMGRxJ-YtcolrsWF-QqWk4OTWMLHiPRCrL0M4Y8OXWlN4UeAvgPwcu76oJ6gAkgF5xkZt2j1MJnzHUYV0KAQ', alt: 'Sunny park path with a wooden bench' },
+        { name: 'Tier 7 · Diphthongs', rule: 'Diphthongs (oi, oy, ou, ow, au, aw)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOt107ADnD99oyY9Ty7_k92MkGfJ41aN2aNyRgQUg1irAu_5uHpu66QXFvZ2zIz1_MX7AbQ9LKh6Z4QPtvDl3y9wHGxcYrjz_jsxhtyJDLeJh_ojLx-AOtEsJ9KBczfXWjQQFLL4mCqi9100pmuH3hQf09cgRyuiynY1Y2p3mwXtCwR2nqyBDR-BM-I3UrLf_P4RwBTic80HWMFneveqjNfQwdlTuOgyNMbL5pSn2NalStjLeTOg', alt: 'Warm morning window with bright sunlight' },
+        { name: 'Tier 8 · Soft C/G & Silent Letters', rule: 'Soft C/G & Silent kn, wr, mb', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDicI3IUmQ9ybbDU1IMXCbh-JNESgnEKVQ8AsVm9Dzpvtljo-TBSyIQOL_LDCK0YJJcp6Y9X7WnNwuffKv3xAffqsP-31OVluH8KCsPL4yeoMqTg7Es4UKoehcxDNFAi9n44bkagcIgPKX-NaC9Ah04siQMOPG3QShmPWPneg2k3A9Ab6gEWVhc6cHOWEX_hKbfqI1ggG28OgtUJe0V9KaTn-35qZPzqhl1vesIllpTRZvG8SFlvLcE', alt: 'Cozy window looking out at gentle rain drops' },
+        { name: 'Tier 9 · Prefixes & Suffixes', rule: 'Prefixes (un-, re-) & Suffixes (-ful, -ing)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAppSKdkFn1tmdirfu4sULLbwyraxSiC8T0vC4NmUiATIQfwmH7b7nOyJkYpIqipomNbdY-1biKXxtkAe4oaXi3gA2mAFMPC3Wg8ONqiH828nJG-IyDkfvWmQNMISNpv15cDo3_hpJJPPsCOf_zWlhayZ1NiBS8KVGCGEjMGRxJ-YtcolrsWF-QqWk4OTWMLHiPRCrL0M4Y8OXWlN4UeAvgPwcu76oJ6gAkgF5xkZt2j1MJnzHUYV0KAQ', alt: 'Sunny park path with a wooden bench' },
+        { name: 'Tier 10 · Multisyllabic Mastery', rule: 'Fluent Multisyllabic Sentences', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCOt107ADnD99oyY9Ty7_k92MkGfJ41aN2aNyRgQUg1irAu_5uHpu66QXFvZ2zIz1_MX7AbQ9LKh6Z4QPtvDl3y9wHGxcYrjz_jsxhtyJDLeJh_ojLx-AOtEsJ9KBczfXWjQQFLL4mCqi9100pmuH3hQf09cgRyuiynY1Y2p3mwXtCwR2nqyBDR-BM-I3UrLf_P4RwBTic80HWMFneveqjNfQwdlTuOgyNMbL5pSn2NalStjLeTOg', alt: 'Warm morning window with bright sunlight' }
       ];
 
       const RAW_SENTENCES = [
@@ -445,8 +445,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         if (masteredCountEl) masteredCountEl.textContent = masteredTotal + ' / 100 mastered';
         if (ruleBadge) ruleBadge.textContent = 'Focus: ' + r.rule;
         if (progBar) progBar.style.width = Math.max(1, r.level) + '%';
-        sceneImg.src = r.image;
-        sceneImg.alt = r.alt;
+        const sceneBox = document.getElementById('scene-illustration');
+        if (sceneBox) {
+          const txt = r.sentence.join(' ').toLowerCase();
+          const themes = [
+            { re: /cat|dog|pig|hen|fox|frog|duck|bug|bee|owl|bird|pet|pup|cow|goat/, bg: '#FFF2D6', accent: '#A93119', icon: 'pets', label: 'Animal Story' },
+            { re: /sun|moon|star|sky|cloud|rain|wind|snow|storm|tree|leaf|park|hill|pond|lake|sea|boat|ship|swim/, bg: '#E8F6F7', accent: '#006578', icon: 'nature_people', label: 'Nature & Weather' },
+            { re: /cake|pie|jam|bun|egg|milk|tea|cup|apple|plum|pear|corn|bread|bake|cook|lunch/, bg: '#FFF0EE', accent: '#835500', icon: 'bakery_dining', label: 'Kitchen & Treats' },
+            { re: /book|read|pen|desk|map|play|game|ball|kite|bike|train|car|bus|drum|song|sing/, bg: '#D3F4E2', accent: '#1F7A4C', icon: 'auto_stories', label: 'Play & Discovery' }
+          ];
+          const t = themes.find((x) => x.re.test(txt)) || { bg: '#FFF2D6', accent: '#006578', icon: 'menu_book', label: r.tierName.split('·')[1]?.trim() || 'Phonics Scene' };
+          const keyWords = r.sentence.filter((w) => w.length >= 3).slice(0, 3).join(' · ');
+          sceneBox.style.background = t.bg;
+          sceneBox.innerHTML = `
+            <div class="flex flex-col gap-1 min-w-0">
+              <span class="inline-flex self-start items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 border border-light-outline-variant font-label text-[11px] font-bold" style="color:${t.accent};">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">${t.icon}</span>
+                <span>${t.label} · L${r.level}</span>
+              </span>
+              <p class="font-headline text-lg font-bold text-light-on-surface truncate">${r.rule}</p>
+              <p class="font-mono text-xs text-light-on-surface-variant truncate">${keyWords}</p>
+            </div>
+            <svg width="88" height="88" viewBox="0 0 88 88" class="shrink-0" aria-hidden="true">
+              <circle cx="44" cy="44" r="38" fill="#FFFFFF" stroke="${t.accent}" stroke-width="2" stroke-opacity="0.35"/>
+              <circle cx="44" cy="44" r="28" fill="${t.accent}" fill-opacity="0.14"/>
+              <text x="44" y="51" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="22" font-weight="800" fill="${t.accent}">L${r.level}</text>
+            </svg>`;
+        }
         renderTierPills();
 
         const prevBtnEl = document.getElementById('prev-btn');
@@ -567,7 +592,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     })();
   </script>
 
-<script id="kiddos-app-shell" data-stitch-original-script="2a171a0ccd93d562===images/pipkin_mascot.jpg">
+<script id="kiddos-app-shell" data-stitch-original-script="bb924cffc37a4c9d===images/pipkin_mascot.jpg">
 (() => {
   const PROFILE_KEY = 'kiddos-learner-profile-v1';
   const PROFILES_KEY = 'kiddos-profiles-v2';
@@ -625,7 +650,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       a.setAttribute('href', next);
     }
   }, true);
-  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrAWTgWxy3zczHp_1FNYaeOK9916w5xVXmpLEsUKcN-Wfzpg5aqQ4kYgDfIV_RlDotqUSZYe9iUB4BXf32ue_iFM29BOgPVUTULxV7ih7yyxo4YQuy9h3VPb9wM62GADPRMLJvE-dA70-s451fD0xZKOr963RL215xPEOlTv_D9Aj3jSr1u7N5puEuN6lGLh4B_qL5_qLRQ828-fUBkvsCQbY9khRrwD3UmJJdyQDxprJSVXiAhV';
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrCgkztNeJlP9poN-YSW-zXDFjxAmwELoDl81L6ArilG3rsbxd9iOmraYTH3iO9yTfz3UyUgOuEYX_oVrc44q30xmzQIwIcYw34Bn5LbMoclDJlJiL5IUaCeIatSB3Rz3uon1LaaoCiXax81CztwWDB2a7A0-SIkIMvX7EP0H3dvxTMtpMzM5JJqPBFa8KMKiKrLkqFiJ36senCmlWX7gGdaBwZKXvuzC-uWsGt16rJ4yuRX1T9_';
 
   const stages = {
     early: {
@@ -840,13 +865,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     }
     .kiddos-nav-strip {
       max-width: 448px; margin: 6px auto 0;
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     }
     .kiddos-nav-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 5px 10px; border-radius: 9999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: 9999px;
       background: #FFFFFF; border: 1px solid #E0BFB8;
-      color: #251816; font-size: 12px; font-weight: 600;
+      color: #251816; font-size: 13px; font-weight: 700;
       text-decoration: none; white-space: nowrap;
     }
     .kiddos-nav-pill:hover { background: #FFF0EE; }
@@ -901,12 +926,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
   // --- Inject Smart Top Bar (Mode Switcher + Dynamic Kid Day + Smart Nav Links) ---
   const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const navItems = [
-    { href: rootPrefix + 'index.html', label: 'Home', icon: 'home', match: 'index.html' },
-    { href: prefix + 'learning-home-map/LearningHomeMap.html', label: 'Map', icon: 'route', match: 'learninghomemap.html' },
-    { href: prefix + 'phonics-42-sounds/Phonics42Sounds.html', label: '42 Sounds', icon: 'graphic_eq', match: 'phonics42sounds.html' },
-    { href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html', label: 'Blend Lab', icon: 'join_inner', match: 'phonicsblendinglab.html' },
-    { href: prefix + 'sight-words-deck/SightWordsDeck.html', label: 'Sight Words', icon: 'style', match: 'sightwordsdeck.html' },
-    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents', icon: 'family_restroom', match: 'grownupshub.html' }
+    { href: rootPrefix + 'index.html', label: 'Learning Path', icon: 'route', match: 'index.html' },
+    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents Hub', icon: 'family_restroom', match: 'grownupshub.html' }
   ];
 
   const smartBar = document.createElement('div');
@@ -924,7 +945,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     </div>
     <nav class="kiddos-nav-strip" aria-label="Smart quick navigation">
       ${navItems.map((item) => {
-        const isActive = currentFile === (item.match || item.href).toLowerCase() || currentFile === (FLAT_MAP[item.match] || '').toLowerCase();
+        const isParentsPage = currentFile === 'grownupshub.html' || currentFile === 'grown_ups_stage_hub.html';
+        const isActive = item.match === 'grownupshub.html' ? isParentsPage : !isParentsPage;
         return `<a href="${item.href}" class="kiddos-nav-pill ${isActive ? 'active' : ''}">
           <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">${item.icon}</span>
           <span>${item.label}</span>
@@ -977,6 +999,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       safeWrite(MODE_KEY, appMode);
       applyModeUI();
       gateDialog.close();
+      if (currentFile !== 'grownupshub.html' && currentFile !== 'grown_ups_stage_hub.html') {
+        const target = prefix + 'grownups-hub/GrownupsHub.html';
+        window.location.href = useFlatLinks ? resolveFlatHref(target) : target;
+      }
     } else {
       gateDialog.querySelector('#kiddos-gate-error').textContent = 'Not quite—try adding the two numbers.';
     }
@@ -987,6 +1013,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       appMode = 'kids';
       safeWrite(MODE_KEY, appMode);
       applyModeUI();
+      if (currentFile === 'grownupshub.html' || currentFile === 'grown_ups_stage_hub.html') {
+        const homeTarget = rootPrefix + 'index.html';
+        window.location.href = useFlatLinks ? resolveFlatHref(homeTarget) : homeTarget;
+      }
     } else {
       openParentGate();
     }

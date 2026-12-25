@@ -263,6 +263,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
         </a>
       </div>
 
+    
+      <!-- 50 Innovative Exercises, Puzzles & Quizzes (3.2) -->
+      <section id="innovative-50-lab" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-tertiary/15 text-light-tertiary font-label text-xs font-bold">50-Puzzle Challenge</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface mt-1">50 Magic E &amp; Diphthong Puzzles</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Master silent e, r-controlled vowels, vowel teams &amp; diphthongs</p>
+          </div>
+          <span id="lab50-score" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-xs font-bold tabular-nums shrink-0">0 / 50</span>
+        </div>
+        <div class="h-2 rounded-full bg-light-surface-container overflow-hidden">
+          <div id="lab50-bar" class="h-full bg-success transition-all duration-200" style="width:2%;"></div>
+        </div>
+        <div id="lab50-pills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+        <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="lab50-badge" class="font-mono text-xs font-bold text-light-primary">Puzzle 1 / 50</span>
+            <button type="button" id="lab50-hear" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-xs font-semibold text-light-on-surface">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">volume_up</span>
+              <span>Hear clue</span>
+            </button>
+          </div>
+          <p id="lab50-prompt" class="font-headline text-lg font-bold text-light-on-surface"></p>
+          <p id="lab50-clue" class="font-body text-body-sm text-light-on-surface-variant"></p>
+          <div id="lab50-options" class="grid grid-cols-2 gap-2"></div>
+          <p id="lab50-feedback" class="font-body text-body-sm font-semibold min-h-[20px] text-light-on-surface-variant" aria-live="polite"></p>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" id="lab50-prev" class="min-h-10 px-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-sm text-light-on-surface">← Prev</button>
+            <button type="button" id="lab50-next" class="min-h-10 px-4 rounded-md bg-light-primary font-label text-sm font-semibold text-light-on-primary">Next Puzzle →</button>
+          </div>
+        </div>
+      </section>
+  
     </main>
   </div>
 
@@ -345,7 +379,139 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     })();
   </script>
 
-<script id="kiddos-app-shell" data-stitch-original-script="cbba337ade088f45===images/pipkin_mascot.jpg">
+
+<script id="innovative-50-script">
+(() => {
+  const LAB_KEY = "kiddos-lab50-3.2";
+  const RAW = [["cake","a_e","Baked treat, silent e"],["lake","a_e","Calm water, silent e"],["gate","a_e","Garden door, silent e"],["name","a_e","What you are called, a_e"],["tape","a_e","Sticky roll, a_e"],["bike","i_e","Two wheels, silent e"],["kite","i_e","Flies in wind, i_e"],["five","i_e","Hand fingers count, i_e"],["time","i_e","Clock shows it, i_e"],["smile","i_e","Happy face, i_e"],["bone","o_e","Dog treat, silent e"],["cone","o_e","Ice cream holder, o_e"],["home","o_e","Where you live, o_e"],["rope","o_e","Jump or tie, o_e"],["nose","o_e","On your face, o_e"],["cube","u_e","Six-sided block, u_e"],["tube","u_e","Hollow cylinder, u_e"],["mule","u_e","Sturdy farm animal, u_e"],["flute","u_e","Wind instrument, u_e"],["june","u_e","Summer month, u_e"],["rain","ai","Falls from clouds, ai"],["train","ai","Chugs on tracks, ai"],["snail","ai","Carries its shell, ai"],["play","ay","Have fun, ay"],["tray","ay","Carries cups, ay"],["bee","ee","Buzzes by flowers, ee"],["tree","ee","Tall with branches, ee"],["read","ea","Look at books, ea"],["boat","oa","Floats on water, oa"],["coat","oa","Keeps you warm, oa"],["car","ar","Drives on road, ar"],["star","ar","Shines at night, ar"],["park","ar","Has swings, ar"],["bird","ir","Has feathers, ir"],["girl","ir","Young female, ir"],["corn","or","Yellow cob, or"],["fork","or","Picks up food, or"],["horn","or","Honks loudly, or"],["fern","er","Green leafy plant, er"],["turn","ur","Spin around, ur"],["coin","oi","Shiny money, oi"],["boil","oi","Bubbling hot water, oi"],["toy","oy","Fun plaything, oy"],["boy","oy","Young male, oy"],["cloud","ou","Fluffy in sky, ou"],["house","ou","Family building, ou"],["cow","ow","Moos on farm, ow"],["owl","ow","Hoots at night, ow"],["claw","aw","Sharp nail, aw"],["sauce","au","Tomato topping, au"]];
+  const POOL = ["a_e","i_e","o_e","u_e","ai","ee","ar","or","oi","ou"];
+  let idx = 0;
+  let solved = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(LAB_KEY) || "[]");
+    if (Array.isArray(saved)) solved = new Set(saved);
+  } catch (e) {}
+
+  const saveSolved = () => {
+    try { localStorage.setItem(LAB_KEY, JSON.stringify([...solved])); } catch (e) {}
+  };
+  const speak50 = (text) => {
+    try {
+      if ("speechSynthesis" in window && text) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  };
+
+  const makeOptions = (item, i) => {
+    if (!POOL) {
+      const others = RAW.filter((_, j) => j !== i).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x[1]);
+      return [item[1], ...others].sort(() => 0.5 - Math.random());
+    }
+    const others = POOL.filter(c => c !== item[1]).slice(0, 3);
+    // rotate deterministically so options vary across 50 items
+    const alt = POOL.filter(c => c !== item[1]);
+    const pick = [alt[i % alt.length], alt[(i + 2) % alt.length], alt[(i + 4) % alt.length]];
+    const uniq = [...new Set([item[1], ...pick])];
+    while (uniq.length < 4 && alt.length >= 3) {
+      const cand = alt[(uniq.length + i) % alt.length];
+      if (!uniq.includes(cand)) uniq.push(cand);
+    }
+    return uniq.sort((a, b) => ((a.charCodeAt(0) + i) % 7) - ((b.charCodeAt(0) + i) % 7));
+  };
+
+  const render50 = () => {
+    const item = RAW[idx];
+    const modes = ["Sound Riddle", "Pattern Match", "Quick Quiz", "Word Puzzle"];
+    const mode = modes[idx % modes.length];
+    document.getElementById("lab50-score").textContent = solved.size + " / 50";
+    document.getElementById("lab50-bar").style.width = Math.max(2, Math.round((solved.size / 50) * 100)) + "%";
+    document.getElementById("lab50-badge").textContent = mode + " · " + (idx + 1) + " / 50";
+
+    const promptEl = document.getElementById("lab50-prompt");
+    const clueEl = document.getElementById("lab50-clue");
+    if (!POOL) {
+      promptEl.textContent = "Which phrase fits this moment?";
+      clueEl.textContent = "Situation: " + item[2];
+    } else {
+      promptEl.textContent = idx % 2 === 0
+        ? "Match the sound/rule in: “" + item[0] + "”"
+        : "Puzzle clue: " + item[2];
+      clueEl.textContent = idx % 2 === 0
+        ? "Clue: " + item[2]
+        : "Target word starts/uses the pattern in “" + item[0].slice(0, 2) + "…”";
+    }
+
+    const pillsWrap = document.getElementById("lab50-pills");
+    pillsWrap.innerHTML = "";
+    for (let g = 0; g < 5; g++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      const start = g * 10;
+      const active = idx >= start && idx < start + 10;
+      b.className = active
+        ? "shrink-0 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-xs font-semibold"
+        : "shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-xs";
+      b.textContent = (start + 1) + "–" + (start + 10);
+      b.addEventListener("click", () => { idx = start; render50(); });
+      pillsWrap.appendChild(b);
+    }
+
+    const optsWrap = document.getElementById("lab50-options");
+    const fb = document.getElementById("lab50-feedback");
+    fb.textContent = solved.has(idx) ? "Solved! Tap Next Puzzle or try another." : "Tap the matching answer.";
+    fb.className = solved.has(idx)
+      ? "font-body text-body-sm font-semibold min-h-[20px] text-success"
+      : "font-body text-body-sm font-semibold min-h-[20px] text-light-on-surface-variant";
+
+    optsWrap.innerHTML = "";
+    makeOptions(item, idx).forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "min-h-11 px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-sm font-bold text-light-on-surface hover:bg-light-secondary-container/25";
+      btn.textContent = opt;
+      btn.addEventListener("click", () => {
+        if (opt === item[1]) {
+          solved.add(idx);
+          saveSolved();
+          btn.className = "min-h-11 px-3 py-2 rounded-md bg-success-container border border-success font-label text-sm font-bold text-on-success-container";
+          fb.textContent = "Spot on! “" + item[0] + "” → " + item[1] + "!";
+          fb.className = "font-body text-body-sm font-semibold min-h-[20px] text-success";
+          speak50(item[0]);
+          document.getElementById("lab50-score").textContent = solved.size + " / 50";
+          document.getElementById("lab50-bar").style.width = Math.max(2, Math.round((solved.size / 50) * 100)) + "%";
+        } else {
+          btn.className = "min-h-11 px-3 py-2 rounded-md bg-light-primary/10 border border-light-primary font-label text-sm font-bold text-light-primary";
+          fb.textContent = "Not quite — listen to the clue and try again!";
+          fb.className = "font-body text-body-sm font-semibold min-h-[20px] text-light-primary";
+        }
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    document.getElementById("lab50-prev").disabled = idx === 0;
+    document.getElementById("lab50-next").textContent = idx === 49 ? "Restart 1/50" : "Next Puzzle →";
+  };
+
+  document.getElementById("lab50-hear").addEventListener("click", () => {
+    const item = RAW[idx];
+    speak50(!POOL ? item[1] : item[0] + ". " + item[2]);
+  });
+  document.getElementById("lab50-prev").addEventListener("click", () => {
+    if (idx > 0) { idx--; render50(); }
+  });
+  document.getElementById("lab50-next").addEventListener("click", () => {
+    idx = idx < 49 ? idx + 1 : 0;
+    render50();
+  });
+
+  render50();
+})();
+</script>
+<script id="kiddos-app-shell" data-stitch-original-script="bb924cffc37a4c9d===images/pipkin_mascot.jpg">
 (() => {
   const PROFILE_KEY = 'kiddos-learner-profile-v1';
   const PROFILES_KEY = 'kiddos-profiles-v2';
@@ -371,7 +537,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     'phonicsspellingrules.html': 'phonics_c_g_spelling_rules.html',
     'phonics42sounds.html': '42_phonics_sounds_7_groups.html',
     'phonicsblendinglab.html': 'blending_segmenting_lab.html',
-    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html'
+    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html',
+    'phonicsplayground.html': 'playful_phonics_adventures.html',
+    'alphabetpractice.html': 'alphabet_adventure_20_rounds.html',
+    'storybook.html': 'animated_phonics_storybook.html'
   };
   const isFlatHost = !inScreens && Object.values(FLAT_MAP).some((f) => window.location.pathname.toLowerCase().endsWith('/' + f));
   const resolveFlatHref = (raw) => {
@@ -400,7 +569,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       a.setAttribute('href', next);
     }
   }, true);
-  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrDMyBTY9A86BYOz0yX2p_5nDivWtj5gGG2MA1_wYm-8U59X1_OeytQhu1noHvc1qL6f7wS_2HAXoIm4tddygImDmrdqo6a08kOqwGaV-LzBhxM-Bs92wP6kXg7_LtlHbz40QOpM2segc8f2vMqhKftpRD0WqNcnGQ5IOec97o_7-k7ah1PH1h0C6Yjyul-xV1NP1SbIvYDgERrWRVTOMSV20-C0PxmLkUIbQp4eSF6Gzvp8TcDI';
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrCgkztNeJlP9poN-YSW-zXDFjxAmwELoDl81L6ArilG3rsbxd9iOmraYTH3iO9yTfz3UyUgOuEYX_oVrc44q30xmzQIwIcYw34Bn5LbMoclDJlJiL5IUaCeIatSB3Rz3uon1LaaoCiXax81CztwWDB2a7A0-SIkIMvX7EP0H3dvxTMtpMzM5JJqPBFa8KMKiKrLkqFiJ36senCmlWX7gGdaBwZKXvuzC-uWsGt16rJ4yuRX1T9_';
 
   const stages = {
     early: {
@@ -615,13 +784,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     }
     .kiddos-nav-strip {
       max-width: 448px; margin: 6px auto 0;
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     }
     .kiddos-nav-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 5px 10px; border-radius: 9999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: 9999px;
       background: #FFFFFF; border: 1px solid #E0BFB8;
-      color: #251816; font-size: 12px; font-weight: 600;
+      color: #251816; font-size: 13px; font-weight: 700;
       text-decoration: none; white-space: nowrap;
     }
     .kiddos-nav-pill:hover { background: #FFF0EE; }
@@ -676,12 +845,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
   // --- Inject Smart Top Bar (Mode Switcher + Dynamic Kid Day + Smart Nav Links) ---
   const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const navItems = [
-    { href: rootPrefix + 'index.html', label: 'Home', icon: 'home', match: 'index.html' },
-    { href: prefix + 'learning-home-map/LearningHomeMap.html', label: 'Map', icon: 'route', match: 'learninghomemap.html' },
-    { href: prefix + 'phonics-42-sounds/Phonics42Sounds.html', label: '42 Sounds', icon: 'graphic_eq', match: 'phonics42sounds.html' },
-    { href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html', label: 'Blend Lab', icon: 'join_inner', match: 'phonicsblendinglab.html' },
-    { href: prefix + 'sight-words-deck/SightWordsDeck.html', label: 'Sight Words', icon: 'style', match: 'sightwordsdeck.html' },
-    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents', icon: 'family_restroom', match: 'grownupshub.html' }
+    { href: rootPrefix + 'index.html', label: 'Learning Path', icon: 'route', match: 'index.html' },
+    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents Hub', icon: 'family_restroom', match: 'grownupshub.html' }
   ];
 
   const smartBar = document.createElement('div');
@@ -699,7 +864,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
     </div>
     <nav class="kiddos-nav-strip" aria-label="Smart quick navigation">
       ${navItems.map((item) => {
-        const isActive = currentFile === (item.match || item.href).toLowerCase() || currentFile === (FLAT_MAP[item.match] || '').toLowerCase();
+        const isParentsPage = currentFile === 'grownupshub.html' || currentFile === 'grown_ups_stage_hub.html';
+        const isActive = item.match === 'grownupshub.html' ? isParentsPage : !isParentsPage;
         return `<a href="${item.href}" class="kiddos-nav-pill ${isActive ? 'active' : ''}">
           <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">${item.icon}</span>
           <span>${item.label}</span>
@@ -752,6 +918,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       safeWrite(MODE_KEY, appMode);
       applyModeUI();
       gateDialog.close();
+      if (currentFile !== 'grownupshub.html' && currentFile !== 'grown_ups_stage_hub.html') {
+        const target = prefix + 'grownups-hub/GrownupsHub.html';
+        window.location.href = useFlatLinks ? resolveFlatHref(target) : target;
+      }
     } else {
       gateDialog.querySelector('#kiddos-gate-error').textContent = 'Not quite—try adding the two numbers.';
     }
@@ -762,6 +932,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;<
       appMode = 'kids';
       safeWrite(MODE_KEY, appMode);
       applyModeUI();
+      if (currentFile === 'grownupshub.html' || currentFile === 'grown_ups_stage_hub.html') {
+        const homeTarget = rootPrefix + 'index.html';
+        window.location.href = useFlatLinks ? resolveFlatHref(homeTarget) : homeTarget;
+      }
     } else {
       openParentGate();
     }

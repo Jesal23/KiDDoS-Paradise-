@@ -522,7 +522,7 @@
 })();
 
 </script>
-<script id="kiddos-app-shell" data-stitch-original-script="55d914d244f3ce3c===images/pipkin_mascot.jpg">
+<script id="kiddos-app-shell" data-stitch-original-script="bb924cffc37a4c9d===images/pipkin_mascot.jpg">
 (() => {
   const PROFILE_KEY = 'kiddos-learner-profile-v1';
   const PROFILES_KEY = 'kiddos-profiles-v2';
@@ -580,7 +580,7 @@
       a.setAttribute('href', next);
     }
   }, true);
-  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrBbFSPNjI33p0oO9z2Prtx4cu1HQ8piwbKPSRgUDblFpFQDUTS6u_6xJ5BFsCSX2Ty-tkraZJMT_Pt9ayeLSQFuJ-_GngbSFty6msXyJztxmnPBcC4tW7jSD3YlEUBAUbt9QEEtik62iiNWJHWvVe-_pdbis_GMkVthDoVoDApPHYy9gqK7gIdUMGnTnTZawg05da5QuBlnFWjwb_A7X1PAqa6tmc7z0nXdaGqNiSki-lW2C8Vm';
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrCgkztNeJlP9poN-YSW-zXDFjxAmwELoDl81L6ArilG3rsbxd9iOmraYTH3iO9yTfz3UyUgOuEYX_oVrc44q30xmzQIwIcYw34Bn5LbMoclDJlJiL5IUaCeIatSB3Rz3uon1LaaoCiXax81CztwWDB2a7A0-SIkIMvX7EP0H3dvxTMtpMzM5JJqPBFa8KMKiKrLkqFiJ36senCmlWX7gGdaBwZKXvuzC-uWsGt16rJ4yuRX1T9_';
 
   const stages = {
     early: {
@@ -795,13 +795,13 @@
     }
     .kiddos-nav-strip {
       max-width: 448px; margin: 6px auto 0;
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     }
     .kiddos-nav-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 5px 10px; border-radius: 9999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: 9999px;
       background: #FFFFFF; border: 1px solid #E0BFB8;
-      color: #251816; font-size: 12px; font-weight: 600;
+      color: #251816; font-size: 13px; font-weight: 700;
       text-decoration: none; white-space: nowrap;
     }
     .kiddos-nav-pill:hover { background: #FFF0EE; }
@@ -856,12 +856,8 @@
   // --- Inject Smart Top Bar (Mode Switcher + Dynamic Kid Day + Smart Nav Links) ---
   const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const navItems = [
-    { href: rootPrefix + 'index.html', label: 'Home', icon: 'home', match: 'index.html' },
-    { href: prefix + 'learning-home-map/LearningHomeMap.html', label: 'Map', icon: 'route', match: 'learninghomemap.html' },
-    { href: prefix + 'phonics-42-sounds/Phonics42Sounds.html', label: '42 Sounds', icon: 'graphic_eq', match: 'phonics42sounds.html' },
-    { href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html', label: 'Blend Lab', icon: 'join_inner', match: 'phonicsblendinglab.html' },
-    { href: prefix + 'sight-words-deck/SightWordsDeck.html', label: 'Sight Words', icon: 'style', match: 'sightwordsdeck.html' },
-    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents', icon: 'family_restroom', match: 'grownupshub.html' }
+    { href: rootPrefix + 'index.html', label: 'Learning Path', icon: 'route', match: 'index.html' },
+    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents Hub', icon: 'family_restroom', match: 'grownupshub.html' }
   ];
 
   const smartBar = document.createElement('div');
@@ -879,7 +875,8 @@
     </div>
     <nav class="kiddos-nav-strip" aria-label="Smart quick navigation">
       ${navItems.map((item) => {
-        const isActive = currentFile === (item.match || item.href).toLowerCase() || currentFile === (FLAT_MAP[item.match] || '').toLowerCase();
+        const isParentsPage = currentFile === 'grownupshub.html' || currentFile === 'grown_ups_stage_hub.html';
+        const isActive = item.match === 'grownupshub.html' ? isParentsPage : !isParentsPage;
         return `<a href="${item.href}" class="kiddos-nav-pill ${isActive ? 'active' : ''}">
           <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">${item.icon}</span>
           <span>${item.label}</span>
@@ -932,6 +929,10 @@
       safeWrite(MODE_KEY, appMode);
       applyModeUI();
       gateDialog.close();
+      if (currentFile !== 'grownupshub.html' && currentFile !== 'grown_ups_stage_hub.html') {
+        const target = prefix + 'grownups-hub/GrownupsHub.html';
+        window.location.href = useFlatLinks ? resolveFlatHref(target) : target;
+      }
     } else {
       gateDialog.querySelector('#kiddos-gate-error').textContent = 'Not quite—try adding the two numbers.';
     }
@@ -942,6 +943,10 @@
       appMode = 'kids';
       safeWrite(MODE_KEY, appMode);
       applyModeUI();
+      if (currentFile === 'grownupshub.html' || currentFile === 'grown_ups_stage_hub.html') {
+        const homeTarget = rootPrefix + 'index.html';
+        window.location.href = useFlatLinks ? resolveFlatHref(homeTarget) : homeTarget;
+      }
     } else {
       openParentGate();
     }
