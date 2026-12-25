@@ -131,7 +131,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="px-page-margin pt-gutter-2xl pb-gutter-lg flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <img data-learner-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrAWTgWxy3zczHp_1FNYaeOK9916w5xVXmpLEsUKcN-Wfzpg5aqQ4kYgDfIV_RlDotqUSZYe9iUB4BXf32ue_iFM29BOgPVUTULxV7ih7yyxo4YQuy9h3VPb9wM62GADPRMLJvE-dA70-s451fD0xZKOr963RL215xPEOlTv_D9Aj3jSr1u7N5puEuN6lGLh4B_qL5_qLRQ828-fUBkvsCQbY9khRrwD3UmJJdyQDxprJSVXiAhV" alt="Learner profile photo" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <img data-learner-avatar src="https://lh3.googleusercontent.com/aida/ALJJyrBbFSPNjI33p0oO9z2Prtx4cu1HQ8piwbKPSRgUDblFpFQDUTS6u_6xJ5BFsCSX2Ty-tkraZJMT_Pt9ayeLSQFuJ-_GngbSFty6msXyJztxmnPBcC4tW7jSD3YlEUBAUbt9QEEtik62iiNWJHWvVe-_pdbis_GMkVthDoVoDApPHYy9gqK7gIdUMGnTnTZawg05da5QuBlnFWjwb_A7X1PAqa6tmc7z0nXdaGqNiSki-lW2C8Vm" alt="Learner profile photo" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
           <div class="flex flex-col">
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Parent &amp; Child Controls</span>
             <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Grown-ups</h1>
@@ -410,7 +410,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   
 
 
-<script id="kiddos-app-shell" data-stitch-original-script="2a171a0ccd93d562===images/pipkin_mascot.jpg">
+<script id="kiddos-app-shell" data-stitch-original-script="55d914d244f3ce3c===images/pipkin_mascot.jpg">
 (() => {
   const PROFILE_KEY = 'kiddos-learner-profile-v1';
   const PROFILES_KEY = 'kiddos-profiles-v2';
@@ -468,7 +468,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       a.setAttribute('href', next);
     }
   }, true);
-  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrAWTgWxy3zczHp_1FNYaeOK9916w5xVXmpLEsUKcN-Wfzpg5aqQ4kYgDfIV_RlDotqUSZYe9iUB4BXf32ue_iFM29BOgPVUTULxV7ih7yyxo4YQuy9h3VPb9wM62GADPRMLJvE-dA70-s451fD0xZKOr963RL215xPEOlTv_D9Aj3jSr1u7N5puEuN6lGLh4B_qL5_qLRQ828-fUBkvsCQbY9khRrwD3UmJJdyQDxprJSVXiAhV';
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrBbFSPNjI33p0oO9z2Prtx4cu1HQ8piwbKPSRgUDblFpFQDUTS6u_6xJ5BFsCSX2Ty-tkraZJMT_Pt9ayeLSQFuJ-_GngbSFty6msXyJztxmnPBcC4tW7jSD3YlEUBAUbt9QEEtik62iiNWJHWvVe-_pdbis_GMkVthDoVoDApPHYy9gqK7gIdUMGnTnTZawg05da5QuBlnFWjwb_A7X1PAqa6tmc7z0nXdaGqNiSki-lW2C8Vm';
 
   const stages = {
     early: {
@@ -1095,14 +1095,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   const renderParentProgressAndChart = () => {
     const kid = getActiveKid();
     const { growing, advanced } = getKidMastery();
-    const playground = safeRead('kiddos-playground-v1', {});
-    const storybook = safeRead('kiddos-storybook-v1', {});
-    const alphabet = safeRead('kiddos-alphabet-v1', {});
+    const playground = safeRead('kiddos-phonics-adventures-v1', safeRead('kiddos-playground-v1', {}));
+    const storybook = safeRead('kiddos-storybook-done-v1', safeRead('kiddos-storybook-v1', []));
+    const alphabet = safeRead('kiddos-alphabet-adventure-v1', safeRead('kiddos-alphabet-v1', {}));
 
     const gCount = Math.min(100, growing.length);
     const aCount = Math.min(100, advanced.length);
-    const storiesDone = Array.isArray(storybook.read) ? storybook.read.length : (Array.isArray(storybook.completed) ? storybook.completed.length : Number(storybook.storiesRead || 0));
-    const alphaDone = Array.isArray(alphabet.completed) ? alphabet.completed.length : Number(alphabet.activitiesDone || 0);
+    const storiesDone = Array.isArray(storybook)
+      ? storybook.length
+      : (Array.isArray(storybook.read) ? storybook.read.length : (Array.isArray(storybook.completed) ? storybook.completed.length : Number(storybook.storiesRead || 0)));
+    const alphaDone = Array.isArray(alphabet.completed)
+      ? alphabet.completed.reduce((sum, item) => sum + (Array.isArray(item) ? item.length : 1), 0)
+      : Number(alphabet.activitiesDone || 0);
     const advDone = Array.isArray(playground.completed) ? playground.completed.length : Number(playground.adventuresFinished || 0);
     const missionsDone = Number(playground.missionsDone || 0);
     const episodesDone = Number(playground.episodesWatched || 0);
