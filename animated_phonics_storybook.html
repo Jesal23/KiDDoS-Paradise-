@@ -1,0 +1,1510 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f6">
+  <title>Animated Storybook — KiDDoS Paradise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#fff8f6; --card:#fff; --ink:#251816; --muted:#59413c; --coral:#a93119; --coral-pale:#fff0ee; --gold:#835500; --gold-pale:#fff2d6; --teal:#006578; --teal-pale:#e8f6f7; --green:#1f7a4c; --line:#e0bfb8; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.5 Outfit,sans-serif; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    button:focus-visible,a:focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
+    .page { width:min(100% - 28px,840px); margin:auto; padding:16px 0 52px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:18px; }
+    .back { min-height:46px; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:white; color:var(--ink); text-decoration:none; font-weight:600; }
+    h1,h2,h3 { font-family:"Bricolage Grotesque",sans-serif; line-height:1.15; }
+    h1 { margin:8px 0; font-size:clamp(32px,7vw,46px); } h2 { margin:0; font-size:25px; } h3 { margin:0; font-size:19px; }
+    p { margin:0; }
+    .hero,.panel { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; }
+    .eyebrow { color:var(--coral); font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+    .muted { color:var(--muted); }
+    .meter { height:9px; overflow:hidden; margin:14px 0 6px; border-radius:9px; background:#f3e7e3; }
+    .meter-fill { width:0; height:100%; border-radius:inherit; background:var(--green); transition:width .2s ease-out; }
+    .library { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px; }
+    .story-card { min-height:178px; display:flex; flex-direction:column; align-items:flex-start; gap:9px; padding:16px; border:1px solid var(--line); border-radius:16px; background:#fff; color:var(--ink); text-align:left; cursor:pointer; }
+    .story-card:hover,.story-card[aria-pressed="true"] { border-color:var(--teal); background:var(--teal-pale); }
+    .story-emoji { font-size:34px; }
+    .tag { display:inline-flex; padding:3px 9px; border-radius:999px; background:var(--gold-pale); color:var(--gold); font-size:12px; font-weight:700; }
+    .reader { margin-top:16px; }
+    .reader-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; }
+    .scene { position:relative; min-height:270px; display:grid; place-items:center; overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--scene-sky,#e8f6f7); isolation:isolate; }
+    .scene::before { content:""; position:absolute; z-index:-1; inset:58% 0 0; background:var(--scene-ground,#d3f4e2); border-radius:50% 50% 0 0 / 16% 16% 0 0; }
+    .scene-sun { position:absolute; top:20px; right:22px; width:48px; height:48px; border-radius:50%; background:#ffcf5a; box-shadow:0 0 0 10px #ffcf5a33; }
+    .scene-cloud { position:absolute; top:32px; left:22px; font-size:38px; animation:drift 10s ease-in-out infinite alternate; }
+    .scene-art { z-index:1; display:flex; align-items:center; justify-content:center; gap:clamp(8px,3vw,26px); width:100%; padding:28px 14px 8px; text-align:center; }
+    .scene-character { display:inline-block; font-size:clamp(64px,18vw,112px); filter:drop-shadow(0 8px 3px #2518161f); animation:float 2.8s ease-in-out infinite; }
+    .scene-object { display:inline-block; font-size:clamp(42px,12vw,76px); animation:object-bob 1.8s ease-in-out infinite alternate; }
+    .scene-side { display:grid; gap:9px; font-size:clamp(27px,8vw,48px); }
+    .scene-caption { min-height:66px; margin:14px 0; font:600 clamp(20px,5vw,25px)/1.6 "Bricolage Grotesque",sans-serif; }
+    .story-word { padding:2px 3px; border:0; border-radius:5px; background:transparent; color:var(--ink); font:inherit; cursor:pointer; }
+    .story-word:hover { background:var(--gold-pale); }
+    .story-word.target-word { color:var(--coral); text-decoration:underline; text-decoration-color:#e5a89d; text-underline-offset:4px; }
+    .reader-controls { display:flex; flex-wrap:wrap; gap:9px; }
+    .action { min-height:48px; padding:9px 15px; border:1px solid var(--line); border-radius:11px; background:white; color:var(--ink); font:600 15px Outfit,sans-serif; cursor:pointer; }
+    .action.primary { border-color:var(--coral); background:var(--coral); color:white; }
+    .action.teal { border-color:var(--teal); background:var(--teal); color:white; }
+    .action:disabled { opacity:.48; cursor:not-allowed; }
+    .scene-counter { min-height:8px; display:flex; gap:5px; margin:12px 0; }
+    .scene-counter span { flex:1; border-radius:9px; background:#eedfd9; }
+    .scene-counter span.current { background:var(--coral); }
+    .scene-counter span.read { background:var(--green); }
+    .feedback { min-height:25px; margin-top:12px; font-weight:600; color:var(--muted); }
+    .feedback.good { color:var(--green); } .feedback.try { color:var(--coral); }
+    .quiz { margin-top:16px; padding:18px; border-radius:16px; background:var(--gold-pale); }
+    .quiz-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:9px; margin-top:13px; }
+    .tip { margin-top:14px; padding:13px; border-radius:13px; background:var(--teal-pale); color:var(--muted); }
+    .reader[hidden] { display:none; }
+    @keyframes float { 0%,100% { transform:translateY(2px) rotate(-2deg); } 50% { transform:translateY(-9px) rotate(2deg); } }
+    @keyframes object-bob { from { transform:translateY(4px) rotate(-4deg); } to { transform:translateY(-5px) rotate(4deg); } }
+    @keyframes drift { from { transform:translateX(0); } to { transform:translateX(22px); } }
+    @media(max-width:500px) { .hero,.panel{padding:16px}.scene{min-height:220px}.topbar{align-items:flex-start} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation:none!important; } }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <div class="topbar"><a class="back" href="../learning-home-map/LearningHomeMap.html">← Learning home</a><a class="back" href="../alphabet-practice/AlphabetPractice.html">Alphabet practice →</a></div>
+    <header class="hero">
+      <div class="eyebrow">Forty original illustrated read-along adventures</div>
+      <h1>Stories that come to life</h1>
+      <p class="muted">Pick a story to see each scene change with the words. Press play to hear the story unfold, or move at your own pace. Tap underlined phonics words to hear them again.</p>
+      <div class="meter" role="progressbar" aria-label="Stories completed" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><div id="story-meter" class="meter-fill"></div></div>
+      <p id="story-progress" class="muted" aria-live="polite">0 of 40 stories read</p>
+    </header>
+    <main>
+      <section class="panel" aria-labelledby="library-title">
+        <div class="reader-head"><div><h2 id="library-title">Choose a story</h2><p class="muted">Every tale and illustration here is made for this app.</p></div></div>
+        <div id="story-filters" class="reader-controls" style="margin-bottom:12px;" role="group" aria-label="Filter stories by phonics skill">
+          <button type="button" class="action primary" data-story-filter="all">All (40)</button>
+          <button type="button" class="action" data-story-filter="short">Short Vowels</button>
+          <button type="button" class="action" data-story-filter="blends">Blends &amp; Digraphs</button>
+          <button type="button" class="action" data-story-filter="magic">Magic E</button>
+          <button type="button" class="action" data-story-filter="teams">Vowel Teams &amp; R</button>
+        </div>
+        <div id="story-library" class="library"></div>
+      </section>
+      <section id="story-reader" class="panel reader" hidden aria-labelledby="reader-title">
+        <div class="reader-head"><div><div id="reader-tag" class="eyebrow">Short-vowel sounds</div><h2 id="reader-title">A story</h2><p id="reader-summary" class="muted"></p></div><span id="reader-number" class="tag">Scene 1 of 5</span></div>
+        <div id="story-scene" class="scene" role="img" aria-label="Story illustration">
+          <span class="scene-sun" aria-hidden="true"></span><span class="scene-cloud" aria-hidden="true">☁️</span>
+          <div class="scene-art"><span id="scene-character" class="scene-character" aria-hidden="true"></span><span id="scene-object" class="scene-object" aria-hidden="true"></span><span id="scene-side" class="scene-side" aria-hidden="true"></span></div>
+        </div>
+        <div id="scene-counter" class="scene-counter" aria-label="Scene progress"></div>
+        <p id="scene-caption" class="scene-caption" aria-live="polite"></p>
+        <div class="reader-controls">
+          <button type="button" class="action teal" id="story-play">▶ Play story</button>
+          <button type="button" class="action" id="story-listen-scene">🔊 Hear this scene</button>
+          <button type="button" class="action" id="scene-previous">← Previous scene</button>
+          <button type="button" class="action primary" id="scene-next">Next scene →</button>
+          <button type="button" class="action" id="story-stop">Stop</button>
+        </div>
+        <p id="reader-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <section id="story-quiz" class="quiz" hidden aria-labelledby="quiz-question">
+          <h3 id="quiz-question">What happened in the story?</h3>
+          <p id="quiz-instruction" class="muted">Choose an answer.</p>
+          <div id="quiz-choices" class="quiz-choices"></div>
+          <p id="quiz-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+      <p class="tip"><strong>Grown-up note:</strong> These are original practice stories, not movie clips or adaptations. Children can replay, read along, or pause anytime. Highlighted words focus on the sound pattern shown in each story.</p>
+    </main>
+  </div>
+  
+  <script>
+(() => {
+  const DONE_KEY = 'kiddos-storybook-done-v1';
+  const stories = [
+    {
+      id: 'sam-cat', title: 'Sam the Cat', emoji: '🐱', tag: 'Short /a/', summary: 'Sam naps on a warm red mat.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐱', obj: '🧶', side: '☀️ 🌼', text: 'Sam is a happy fat cat.', targets: ['Sam', 'cat'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '🐱', obj: '🧺', side: '🪟 ✨', text: 'Sam sat on a soft tan mat.', targets: ['Sam', 'sat', 'mat'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐭', obj: '🧀', side: '👀 🌿', text: 'A tiny rat ran past the mat.', targets: ['rat', 'ran', 'mat'] },
+        { sky: '#FFE9E5', ground: '#D3F4E2', char: '🐱', obj: '🥛', side: '💤 🌙', text: 'Sam had a nap after his snack.', targets: ['Sam', 'had', 'nap'] }
+      ],
+      quiz: { q: 'Where did Sam sit?', choices: ['On a tan mat', 'In a boat', 'On a cloud'], answer: 0 }
+    },
+    {
+      id: 'ben-hen', title: 'Ben and the Red Hen', emoji: '🐔', tag: 'Short /e/', summary: 'Ben feeds his clever red hen.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🐔', obj: '🌾', side: '🏡 🌻', text: 'Ben has a little red hen.', targets: ['Ben', 'red', 'hen'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '🐔', obj: '🥚', side: '🪺 ✨', text: 'The hen laid ten fresh eggs.', targets: ['hen', 'ten', 'eggs'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '👦', obj: '🧺', side: '😊 🌞', text: 'Ben met his pet by the pen.', targets: ['Ben', 'met', 'pet', 'pen'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐔', obj: '🌽', side: '💛 🌿', text: 'Then the hen got fed well.', targets: ['hen', 'fed', 'well'] }
+      ],
+      quiz: { q: 'How many eggs did the hen lay?', choices: ['Two', 'Ten', 'One'], answer: 1 }
+    },
+    {
+      id: 'pip-pig', title: 'Pip the Pig', emoji: '🐷', tag: 'Short /i/', summary: 'Pip digs in the mud pit.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#F6DDD8', char: '🐷', obj: '🪣', side: '🌱 ☀️', text: 'Pip is a big pink pig.', targets: ['Pip', 'big', 'pig'] },
+        { sky: '#FFF2D6', ground: '#EDD5D0', char: '🐷', obj: '🪏', side: '💦 😄', text: 'Pip likes to dig in a pit.', targets: ['Pip', 'dig', 'pit'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐷', obj: '👒', side: '🎀 🌸', text: 'Pip hid his wig in a tin.', targets: ['Pip', 'hid', 'wig', 'tin'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🐷', obj: '🛁', side: '🫧 ✨', text: 'Pip did a flip and got clean!', targets: ['Pip', 'did', 'flip'] }
+      ],
+      quiz: { q: 'What did Pip like to do?', choices: ['Fly a kite', 'Dig in a pit', 'Bake a pie'], answer: 1 }
+    },
+    {
+      id: 'bob-frog', title: 'Bob the Frog', emoji: '🐸', tag: 'Short /o/', summary: 'Bob hops from log to rock.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐸', obj: '🪵', side: '💧 🪷', text: 'Bob is a frog on a log.', targets: ['Bob', 'frog', 'log'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🐸', obj: '🪨', side: '💨 ✨', text: 'Bob can hop onto a hot rock.', targets: ['Bob', 'hop', 'hot', 'rock'] },
+        { sky: '#E8F6F7', ground: '#C4ECD6', char: '🐸', obj: '🐞', side: '🌿 ☀️', text: 'Bob spots a dot on a bug.', targets: ['Bob', 'spots', 'dot'] },
+        { sky: '#FFE9E5', ground: '#D3F4E2', char: '🐸', obj: '🌊', side: '💦 😊', text: 'Plop! Bob hops into the pond.', targets: ['Plop', 'Bob', 'hops', 'pond'] }
+      ],
+      quiz: { q: 'Where did Bob hop at the end?', choices: ['Into the pond', 'Into a bed', 'Onto a bus'], answer: 0 }
+    },
+    {
+      id: 'gus-duck', title: 'Gus the Duck', emoji: '🦆', tag: 'Short /u/', summary: 'Gus runs in the warm sun.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🦆', obj: '☀️', side: '🌼 🦋', text: 'Gus is a duck in the sun.', targets: ['Gus', 'duck', 'sun'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🦆', obj: '🚌', side: '💨 😄', text: 'Gus runs past a yellow bus.', targets: ['Gus', 'runs', 'bus'] },
+        { sky: '#FFF0EE', ground: '#FBE3DE', char: '🦆', obj: '🧁', side: '🥤 ✨', text: 'Gus has a bun and a cup.', targets: ['Gus', 'bun', 'cup'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🦆', obj: '🐶', side: '❤️ 🌟', text: 'Gus hugs his pup in the tub.', targets: ['Gus', 'hugs', 'pup', 'tub'] }
+      ],
+      quiz: { q: 'What did Gus have for a snack?', choices: ['A bun and a cup', 'A fish', 'A carrot'], answer: 0 }
+    },
+    {
+      id: 'ship-shell', title: 'The Ship and the Shell', emoji: '⛵', tag: 'Digraphs sh/ch', summary: 'A little ship sails by the shore.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#FFF2D6', char: '⛵', obj: '🐚', side: '🌊 ☀️', text: 'A shiny ship sails by the shore.', targets: ['shiny', 'ship', 'shore'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '🦀', obj: '🐚', side: '🏖️ ✨', text: 'Chad finds a pink shell in the sand.', targets: ['Chad', 'shell'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐠', obj: '🫧', side: '🌊 💙', text: 'A little fish splashes with a swish.', targets: ['fish', 'splashes', 'swish'] },
+        { sky: '#FFE9E5', ground: '#FFF2D6', char: '⛵', obj: '🌟', side: '🌙 🌊', text: 'Chad wishes the ship a safe trip.', targets: ['Chad', 'wishes', 'ship'] }
+      ],
+      quiz: { q: 'What did Chad find in the sand?', choices: ['A pink shell', 'A green hat', 'A drum'], answer: 0 }
+    },
+    {
+      id: 'kate-cake', title: 'Kate Bakes a Cake', emoji: '🎂', tag: 'Magic E (a_e)', summary: 'Kate makes a cake by the lake.',
+      scenes: [
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '👧', obj: '🥣', side: '🏡 ✨', text: 'Kate wants to bake a sweet cake.', targets: ['Kate', 'bake', 'cake'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '👧', obj: '🎂', side: '🍓 🕯️', text: 'She puts it on a clean plate.', targets: ['plate'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👧', obj: '🦆', side: '🌊 ☀️', text: 'Kate takes the cake to the lake.', targets: ['Kate', 'takes', 'cake', 'lake'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '👧', obj: '😊', side: '🎉 🌟', text: 'Everyone came to share a taste!', targets: ['came', 'taste'] }
+      ],
+      quiz: { q: 'Where did Kate take the cake?', choices: ['To the lake', 'To the moon', 'To a cave'], answer: 0 }
+    },
+    {
+      id: 'mike-bike', title: 'Mike Rides His Bike', emoji: '🚲', tag: 'Magic E (i_e)', summary: 'Mike rides his bike up the hill.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🚲', obj: '🌲', side: '☀️ 🐦', text: 'Mike likes to ride his red bike.', targets: ['Mike', 'likes', 'ride', 'bike'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🪁', obj: '💨', side: '☁️ ✨', text: 'He sees a white kite fly high.', targets: ['white', 'kite'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐶', obj: '🦴', side: '🌿 😊', text: 'Mike waves hi to a pup named Spike.', targets: ['Mike', 'Spike'] },
+        { sky: '#FFE9E5', ground: '#D3F4E2', char: '🚲', obj: '🏡', side: '🌅 💛', text: 'It is time to glide back home.', targets: ['time', 'glide'] }
+      ],
+      quiz: { q: 'What did Mike see flying high?', choices: ['A white kite', 'A blue plane', 'A balloon'], answer: 0 }
+    },
+    {
+      id: 'star-park', title: 'A Star in the Park', emoji: '⭐', tag: 'R-Controlled ar', summary: 'Mark spots a bright star at dark.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🌳', side: '☀️ 🐦', text: 'Mark walks to the green park.', targets: ['Mark', 'park'] },
+        { sky: '#FFE9E5', ground: '#D3F4E2', char: '🚗', obj: '🛣️', side: '🌆 ✨', text: 'A red car drives past the yard.', targets: ['car', 'yard'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '⭐', obj: '🔭', side: '🌙 🌌', text: 'When it is dark, Mark sees a star!', targets: ['dark', 'Mark', 'star'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '👦', obj: '🎨', side: '🌟 😊', text: 'Mark draws the star in his art book.', targets: ['Mark', 'star', 'art'] }
+      ],
+      quiz: { q: 'When did Mark see the star?', choices: ['When it was dark', 'In the morning', 'Under a bed'], answer: 0 }
+    },
+    {
+      id: 'owl-cloud', title: 'Owl Under a Cloud', emoji: '🦉', tag: 'Diphthongs ow/ou', summary: 'A brown owl counts raindrops.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🦉', obj: '☁️', side: '🌲 🌬️', text: 'A brown owl sits under a gray cloud.', targets: ['brown', 'owl', 'cloud'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🌧️', obj: '💧', side: '🌿 ✨', text: 'Round raindrops fall down to the ground.', targets: ['Round', 'down', 'ground'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🦉', obj: '🌺', side: '🌸 💧', text: 'The owl counts five bright flowers.', targets: ['owl', 'counts', 'flowers'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🦉', obj: '🌈', side: '☀️ 😊', text: 'Now a rainbow shines out loud!', targets: ['Now', 'out', 'loud'] }
+      ],
+      quiz: { q: 'What did the owl count?', choices: ['Five bright flowers', 'Ten trains', 'Three hats'], answer: 0 }
+    },
+    {
+      id: 'max-van', title: 'Max and the Tan Van', emoji: '🚐', tag: 'Short /a/', summary: 'Max packs a bag for a fun trip.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🚐', side: '🎒 ☀️', text: 'Max has a big tan van.', targets: ['Max', 'tan', 'van'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '👦', obj: '🧢', side: '🗺️ ✨', text: 'Max packs a cap and a map.', targets: ['Max', 'packs', 'cap', 'map'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐶', obj: '🦴', side: '💨 😄', text: 'His pup Dan hops in the back.', targets: ['Dan', 'back'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🚐', obj: '⛺', side: '🌲 🌟', text: 'They camp at last by a hill!', targets: ['camp', 'last'] }
+      ],
+      quiz: { q: 'What did Max pack?', choices: ['A cap and a map', 'A sled', 'A drum'], answer: 0 }
+    },
+    {
+      id: 'meg-pet', title: 'Meg and Her Pet Bug', emoji: '🐞', tag: 'Short /e/', summary: 'Meg finds a tiny red bug.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '👧', obj: '🐞', side: '🌿 ☀️', text: 'Meg sees a red bug on a stem.', targets: ['Meg', 'red', 'stem'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '🐞', obj: '🍃', side: '🔍 ✨', text: 'The bug can hop onto her bed.', targets: ['bed'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '👧', obj: '🫙', side: '😊 🌸', text: 'Meg sets the pet gently by a web.', targets: ['Meg', 'sets', 'pet', 'web'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐞', obj: '🌻', side: '💛 🌿', text: 'Then the bug gets fed on a leaf.', targets: ['gets', 'fed'] }
+      ],
+      quiz: { q: 'Where did Meg see the red bug?', choices: ['On a stem', 'In a boat', 'On a cloud'], answer: 0 }
+    },
+    {
+      id: 'tim-drum', title: 'Tim and the Tin Drum', emoji: '🥁', tag: 'Short /i/', summary: 'Tim taps a rhythm with his pal.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🥁', side: '🎶 ☀️', text: 'Tim has a shiny tin drum.', targets: ['Tim', 'tin'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '👧', obj: '👏', side: '🎵 ✨', text: 'His pal Kim sits and grins.', targets: ['His', 'Kim', 'sits', 'grins'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🥁', obj: '🎶', side: '💃 😄', text: 'Tim hits it: tap, tip, spin!', targets: ['Tim', 'hits', 'tip', 'spin'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🏆', side: '🌟 ❤️', text: 'It is a big hit for all kids!', targets: ['big', 'hit', 'kids'] }
+      ],
+      quiz: { q: 'What did Tim play?', choices: ['A tin drum', 'A flute', 'A bell'], answer: 0 }
+    },
+    {
+      id: 'tom-top', title: 'Tom and the Red Top', emoji: '🪀', tag: 'Short /o/', summary: 'Tom spins his toy on a box.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '👦', obj: '📦', side: '🎁 ☀️', text: 'Tom got a red top in a box.', targets: ['Tom', 'got', 'top', 'box'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '🦊', obj: '🪵', side: '👀 ✨', text: 'A fox stops by the cot to watch.', targets: ['fox', 'stops', 'cot'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🪀', obj: '🌀', side: '💨 😄', text: 'The top spins hot and fast!', targets: ['top', 'hot'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🫖', side: '💛 🌟', text: 'Tom hops up and claps a lot.', targets: ['Tom', 'hops', 'lot'] }
+      ],
+      quiz: { q: 'Who stopped to watch the top?', choices: ['A fox', 'A bear', 'A whale'], answer: 0 }
+    },
+    {
+      id: 'cub-tub', title: 'A Cub in the Tub', emoji: '🐻', tag: 'Short /u/', summary: 'A muddy cub gets clean in bubbles.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#F6DDD8', char: '🐻', obj: '🐾', side: '🌿 ☀️', text: 'A little cub runs in the mud.', targets: ['cub', 'runs', 'mud'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🐻', obj: '🛁', side: '🫧 ✨', text: 'Mum fills up a warm white tub.', targets: ['Mum', 'up', 'tub'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🐻', obj: '🧽', side: '💦 😄', text: 'Scrub, scrub! Suds go puff, puff!', targets: ['Scrub', 'Suds', 'puff'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐻', obj: '☕', side: '❤️ 🌟', text: 'Now the cub hugs Mum with a mug.', targets: ['cub', 'hugs', 'Mum', 'mug'] }
+      ],
+      quiz: { q: 'What did Mum fill for the cub?', choices: ['A warm tub', 'A red bus', 'A big bag'], answer: 0 }
+    },
+    {
+      id: 'chad-chick', title: 'Chad and the Chick', emoji: '🐥', tag: 'Digraph ch', summary: 'Chad hears a cheep in the barn.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '👦', obj: '🏡', side: '🌾 ☀️', text: 'Chad checks the bench by the barn.', targets: ['Chad', 'checks', 'bench'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '🐥', obj: '🥚', side: '🎵 ✨', text: 'Chirp, chirp! A chick hatches out.', targets: ['Chirp', 'chick'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🐥', obj: '🍒', side: '💛 😄', text: 'The chick munches a tiny peach.', targets: ['chick', 'munches', 'peach'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🐥', side: '😊 🌟', text: 'Chad cheers for his cheerful pal!', targets: ['Chad', 'cheers'] }
+      ],
+      quiz: { q: 'Where did Chad check?', choices: ['The bench by the barn', 'Under a car', 'In a pond'], answer: 0 }
+    },
+    {
+      id: 'theo-bath', title: 'Theo and the Three Paths', emoji: '🥾', tag: 'Digraph th', summary: 'Theo picks a path through the woods.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🌲', side: '🧭 ☀️', text: 'Theo sees three paths in the woods.', targets: ['Theo', 'three', 'paths'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🦋', obj: '🌺', side: '🌿 ✨', text: 'He thinks the thin path is best.', targets: ['thinks', 'thin', 'path'] },
+        { sky: '#FFF0EE', ground: '#FBE3DE', char: '🐕', obj: '🦴', side: '🐾 😄', text: 'A moth flutters with them both.', targets: ['moth', 'with', 'them', 'both'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🛁', side: '🫧 🌙', text: 'Home at last for a warm bath!', targets: ['bath'] }
+      ],
+      quiz: { q: 'How many paths did Theo see?', choices: ['Three', 'Ten', 'One'], answer: 0 }
+    },
+    {
+      id: 'whit-whale', title: 'Whit the White Whale', emoji: '🐳', tag: 'Digraph wh', summary: 'A friendly whale swims near the wharf.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐳', obj: '🌊', side: '☀️ 🐟', text: 'Whit is a big white whale.', targets: ['Whit', 'white', 'whale'] },
+        { sky: '#FFF2D6', ground: '#E8F6F7', char: '🐳', obj: '🌬️', side: '🫧 ✨', text: 'Whoosh! Water shoots while he swims.', targets: ['Whoosh', 'while'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '⛵', obj: '🎡', side: '💨 😄', text: 'He spots a red wheel on a boat.', targets: ['wheel'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐳', obj: '🎶', side: '🌙 💙', text: 'Whit whistles a happy sea tune!', targets: ['Whit', 'whistles'] }
+      ],
+      quiz: { q: 'What color is Whit the whale?', choices: ['White', 'Pink', 'Green'], answer: 0 }
+    },
+    {
+      id: 'blair-blocks', title: 'Blair’s Blue Blocks', emoji: '🧱', tag: 'Blend bl', summary: 'Blair builds a tall tower with blocks.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '👧', obj: '🧱', side: '☀️ ✨', text: 'Blair has a box of blue blocks.', targets: ['Blair', 'blue', 'blocks'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '🧱', obj: '🏰', side: '🎈 😊', text: 'She stacks a black and blue castle.', targets: ['black', 'blue'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🌬️', obj: '🪟', side: '💨 👀', text: 'A gentle breeze blows past the blind.', targets: ['blows', 'blind'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👧', obj: '🌸', side: '🌟 ❤️', text: 'Blair puts a bloom on top!', targets: ['Blair', 'bloom'] }
+      ],
+      quiz: { q: 'What did Blair build with her blocks?', choices: ['A castle', 'A train', 'A ship'], answer: 0 }
+    },
+    {
+      id: 'crab-crown', title: 'A Crab with a Crown', emoji: '🦀', tag: 'Blend cr', summary: 'A tiny crab finds a shiny shell crown.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#FFF2D6', char: '🦀', obj: '🏖️', side: '🌊 ☀️', text: 'A red crab creeps across the sand.', targets: ['crab', 'creeps'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '🦀', obj: '👑', side: '✨ 🐚', text: 'He finds a bright shell crown!', targets: ['crown'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🦀', obj: '🥐', side: '🍽️ 😄', text: 'He shares crisp crackers with friends.', targets: ['crisp', 'crackers'] },
+        { sky: '#E8F6F7', ground: '#FFF2D6', char: '🦀', obj: '🌊', side: '🌙 💙', text: 'The crab crawls home before dark.', targets: ['crab', 'crawls'] }
+      ],
+      quiz: { q: 'What did the crab find on the sand?', choices: ['A shell crown', 'A red bike', 'A kite'], answer: 0 }
+    },
+    {
+      id: 'fran-frog', title: 'Fran’s Fresh Fruit', emoji: '🍓', tag: 'Blend fr', summary: 'Fran shares fresh fruit with friends.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🐸', obj: '🍓', side: '🌿 ☀️', text: 'Fran the frog loves fresh fruit.', targets: ['Fran', 'frog', 'fresh', 'fruit'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '🐸', obj: '🧺', side: '🍒 ✨', text: 'She packs plums from the front yard.', targets: ['from', 'front'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🐰', obj: '🍏', side: '😊 🌸', text: 'Her friend hops over for a snack.', targets: ['friend'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐸', obj: '❄️', side: '🍧 🌟', text: 'They eat frosty berry cups!', targets: ['frosty'] }
+      ],
+      quiz: { q: 'What does Fran love to eat?', choices: ['Fresh fruit', 'Hot soup', 'Dry toast'], answer: 0 }
+    },
+    {
+      id: 'stan-star', title: 'Stan and the Stick', emoji: '🪵', tag: 'Blend st', summary: 'Stan draws stars in the sand.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#FFF2D6', char: '👦', obj: '🪵', side: '🏖️ ☀️', text: 'Stan steps onto the warm beach.', targets: ['Stan', 'steps'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '👦', obj: '⭐', side: '✨ 🐚', text: 'He uses a stick to draw a star.', targets: ['stick', 'star'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🦀', obj: '🪨', side: '🌊 😄', text: 'A starfish rests still by a stone.', targets: ['starfish', 'still', 'stone'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🏠', side: '🌅 💛', text: 'Stan stops and smiles at the sea.', targets: ['Stan', 'stops'] }
+      ],
+      quiz: { q: 'What did Stan draw with a stick?', choices: ['A star', 'A house', 'A bus'], answer: 0 }
+    },
+    {
+      id: 'flip-flag', title: 'Flo’s Flower Flag', emoji: '🚩', tag: 'Blend fl', summary: 'Flo hangs a bright flag in the breeze.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👧', obj: '🚩', side: '🌬️ ☀️', text: 'Flo makes a bright flower flag.', targets: ['Flo', 'flower', 'flag'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '🦋', obj: '🌸', side: '✨ 🌿', text: 'It flaps and flutters in the wind.', targets: ['flaps', 'flutters'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🐦', obj: '🪶', side: '🎶 😄', text: 'A bluebird flies past the porch.', targets: ['flies'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👧', obj: '🧁', side: '🍓 🌟', text: 'Flo flips pancakes for her family!', targets: ['Flo', 'flips'] }
+      ],
+      quiz: { q: 'What did Flo make?', choices: ['A flower flag', 'A paper boat', 'A clay pot'], answer: 0 }
+    },
+    {
+      id: 'jake-snake', title: 'Jake and the Lake', emoji: '🐍', tag: 'Magic E (a_e)', summary: 'Jake spots a gentle snake by the lake.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🏞️', side: '☀️ 🌲', text: 'Jake walks down a shady lane.', targets: ['Jake', 'lane'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🐍', obj: '🪨', side: '🌿 ✨', text: 'A jade snake naps by the lake.', targets: ['jade', 'snake', 'lake'] },
+        { sky: '#FFF0EE', ground: '#FBE3DE', char: '👦', obj: '🍇', side: '🧺 😊', text: 'Jake waves and eats sweet grapes.', targets: ['Jake', 'waves', 'grapes'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🏡', side: '🌅 💛', text: 'He is safe home before it is late.', targets: ['safe', 'late'] }
+      ],
+      quiz: { q: 'Where was the jade snake napping?', choices: ['By the lake', 'On a roof', 'In a shoe'], answer: 0 }
+    },
+    {
+      id: 'pine-line', title: 'Nine Pines in a Line', emoji: '🌲', tag: 'Magic E (i_e)', summary: 'Nine tall pines stand by the trail.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🌲', obj: '🥾', side: '☀️ 🐦', text: 'Nine tall pines stand in a line.', targets: ['Nine', 'pines', 'line'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🐿️', obj: '🌰', side: '🌿 ✨', text: 'A squirrel climbs up to dine.', targets: ['dine'] },
+        { sky: '#FFF0EE', ground: '#FBE3DE', char: '👧', obj: '⏰', side: '😊 🌸', text: 'It is a fine time to hike!', targets: ['fine', 'time', 'hike'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👧', obj: '😁', side: '✨ 🌟', text: 'She gives the trees a big smile.', targets: ['smile'] }
+      ],
+      quiz: { q: 'How many pines stood in a line?', choices: ['Nine', 'Two', 'Five'], answer: 0 }
+    },
+    {
+      id: 'mole-hole', title: 'The Mole’s Cozy Hole', emoji: '🕳️', tag: 'Magic E (o_e)', summary: 'Cole the mole decorates his home.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#EDD5D0', char: '🐹', obj: '🕳️', side: '🌿 ☀️', text: 'Cole the mole digs a cozy hole.', targets: ['Cole', 'mole', 'hole'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐹', obj: '🌹', side: '✨ 🪴', text: 'He puts a pink rose by the stone.', targets: ['rose', 'stone'] },
+        { sky: '#FFF0EE', ground: '#FBE3DE', char: '🐶', obj: '🦴', side: '😊 🐾', text: 'A pup brings a bone to say hello.', targets: ['bone'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐹', obj: '🏡', side: '🌙 💛', text: 'Cole loves his warm home!', targets: ['Cole', 'home'] }
+      ],
+      quiz: { q: 'What did Cole put by the stone?', choices: ['A pink rose', 'A blue cap', 'A toy car'], answer: 0 }
+    },
+    {
+      id: 'june-tune', title: 'June Plays a Tune', emoji: '🎵', tag: 'Magic E (u_e)', summary: 'June plays her flute in the garden.',
+      scenes: [
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '👧', obj: '🎶', side: '☀️ 🌸', text: 'June has a cute silver flute.', targets: ['June', 'cute', 'flute'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐴', obj: '🎵', side: '🌿 ✨', text: 'A mule listens to the sweet tune.', targets: ['mule', 'tune'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '🧊', obj: '🥤', side: '🍓 😊', text: 'She sips juice with an ice cube.', targets: ['cube'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👧', obj: '🌙', side: '⭐ 💛', text: 'What a peaceful night in June!', targets: ['June'] }
+      ],
+      quiz: { q: 'Who listened to June’s tune?', choices: ['A mule', 'A crab', 'A whale'], answer: 0 }
+    },
+    {
+      id: 'pete-eve', title: 'Pete on a Green Eve', emoji: '🌙', tag: 'Magic E (e_e)', summary: 'Pete reads under the evening breeze.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '📖', side: '🌿 🌅', text: 'Pete sits here on a quiet eve.', targets: ['Pete', 'here', 'eve'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '👦', obj: '🧩', side: '✨ 😊', text: 'These puzzle pieces fit complete!', targets: ['These', 'complete'] },
+        { sky: '#FFF0EE', ground: '#FBE3DE', char: '🐸', obj: '🪷', side: '💧 🌟', text: 'A little frog leaps by the creek.', targets: ['creek'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '🛏️', side: '🌙 💤', text: 'Pete sleeps sweetly all night.', targets: ['Pete'] }
+      ],
+      quiz: { q: 'What did Pete do on a quiet eve?', choices: ['Read and solved puzzles', 'Sailed a ship', 'Climbed a roof'], answer: 0 }
+    },
+    {
+      id: 'rain-train', title: 'A Train in the Rain', emoji: '🚂', tag: 'Vowel Team ai', summary: 'A red train speeds past the plain.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🚂', obj: '🌧️', side: '💧 ☁️', text: 'Soft rain falls on the main track.', targets: ['rain', 'main'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🚂', obj: '🐌', side: '🌿 ✨', text: 'The train passes a tiny snail.', targets: ['train', 'snail'] },
+        { sky: '#FFF0EE', ground: '#FBE3DE', char: '👧', obj: '🎨', side: '🖌️ 😊', text: 'Gail paints a rainbow on her tray.', targets: ['Gail', 'paints'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🚂', obj: '🌈', side: '☀️ 🌟', text: 'Wait! The sun shines bright again!', targets: ['Wait'] }
+      ],
+      quiz: { q: 'What did the train pass?', choices: ['A tiny snail', 'A big whale', 'A brown bear'], answer: 0 }
+    },
+    {
+      id: 'may-day', title: 'May’s Play Day', emoji: '🪁', tag: 'Vowel Team ay', summary: 'May plays with clay and hay all day.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '👧', obj: '☀️', side: '🌼 ✨', text: 'Today is a sunny May day!', targets: ['Today', 'May', 'day'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '👧', obj: '🎨', side: '🧸 😊', text: 'May makes a tray out of soft clay.', targets: ['May', 'tray', 'clay'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🐴', obj: '🌾', side: '🏡 💛', text: 'She says hello to a horse eating hay.', targets: ['says', 'hay'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👧', obj: '🌙', side: '⭐ 🌟', text: 'Hooray for a wonderful play day!', targets: ['Hooray', 'play', 'day'] }
+      ],
+      quiz: { q: 'What did May make from clay?', choices: ['A tray', 'A boat', 'A hat'], answer: 0 }
+    },
+    {
+      id: 'bee-tree', title: 'The Bee in the Tree', emoji: '🐝', tag: 'Vowel Team ee', summary: 'Three bees meet in a green tree.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐝', obj: '🌳', side: '☀️ 🌼', text: 'A busy bee sees a tall green tree.', targets: ['bee', 'sees', 'green', 'tree'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🐝', obj: '🍯', side: '✨ 🌸', text: 'Three bees meet to make sweet honey.', targets: ['Three', 'bees', 'meet', 'sweet'] },
+        { sky: '#FFF0EE', ground: '#FBE3DE', char: '🦌', obj: '🌱', side: '🌿 😊', text: 'A gentle deer peeks from the weeds.', targets: ['deer', 'peeks', 'weeds'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐝', obj: '💤', side: '🌙 💛', text: 'Now the bees sleep deep in the hive.', targets: ['bees', 'sleep', 'deep'] }
+      ],
+      quiz: { q: 'How many bees met in the tree?', choices: ['Three', 'Ten', 'One'], answer: 0 }
+    },
+    {
+      id: 'seal-beach', title: 'A Seal at the Beach', emoji: '🦭', tag: 'Vowel Team ea', summary: 'A seal eats a treat by the sea.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#FFF2D6', char: '🦭', obj: '🌊', side: '☀️ 🐚', text: 'A sleek seal swims in the blue sea.', targets: ['seal', 'sea'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '🦭', obj: '🏖️', side: '✨ 🦀', text: 'He leaps onto the clean sandy beach.', targets: ['leaps', 'clean', 'beach'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🦭', obj: '🐟', side: '😋 💙', text: 'He eats a tasty fish treat!', targets: ['eats', 'treat'] },
+        { sky: '#E8F6F7', ground: '#FFF2D6', char: '🦭', obj: '💭', side: '🌙 🌟', text: 'Then he dreams sweet sea dreams.', targets: ['dreams', 'sea'] }
+      ],
+      quiz: { q: 'Where did the seal leap?', choices: ['Onto the clean beach', 'Into a tree', 'Onto a bus'], answer: 0 }
+    },
+    {
+      id: 'goat-boat', title: 'The Goat in a Boat', emoji: '🐐', tag: 'Vowel Team oa', summary: 'A goat wears a coat in his oak boat.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐐', obj: '⛵', side: '🌊 ☀️', text: 'A little goat rows a wooden boat.', targets: ['goat', 'boat'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '🐐', obj: '🧥', side: '🌬️ ✨', text: 'He wears a warm yellow coat.', targets: ['coat'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🐸', obj: '🍞', side: '😊 💧', text: 'A toad floats by on a loaf of bread!', targets: ['toad', 'floats', 'loaf'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐐', obj: '🏝️', side: '🌴 🌟', text: 'They reach the coast safe and dry.', targets: ['coast'] }
+      ],
+      quiz: { q: 'What did the goat wear in his boat?', choices: ['A yellow coat', 'A red crown', 'Blue boots'], answer: 0 }
+    },
+    {
+      id: 'snow-crow', title: 'The Crow in the Snow', emoji: '🐦‍⬛', tag: 'Vowel Team ow', summary: 'A black crow watches snowflakes glow.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#FFFFFF', char: '🐦‍⬛', obj: '❄️', side: '🌲 🌬️', text: 'A smart crow sees white snow fall.', targets: ['crow', 'snow'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '⛄', obj: '🧣', side: '✨ 😊', text: 'Children build a snowman in a row.', targets: ['snowman', 'row'] },
+        { sky: '#FFF0EE', ground: '#FFFFFF', char: '🐦‍⬛', obj: '🟡', side: '☀️ 🌟', text: 'The morning sun begins to glow.', targets: ['glow'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🌱', obj: '🌷', side: '🌸 💛', text: 'Soon green sprouts will grow!', targets: ['grow'] }
+      ],
+      quiz: { q: 'What did the children build in the snow?', choices: ['A snowman', 'A sandcastle', 'A ship'], answer: 0 }
+    },
+    {
+      id: 'moon-spoon', title: 'The Moon and the Spoon', emoji: '🌙', tag: 'Vowel Team oo', summary: 'A raccoon cooks soup by moonlight.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🦝', obj: '🌙', side: '⭐ ✨', text: 'A raccoon wakes up at the full moon.', targets: ['raccoon', 'moon'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '🦝', obj: '🥄', side: '🍲 😊', text: 'He stirs hot soup with a wooden spoon.', targets: ['spoon'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🦉', obj: '🎈', side: '🎶 🌟', text: 'An owl hoots a tune near a balloon.', targets: ['hoots', 'balloon'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🦝', obj: '🛌', side: '💤 💛', text: 'Soon he is snoozing until noon!', targets: ['Soon', 'noon'] }
+      ],
+      quiz: { q: 'What did the raccoon stir with his spoon?', choices: ['Hot soup', 'Cold milk', 'Red paint'], answer: 0 }
+    },
+    {
+      id: 'roy-toy', title: 'Roy’s Noisy Toy', emoji: '🤖', tag: 'Diphthongs oi/oy', summary: 'Roy shares his joyful robot toy.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '👦', obj: '🤖', side: '🎉 ✨', text: 'Roy has a shiny new robot toy.', targets: ['Roy', 'toy'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '🤖', obj: '🔊', side: '🎶 😄', text: 'It makes a funny beeping noise!', targets: ['noise'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🪙', obj: '🌱', side: '🪴 😊', text: 'Roy finds a gold coin in the soil.', targets: ['Roy', 'coin', 'soil'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👦', obj: '👧', side: '❤️ 🌟', text: 'Sharing brings both kids so much joy!', targets: ['joy'] }
+      ],
+      quiz: { q: 'Where did Roy find a gold coin?', choices: ['In the soil', 'In a cup', 'On a hat'], answer: 0 }
+    },
+    {
+      id: 'storm-horn', title: 'Storm on the Farm', emoji: '🌽', tag: 'R-Controlled or', summary: 'Animals stay warm during a short storm.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐴', obj: '🌽', side: '🏡 ☀️', text: 'In the morning, horses eat sweet corn.', targets: ['morning', 'horses', 'corn'] },
+        { sky: '#FFF2D6', ground: '#EDD5D0', char: '⛈️', obj: '🌬️', side: '💧 👀', text: 'A short rainstorm blows from the north.', targets: ['short', 'rainstorm', 'north'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🐷', obj: '🎺', side: '🎶 😊', text: 'They play a cheerful barn horn!', targets: ['horn'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐴', obj: '🌈', side: '☀️ 🌟', text: 'Soon the storm is gone for good.', targets: ['storm', 'for'] }
+      ],
+      quiz: { q: 'What did the horses eat in the morning?', choices: ['Sweet corn', 'Ice cream', 'Green apples'], answer: 0 }
+    },
+    {
+      id: 'fern-bird', title: 'Fern and the First Bird', emoji: '🐦', tag: 'R-Controlled er/ir', summary: 'Fern spots a purple bird in a fir tree.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👧', obj: '🌲', side: '🌿 ☀️', text: 'Fern walks under a tall fir tree.', targets: ['Fern', 'under', 'fir'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🐦', obj: '🪱', side: '🎵 ✨', text: 'Her eyes spot the first little bird!', targets: ['Her', 'first', 'bird'] },
+        { sky: '#FFF0EE', ground: '#FBE3DE', char: '🐦', obj: '🌀', side: '💨 😄', text: 'The bird twirls and chirps a verse.', targets: ['bird', 'twirls', 'chirps'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '👧', obj: '📓', side: '✏️ 🌟', text: 'Fern draws her feathered friend.', targets: ['Fern', 'her'] }
+      ],
+      quiz: { q: 'Where did Fern spot the first bird?', choices: ['Under a fir tree', 'In a cave', 'On a bus'], answer: 0 }
+    },
+    {
+      id: 'grace-mice', title: 'Grace and the Mice', emoji: '🐭', tag: 'Soft C', summary: 'Grace bakes rice cakes for nice mice.',
+      scenes: [
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '👧', obj: '🍚', side: '🏡 ✨', text: 'Grace makes nice warm rice cakes.', targets: ['Grace', 'nice', 'rice'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '🐭', obj: '🧀', side: '👀 😊', text: 'Two tiny mice dance in a circle!', targets: ['mice', 'dance', 'circle'] },
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '👧', obj: '🚲', side: '💨 🌟', text: 'They race twice around the fence.', targets: ['race', 'twice', 'fence'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐭', obj: '🎂', side: '❤️ 🎉', text: 'What a peaceful space for friends!', targets: ['peaceful', 'space'] }
+      ],
+      quiz: { q: 'What did Grace make for the mice?', choices: ['Warm rice cakes', 'Cold soup', 'Green hats'], answer: 0 }
+    },
+    {
+      id: 'george-giraffe', title: 'George the Gentle Giraffe', emoji: '🦒', tag: 'Soft G', summary: 'George eats giant leaves from a cage-free tree.',
+      scenes: [
+        { sky: '#FFF2D6', ground: '#D3F4E2', char: '🦒', obj: '🌳', side: '☀️ 🍃', text: 'George is a gentle tall giraffe.', targets: ['George', 'gentle', 'giraffe'] },
+        { sky: '#E8F6F7', ground: '#FBE3DE', char: '🦒', obj: '🍊', side: '✨ 😋', text: 'He loves huge orange mangos!', targets: ['huge', 'orange'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '📖', obj: '🪄', side: '🌟 😊', text: 'He turns a magic storybook page.', targets: ['magic', 'page'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🦒', obj: '🌉', side: '🌙 💛', text: 'George walks across the quiet bridge.', targets: ['George', 'bridge'] }
+      ],
+      quiz: { q: 'What fruit does George love?', choices: ['Orange mangos', 'Sour lemons', 'Red onions'], answer: 0 }
+    },
+    {
+      id: 'pipkin-picnic', title: 'Pipkin’s Big Picnic', emoji: '🧺', tag: 'Sight Words', summary: 'Pipkin brings friends together for lunch.',
+      scenes: [
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐤', obj: '🧺', side: '☀️ 🌼', text: 'Pipkin said, “Come to my picnic!”', targets: ['said', 'Come', 'my'] },
+        { sky: '#FFF2D6', ground: '#FBE3DE', char: '🐰', obj: '🍓', side: '🍎 ✨', text: 'All his friends brought good food.', targets: ['All', 'his', 'good'] },
+        { sky: '#FFF0EE', ground: '#D3F4E2', char: '🐻', obj: '🍯', side: '😊 🌳', text: 'They sit under the big oak tree.', targets: ['They', 'the'] },
+        { sky: '#E8F6F7', ground: '#D3F4E2', char: '🐤', obj: '❤️', side: '🌟 🎶', text: '“We love this day!” said Pipkin.', targets: ['We', 'love', 'this', 'said'] }
+      ],
+      quiz: { q: 'Where did Pipkin and his friends sit?', choices: ['Under the big oak tree', 'In a dark cave', 'On a tall roof'], answer: 0 }
+    }
+  ];
+
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(DONE_KEY) || '[]'); } catch (e) {}
+  if (!Array.isArray(done)) done = [];
+
+  let activeStory = null;
+  let activeFilter = 'all';
+  let sceneIdx = 0;
+  let playTimer = null;
+
+  const libEl = document.getElementById('story-library');
+  const readerEl = document.getElementById('story-reader');
+  const meterEl = document.getElementById('story-meter');
+  const progressEl = document.getElementById('story-progress');
+
+  const speak = (text) => {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.88;
+    u.pitch = 1.05;
+    window.speechSynthesis.speak(u);
+  };
+
+  const updateMeter = () => {
+    const count = done.length;
+    meterEl.style.width = `${(count / stories.length) * 100}%`;
+    progressEl.textContent = `${count} of ${stories.length} stories read`;
+  };
+
+  const matchesFilter = (st) => {
+    if (activeFilter === 'all') return true;
+    const t = st.tag.toLowerCase();
+    if (activeFilter === 'short') return t.includes('short');
+    if (activeFilter === 'blends') return t.includes('digraph') || t.includes('blend') || t.includes('soft') || t.includes('sight');
+    if (activeFilter === 'magic') return t.includes('magic');
+    if (activeFilter === 'teams') return t.includes('team') || t.includes('diphthong') || t.includes('r-controlled');
+    return true;
+  };
+
+  document.querySelectorAll('[data-story-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.storyFilter;
+      document.querySelectorAll('[data-story-filter]').forEach((b) => {
+        b.classList.toggle('primary', b === btn);
+      });
+      renderLibrary();
+    });
+  });
+
+  const renderLibrary = () => {
+    libEl.innerHTML = '';
+    stories.filter(matchesFilter).forEach((st) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'story-card';
+      btn.setAttribute('aria-pressed', activeStory && activeStory.id === st.id ? 'true' : 'false');
+      const isDone = done.includes(st.id);
+      btn.innerHTML = `
+        <span class="story-emoji" aria-hidden="true">${st.emoji}</span>
+        <span class="tag">${st.tag}${isDone ? ' · ✓ Read' : ''}</span>
+        <h3>${st.title}</h3>
+        <p class="muted">${st.summary}</p>
+      `;
+      btn.addEventListener('click', () => openStory(st));
+      libEl.appendChild(btn);
+    });
+  };
+
+  const renderScene = () => {
+    if (!activeStory) return;
+    const sc = activeStory.scenes[sceneIdx];
+    document.getElementById('reader-tag').textContent = activeStory.tag;
+    document.getElementById('reader-title').textContent = activeStory.title;
+    document.getElementById('reader-summary').textContent = activeStory.summary;
+    document.getElementById('reader-number').textContent = `Scene ${sceneIdx + 1} of ${activeStory.scenes.length}`;
+
+    const sceneBox = document.getElementById('story-scene');
+    sceneBox.style.setProperty('--scene-sky', sc.sky);
+    sceneBox.style.setProperty('--scene-ground', sc.ground);
+    document.getElementById('scene-character').textContent = sc.char;
+    document.getElementById('scene-object').textContent = sc.obj;
+    document.getElementById('scene-side').textContent = sc.side;
+
+    const counter = document.getElementById('scene-counter');
+    counter.innerHTML = activeStory.scenes.map((_, i) => `<span class="${i === sceneIdx ? 'current' : i < sceneIdx ? 'read' : ''}"></span>`).join('');
+
+    const cap = document.getElementById('scene-caption');
+    cap.innerHTML = '';
+    sc.text.split(' ').forEach((word) => {
+      const clean = word.replace(/[^a-zA-Z]/g, '');
+      const isTarget = sc.targets.some((t) => t.toLowerCase() === clean.toLowerCase());
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'story-word' + (isTarget ? ' target-word' : '');
+      b.textContent = word + ' ';
+      b.addEventListener('click', () => {
+        speak(clean || word);
+        document.getElementById('reader-feedback').textContent = `Word sound: “${clean || word}”`;
+        document.getElementById('reader-feedback').className = 'feedback good';
+      });
+      cap.appendChild(b);
+    });
+
+    document.getElementById('scene-previous').disabled = sceneIdx === 0;
+    document.getElementById('scene-next').textContent = sceneIdx === activeStory.scenes.length - 1 ? 'Finish & Quiz →' : 'Next scene →';
+  };
+
+  const showQuiz = () => {
+    const qBox = document.getElementById('story-quiz');
+    qBox.hidden = false;
+    document.getElementById('quiz-question').textContent = activeStory.quiz.q;
+    document.getElementById('quiz-feedback').textContent = '';
+    const choices = document.getElementById('quiz-choices');
+    choices.innerHTML = '';
+    activeStory.quiz.choices.forEach((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'action';
+      btn.textContent = ch;
+      btn.addEventListener('click', () => {
+        const fb = document.getElementById('quiz-feedback');
+        if (idx === activeStory.quiz.answer) {
+          fb.textContent = 'Great reading! You answered it right!';
+          fb.className = 'feedback good';
+          if (!done.includes(activeStory.id)) {
+            done.push(activeStory.id);
+            try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch (e) {}
+            updateMeter();
+            renderLibrary();
+          }
+          if (window.kiddosCelebrate) window.kiddosCelebrate('Story Complete!', `You finished “${activeStory.title}”!`);
+        } else {
+          fb.textContent = 'Try another answer — peek back at the scenes!';
+          fb.className = 'feedback try';
+        }
+      });
+      choices.appendChild(btn);
+    });
+  };
+
+  const openStory = (st) => {
+    clearInterval(playTimer);
+    activeStory = st;
+    sceneIdx = 0;
+    readerEl.hidden = false;
+    document.getElementById('story-quiz').hidden = true;
+    document.getElementById('reader-feedback').textContent = '';
+    renderLibrary();
+    renderScene();
+    readerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  document.getElementById('story-listen-scene').addEventListener('click', () => {
+    if (activeStory) speak(activeStory.scenes[sceneIdx].text);
+  });
+  document.getElementById('scene-previous').addEventListener('click', () => {
+    if (activeStory && sceneIdx > 0) { sceneIdx--; renderScene(); }
+  });
+  document.getElementById('scene-next').addEventListener('click', () => {
+    if (!activeStory) return;
+    if (sceneIdx < activeStory.scenes.length - 1) {
+      sceneIdx++;
+      renderScene();
+    } else {
+      showQuiz();
+    }
+  });
+  document.getElementById('story-play').addEventListener('click', () => {
+    if (!activeStory) return;
+    clearInterval(playTimer);
+    speak(activeStory.scenes[sceneIdx].text);
+    playTimer = setInterval(() => {
+      if (sceneIdx < activeStory.scenes.length - 1) {
+        sceneIdx++;
+        renderScene();
+        speak(activeStory.scenes[sceneIdx].text);
+      } else {
+        clearInterval(playTimer);
+        showQuiz();
+      }
+    }, 3600);
+  });
+  document.getElementById('story-stop').addEventListener('click', () => {
+    clearInterval(playTimer);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  });
+
+  updateMeter();
+  renderLibrary();
+})();
+</script>
+<script id="kiddos-app-shell" data-stitch-original-script="46b12a5bdb55981c===images/pipkin_mascot.jpg">
+(() => {
+  const PROFILE_KEY = 'kiddos-learner-profile-v1';
+  const PROFILES_KEY = 'kiddos-profiles-v2';
+  const ACTIVE_KID_KEY = 'kiddos-active-kid-v2';
+  const MODE_KEY = 'kiddos-app-mode-v1';
+  const STAGE_KEY = 'kiddos-selected-stage-v1';
+  const CERTIFICATE_KEY = 'kiddos-stage-milestones-v1';
+  const inScreens = window.location.pathname.includes('/screens/');
+  const prefix = inScreens ? '../' : 'screens/';
+  const rootPrefix = inScreens ? '../../' : './';
+  const FLAT_MAP = {
+    'index.html': window.location.pathname.toLowerCase().includes('app_entry_index') ? 'app_entry_index.html.html' : 'index.html',
+    'learninghomemap.html': 'learning_home_map.html',
+    'grownupshub.html': 'grown_ups_stage_hub.html',
+    'phonicshearmatch.html': 'phonics_hear_match_a.html',
+    'traceandsay.html': 'trace_say_b_m_s.html',
+    'spellsuncup.html': 'spell_sun_cup.html',
+    'speakgoodmorning.html': 'say_good_morning.html',
+    'growingsentencebuilder.html': 'growing_build_read.html',
+    'advancedstoryspeak.html': 'advanced_story_dialogue.html',
+    'phonicsblendsdigraphs.html': 'phonics_blends_digraphs.html',
+    'phonicsmagicediphthongs.html': 'phonics_magic_e_diphthongs.html',
+    'phonicsspellingrules.html': 'phonics_c_g_spelling_rules.html',
+    'phonics42sounds.html': '42_phonics_sounds_7_groups.html',
+    'phonicsblendinglab.html': 'blending_segmenting_lab.html',
+    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html',
+    'phonicsplayground.html': 'playful_phonics_adventures.html',
+    'alphabetpractice.html': 'alphabet_adventure_20_rounds.html',
+    'storybook.html': 'animated_phonics_storybook.html'
+  };
+  const isFlatHost = !inScreens && Object.values(FLAT_MAP).some((f) => window.location.pathname.toLowerCase().endsWith('/' + f));
+  const resolveFlatHref = (raw) => {
+    if (!raw || /^(https?:|mailto:|tel:|#|javascript:)/i.test(raw)) return raw;
+    const [pathPart, hashPart] = raw.split('#');
+    const [cleanPath, queryPart] = pathPart.split('?');
+    const base = (cleanPath.split('/').pop() || '').toLowerCase();
+    const mapped = FLAT_MAP[base];
+    if (!mapped) return raw;
+    return mapped + (queryPart ? '?' + queryPart : '') + (hashPart ? '#' + hashPart : '');
+  };
+  let useFlatLinks = isFlatHost;
+  const rewriteLinksToFlat = () => {
+    useFlatLinks = true;
+    document.querySelectorAll('a[href]').forEach((a) => {
+      const next = resolveFlatHref(a.getAttribute('href'));
+      if (next) a.setAttribute('href', next);
+    });
+  };
+  document.addEventListener('click', (e) => {
+    if (!useFlatLinks) return;
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const next = resolveFlatHref(a.getAttribute('href'));
+    if (next && next !== a.getAttribute('href')) {
+      a.setAttribute('href', next);
+    }
+  }, true);
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrC2Y6QCIHRrpInuPVVLEB6u14a8oNgWuSZelRkgkHT-2KXq1owHGsTiNJ_c96CjFGhZbH0IEt_vGc6Yi7wcslOQvzNOzQAVbiFyHJ0rE0JhrYcIUE3U_eoVToqA2J-sDw2Cj7Sckn5WB5PMKiVnC7O44et9YcvYA8uUV_PSMacEmVlrjaT_up3BNDwavRCAbnXUfsv63Sw3DCOuzZX04iBGZeifQ5frYdGv6SpNigaNNrtrZIPY';
+
+  const stages = {
+    early: {
+      title: 'Early Learners',
+      age: 'Ages 4–6',
+      milestones: [
+        { id: 'hear-match', label: 'Hears and matches letter sounds', lesson: 'Hear & Match /a/', href: prefix + 'phonics-hear-match/PhonicsHearMatch.html' },
+        { id: 'trace-say', label: 'Traces and says letter sounds', lesson: 'Trace & Say B, M, S', href: prefix + 'trace-and-say/TraceAndSay.html' },
+        { id: 'spell-words', label: 'Builds and reads simple words', lesson: 'Spell Sun & Cup', href: prefix + 'spell-sun-cup/SpellSunCup.html' },
+        { id: 'speak-greeting', label: 'Reads and says a short phrase', lesson: 'Say “Good morning”', href: prefix + 'speak-good-morning/SpeakGoodMorning.html' }
+      ]
+    },
+    growing: {
+      title: 'Growing Readers',
+      age: 'Ages 7–9',
+      milestones: [
+        { id: 'blend-segment', label: 'Blends and separates sounds in words', lesson: 'Blending & Segmenting Lab', href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html' },
+        { id: 'read-build', label: 'Builds words and reads a short sentence', lesson: 'Build & Read', href: prefix + 'growing-sentence-builder/GrowingSentenceBuilder.html' },
+        { id: 'blends-digraphs', label: 'Reads common blends and digraphs', lesson: 'Blends & Digraphs', href: prefix + 'phonics-blends-digraphs/PhonicsBlendsDigraphs.html' },
+        { id: 'long-vowels', label: 'Recognizes long-vowel spelling patterns', lesson: 'Magic E & Diphthongs', href: prefix + 'phonics-magic-e-diphthongs/PhonicsMagicEDiphthongs.html' }
+      ]
+    },
+    advanced: {
+      title: 'Advanced Fluency',
+      age: 'Ages 10+',
+      milestones: [
+        { id: 'sound-groups', label: 'Recognizes a range of phonics sounds', lesson: '42 Phonics Sounds', href: prefix + 'phonics-42-sounds/Phonics42Sounds.html' },
+        { id: 'spelling-rules', label: 'Applies spelling patterns and rules', lesson: 'Soft/Hard C & G', href: prefix + 'phonics-spelling-rules/PhonicsSpellingRules.html' },
+        { id: 'heart-words', label: 'Reads and spells high-frequency words', lesson: 'Sight & Heart Words', href: prefix + 'sight-words-deck/SightWordsDeck.html' },
+        { id: 'story-dialogue', label: 'Reads a story and practices dialogue', lesson: 'Story & Dialogue', href: prefix + 'advanced-story-speak/AdvancedStorySpeak.html' }
+      ]
+    }
+  };
+
+  const todayKey = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
+  const safeRead = (key, fallback) => {
+    try {
+      const value = localStorage.getItem(key);
+      return value ? JSON.parse(value) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  };
+
+  const safeWrite = (key, value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
+
+  const formatDuration = (totalSec) => {
+    const s = Math.max(0, Math.floor(totalSec || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    if (hrs > 0) return `${hrs}h ${String(mins).padStart(2, '0')}m`;
+    if (mins > 0) return `${mins}m ${String(secs).padStart(2, '0')}s`;
+    return `${secs}s`;
+  };
+
+  // --- Multi-Kid Profiles + Dynamic Day & Time Tracking ---
+  let profiles = safeRead(PROFILES_KEY, null);
+  if (!Array.isArray(profiles) || profiles.length === 0) {
+    const legacy = safeRead(PROFILE_KEY, null);
+    const firstKid = {
+      id: 'kid-1',
+      name: legacy && typeof legacy.name === 'string' && legacy.name.trim() ? legacy.name.trim().slice(0, 30) : 'Reader',
+      photo: legacy && typeof legacy.photo === 'string' ? legacy.photo : '',
+      activeDays: [todayKey()],
+      totalSeconds: 0,
+      dailySeconds: { [todayKey()]: 0 },
+      stars: 0
+    };
+    profiles = [firstKid];
+    safeWrite(PROFILES_KEY, profiles);
+    safeWrite(ACTIVE_KID_KEY, firstKid.id);
+  }
+
+  let activeKidId = safeRead(ACTIVE_KID_KEY, profiles[0].id);
+  const getActiveKid = () => profiles.find((k) => k.id === activeKidId) || profiles[0];
+
+  const ensureTodayForKid = (kid) => {
+    const t = todayKey();
+    if (!Array.isArray(kid.activeDays)) kid.activeDays = [t];
+    if (!kid.activeDays.includes(t)) kid.activeDays.push(t);
+    if (!kid.dailySeconds || typeof kid.dailySeconds !== 'object') kid.dailySeconds = {};
+    if (typeof kid.dailySeconds[t] !== 'number') kid.dailySeconds[t] = 0;
+    if (typeof kid.totalSeconds !== 'number') kid.totalSeconds = 0;
+    if (typeof kid.stars !== 'number') kid.stars = 0;
+  };
+
+  ensureTodayForKid(getActiveKid());
+  safeWrite(PROFILES_KEY, profiles);
+
+  // Sync legacy key for compatibility
+  const syncLegacyProfile = () => {
+    const kid = getActiveKid();
+    safeWrite(PROFILE_KEY, { name: kid.name, photo: kid.photo });
+  };
+  syncLegacyProfile();
+
+  let appMode = safeRead(MODE_KEY, 'kids');
+  if (appMode !== 'kids' && appMode !== 'parents') appMode = 'kids';
+
+  let refreshCertificate = () => {};
+
+  const updateDayAndTimeUI = () => {
+    const kid = getActiveKid();
+    ensureTodayForKid(kid);
+    const t = todayKey();
+    const dayNum = Math.max(1, kid.activeDays.length);
+    const todaySecs = kid.dailySeconds[t] || 0;
+    const totalSecs = kid.totalSeconds || 0;
+
+    document.querySelectorAll('[data-kid-day]').forEach((el) => {
+      el.textContent = `Day ${dayNum}`;
+    });
+    document.querySelectorAll('[data-kid-time-today]').forEach((el) => {
+      el.textContent = formatDuration(todaySecs);
+    });
+    document.querySelectorAll('[data-kid-time-total]').forEach((el) => {
+      el.textContent = formatDuration(totalSecs);
+    });
+    document.querySelectorAll('[data-kid-stars]').forEach((el) => {
+      el.textContent = String(kid.stars || 0);
+    });
+  };
+
+  const applyModeUI = () => {
+    document.documentElement.setAttribute('data-app-mode', appMode);
+    document.querySelectorAll('[data-parents-only]').forEach((el) => {
+      el.hidden = appMode !== 'parents';
+    });
+    document.querySelectorAll('[data-kids-only]').forEach((el) => {
+      el.hidden = appMode !== 'kids';
+    });
+    const modeLabel = document.getElementById('kiddos-mode-label');
+    const modeBtn = document.getElementById('kiddos-mode-switch-btn');
+    if (modeLabel) {
+      modeLabel.textContent = appMode === 'parents' ? 'Parents Mode' : 'Kids Mode';
+    }
+    if (modeBtn) {
+      modeBtn.innerHTML = appMode === 'parents'
+        ? '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">child_care</span><span>Switch to Kids</span>'
+        : '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span><span>Parents</span>';
+      modeBtn.className = appMode === 'parents'
+        ? 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary text-xs font-semibold cursor-pointer'
+        : 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant text-xs font-semibold cursor-pointer';
+    }
+  };
+
+  const setProfileDisplay = () => {
+    const kid = getActiveKid();
+    const name = kid?.name || 'Reader';
+    document.querySelectorAll('[data-learner-avatar]').forEach((image) => {
+      image.src = kid?.photo || DEFAULT_AVATAR;
+      image.alt = kid?.photo ? `${name}'s profile photo` : 'KiDDoS Paradise learning bird';
+      image.onerror = () => { image.src = DEFAULT_AVATAR; };
+    });
+    document.querySelectorAll('[data-learner-name]').forEach((el) => { el.textContent = name; });
+    document.querySelectorAll('[data-learner-title]').forEach((el) => { el.textContent = `3. ${name}’s learning progress`; });
+    const greeting = document.querySelector('#learning-home-greeting');
+    if (greeting) greeting.textContent = `Hi, ${name}!`;
+    updateDayAndTimeUI();
+    refreshCertificate();
+    renderParentKidList();
+  };
+
+  // --- Live Time Spent Ticker (tracks active seconds per kid) ---
+  let tickCounter = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const kid = getActiveKid();
+    ensureTodayForKid(kid);
+    const t = todayKey();
+    kid.totalSeconds += 1;
+    kid.dailySeconds[t] = (kid.dailySeconds[t] || 0) + 1;
+    tickCounter += 1;
+    if (tickCounter % 5 === 0) {
+      safeWrite(PROFILES_KEY, profiles);
+    }
+    updateDayAndTimeUI();
+  }, 1000);
+
+  const flushTime = () => {
+    safeWrite(PROFILES_KEY, profiles);
+  };
+  window.addEventListener('visibilitychange', () => { if (document.hidden) flushTime(); });
+  window.addEventListener('beforeunload', flushTime);
+
+  // --- Inject Styles for Mode Bar, Smart Nav, Parent Gate & Candy-Crush Reward Popup ---
+  const globalStyle = document.createElement('style');
+  globalStyle.textContent = `
+    #kiddos-smart-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: #FFF8F6; border-bottom: 1px solid #E0BFB8;
+      padding: 8px 14px; font-family: Outfit, sans-serif;
+    }
+    #kiddos-smart-bar-inner {
+      max-width: 448px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .kiddos-nav-strip {
+      max-width: 448px; margin: 6px auto 0;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    }
+    .kiddos-nav-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 9999px;
+      background: #FFFFFF; border: 1px solid #E0BFB8;
+      color: #251816; font-size: 12px; font-weight: 600;
+      text-decoration: none; white-space: nowrap;
+    }
+    .kiddos-nav-pill:hover { background: #FFF0EE; }
+    .kiddos-nav-pill.active { background: #A93119; color: #FFFFFF; border-color: #A93119; }
+    #learner-profile-dialog, #kiddos-parent-gate-dialog {
+      width: min(92vw, 440px); max-height: 90vh; overflow-y: auto;
+      padding: 0; border: 1px solid #E0BFB8; border-radius: 20px;
+      color: #251816; background: #FFF8F6; font: 16px/1.5 Outfit, sans-serif;
+    }
+    #learner-profile-dialog::backdrop, #kiddos-parent-gate-dialog::backdrop {
+      background: rgb(37 24 22 / 52%);
+    }
+    .learner-dialog-inner { display: grid; gap: 14px; padding: 22px; }
+    .learner-dialog-inner h2 { margin: 0; font: 700 24px/1.2 "Bricolage Grotesque", sans-serif; }
+    .learner-dialog-inner p { margin: 0; color: #59413C; }
+    .learner-dialog-inner label { display: grid; gap: 6px; font-weight: 600; }
+    .learner-dialog-inner input[type="text"], .learner-dialog-inner input[type="number"], .learner-dialog-inner input[type="file"] {
+      width: 100%; min-height: 44px; padding: 10px; border: 1px solid #8C716B;
+      border-radius: 10px; background: white; color: #251816; font: inherit;
+    }
+    .learner-profile-preview { width: 76px; height: 76px; border: 1px solid #E0BFB8; border-radius: 50%; object-fit: cover; background: white; }
+    .learner-profile-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .learner-profile-actions button {
+      min-height: 44px; flex: 1 1 120px; padding: 10px 14px;
+      border: 1px solid #A93119; border-radius: 10px;
+      background: #A93119; color: white; font: 600 15px Outfit, sans-serif; cursor: pointer;
+    }
+    .learner-profile-actions button[type="button"] { border-color: #E0BFB8; background: white; color: #251816; }
+    #kiddos-reward-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: rgba(37, 24, 22, 0.58);
+      opacity: 0; pointer-events: none; transition: opacity 180ms ease-out;
+    }
+    #kiddos-reward-overlay.open { opacity: 1; pointer-events: auto; }
+    .kiddos-reward-card {
+      width: min(92vw, 360px); background: #FFF8F6; border: 2px solid #FEAE2C;
+      border-radius: 24px; padding: 26px 22px; text-align: center;
+      font-family: Outfit, sans-serif; color: #251816;
+      transform: scale(0.86); transition: transform 240ms cubic-bezier(0.2, 1.25, 0.4, 1);
+    }
+    #kiddos-reward-overlay.open .kiddos-reward-card { transform: scale(1); }
+    .kiddos-stars-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+    .kiddos-star-pop { font-size: 38px; color: #FEAE2C; animation: kiddosBounce 0.6s ease infinite alternate; }
+    .kiddos-star-pop:nth-child(2) { font-size: 46px; animation-delay: 0.12s; }
+    .kiddos-star-pop:nth-child(3) { animation-delay: 0.24s; }
+    @keyframes kiddosBounce { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+    [hidden] { display: none !important; }
+  `;
+  document.head.append(globalStyle);
+
+  // --- Inject Smart Top Bar (Mode Switcher + Dynamic Kid Day + Smart Nav Links) ---
+  const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const navItems = [
+    { href: rootPrefix + 'index.html', label: 'Home', icon: 'home', match: 'index.html' },
+    { href: prefix + 'learning-home-map/LearningHomeMap.html', label: 'Map', icon: 'route', match: 'learninghomemap.html' },
+    { href: prefix + 'phonics-42-sounds/Phonics42Sounds.html', label: '42 Sounds', icon: 'graphic_eq', match: 'phonics42sounds.html' },
+    { href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html', label: 'Blend Lab', icon: 'join_inner', match: 'phonicsblendinglab.html' },
+    { href: prefix + 'sight-words-deck/SightWordsDeck.html', label: 'Sight Words', icon: 'style', match: 'sightwordsdeck.html' },
+    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents', icon: 'family_restroom', match: 'grownupshub.html' }
+  ];
+
+  const smartBar = document.createElement('div');
+  smartBar.id = 'kiddos-smart-bar';
+  smartBar.innerHTML = `
+    <div id="kiddos-smart-bar-inner">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span data-learner-name style="font-weight:700;font-size:14px;color:#251816;">Reader</span>
+        <span data-kid-day style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#FEAE2C;color:#6B4500;">Day 1</span>
+        <span id="kiddos-mode-label" style="font-size:11px;font-weight:600;color:#59413C;">Kids Mode</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" id="kiddos-mode-switch-btn"></button>
+      </div>
+    </div>
+    <nav class="kiddos-nav-strip" aria-label="Smart quick navigation">
+      ${navItems.map((item) => {
+        const isActive = currentFile === (item.match || item.href).toLowerCase() || currentFile === (FLAT_MAP[item.match] || '').toLowerCase();
+        return `<a href="${item.href}" class="kiddos-nav-pill ${isActive ? 'active' : ''}">
+          <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">${item.icon}</span>
+          <span>${item.label}</span>
+        </a>`;
+      }).join('')}
+    </nav>
+  `;
+  document.body.prepend(smartBar);
+
+  // --- Parent Gate Dialog (Grown-up Check to enter Parents Mode) ---
+  const gateDialog = document.createElement('dialog');
+  gateDialog.id = 'kiddos-parent-gate-dialog';
+  let gateA = 4, gateB = 3;
+  gateDialog.innerHTML = `
+    <form class="learner-dialog-inner" id="kiddos-parent-gate-form">
+      <div>
+        <p style="color:#A93119;font-weight:700;font-size:13px;">Grown-up Verification</p>
+        <h2>Switch to Parents Mode</h2>
+        <p>Quick check so kids stay in their learning space. Solve this to open Parent controls &amp; Day/Time reports.</p>
+      </div>
+      <label for="kiddos-gate-answer" id="kiddos-gate-question">What is 4 + 3?
+        <input id="kiddos-gate-answer" type="number" inputmode="numeric" required placeholder="Enter answer">
+      </label>
+      <p id="kiddos-gate-error" style="color:#BA1A1A;font-size:13px;min-height:18px;"></p>
+      <div class="learner-profile-actions">
+        <button type="submit">Unlock Parents Mode</button>
+        <button type="button" id="kiddos-gate-cancel">Stay in Kids Mode</button>
+      </div>
+    </form>
+  `;
+  document.body.append(gateDialog);
+
+  const openParentGate = () => {
+    gateA = Math.floor(Math.random() * 6) + 3;
+    gateB = Math.floor(Math.random() * 5) + 2;
+    gateDialog.querySelector('#kiddos-gate-question').firstChild.textContent = `What is ${gateA} + ${gateB}? `;
+    gateDialog.querySelector('#kiddos-gate-answer').value = '';
+    gateDialog.querySelector('#kiddos-gate-error').textContent = '';
+    gateDialog.showModal();
+  };
+
+  window.kiddosOpenParentGate = openParentGate;
+
+  gateDialog.querySelector('#kiddos-gate-cancel').addEventListener('click', () => gateDialog.close());
+  gateDialog.querySelector('#kiddos-parent-gate-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = parseInt(gateDialog.querySelector('#kiddos-gate-answer').value, 10);
+    if (val === gateA + gateB) {
+      appMode = 'parents';
+      safeWrite(MODE_KEY, appMode);
+      applyModeUI();
+      gateDialog.close();
+    } else {
+      gateDialog.querySelector('#kiddos-gate-error').textContent = 'Not quite—try adding the two numbers.';
+    }
+  });
+
+  document.getElementById('kiddos-mode-switch-btn').addEventListener('click', () => {
+    if (appMode === 'parents') {
+      appMode = 'kids';
+      safeWrite(MODE_KEY, appMode);
+      applyModeUI();
+    } else {
+      openParentGate();
+    }
+  });
+
+  // --- Candy-Crush-Style Reward Celebration Popup ---
+  const rewardPhrases = [
+    'Yeah, you nailed it!',
+    'Fantastic!',
+    'Smart!',
+    'Superstar!',
+    'Awesome job!',
+    'You did it!'
+  ];
+  const rewardOverlay = document.createElement('div');
+  rewardOverlay.id = 'kiddos-reward-overlay';
+  rewardOverlay.setAttribute('role', 'dialog');
+  rewardOverlay.setAttribute('aria-modal', 'true');
+  rewardOverlay.innerHTML = `
+    <div class="kiddos-reward-card">
+      <div class="kiddos-stars-row" aria-hidden="true">
+        <span class="material-symbols-outlined kiddos-star-pop" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined kiddos-star-pop" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined kiddos-star-pop" style="font-variation-settings:'FILL' 1;">star</span>
+      </div>
+      <h2 id="kiddos-reward-title" style="margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;line-height:1.15;color:#A93119;">Yeah, you nailed it!</h2>
+      <p id="kiddos-reward-sub" style="margin:0 0 18px;font-size:15px;color:#59413C;">You earned a star for your learning path!</p>
+      <button type="button" id="kiddos-reward-close" style="width:100%;min-height:48px;border:0;border-radius:14px;background:#1F7A4C;color:#FFFFFF;font-family:Outfit,sans-serif;font-size:16px;font-weight:700;cursor:pointer;">Keep Going!</button>
+    </div>
+  `;
+  document.body.append(rewardOverlay);
+
+  const playChime = () => {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.08);
+        osc.stop(ctx.currentTime + i * 0.08 + 0.26);
+      });
+    } catch (e) {}
+  };
+
+  window.kiddosCelebrate = (customTitle, customSub) => {
+    const kid = getActiveKid();
+    kid.stars = (kid.stars || 0) + 1;
+    safeWrite(PROFILES_KEY, profiles);
+    updateDayAndTimeUI();
+
+    const phrase = customTitle || rewardPhrases[Math.floor(Math.random() * rewardPhrases.length)];
+    document.getElementById('kiddos-reward-title').textContent = phrase;
+    document.getElementById('kiddos-reward-sub').textContent = customSub || `${kid.name} now has ${kid.stars} star${kid.stars === 1 ? '' : 's'}!`;
+    rewardOverlay.classList.add('open');
+    playChime();
+  };
+
+  document.getElementById('kiddos-reward-close').addEventListener('click', () => {
+    rewardOverlay.classList.remove('open');
+  });
+  rewardOverlay.addEventListener('click', (e) => {
+    if (e.target === rewardOverlay) rewardOverlay.classList.remove('open');
+  });
+
+  // --- Parent Kid Switcher & Add-Kid Renderer (for grown_ups_stage_hub.html) ---
+  function renderParentKidList() {
+    const container = document.getElementById('parent-kid-list');
+    if (!container) return;
+    container.innerHTML = '';
+    const t = todayKey();
+    profiles.forEach((kid) => {
+      ensureTodayForKid(kid);
+      const isCurrent = kid.id === getActiveKid().id;
+      const dayNum = Math.max(1, kid.activeDays.length);
+      const card = document.createElement('div');
+      card.className = `rounded-lg p-gutter-md border flex items-center justify-between gap-gutter-sm ${isCurrent ? 'bg-light-surface-container-lowest border-light-primary' : 'bg-light-surface-container-low border-light-outline-variant'}`;
+      card.innerHTML = `
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg text-light-on-surface">${kid.name} ${isCurrent ? '· Active' : ''}</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Day ${dayNum} · Today: ${formatDuration(kid.dailySeconds[t] || 0)} · Total: ${formatDuration(kid.totalSeconds || 0)}</span>
+        </div>
+        <button type="button" class="min-h-10 px-3 rounded-md text-xs font-semibold ${isCurrent ? 'bg-success-container text-on-success-container' : 'bg-light-primary text-light-on-primary'}">${isCurrent ? 'Selected' : 'Switch'}</button>
+      `;
+      card.querySelector('button').addEventListener('click', () => {
+        activeKidId = kid.id;
+        safeWrite(ACTIVE_KID_KEY, activeKidId);
+        syncLegacyProfile();
+        setProfileDisplay();
+      });
+      container.appendChild(card);
+    });
+  }
+
+  // --- Kid Profile Edit / Add Dialog ---
+  const dialog = document.createElement('dialog');
+  dialog.id = 'learner-profile-dialog';
+  dialog.setAttribute('aria-labelledby', 'learner-profile-heading');
+  dialog.innerHTML = `
+    <form class="learner-dialog-inner" id="learner-profile-form">
+      <div>
+        <p style="color:#A93119;font-weight:700;font-size:13px;">Kid Learning Profile</p>
+        <h2 id="learner-profile-heading">Set up kid profile</h2>
+        <p>Each kid gets their own Day counter, time spent tracker, and star rewards on this device.</p>
+      </div>
+      <label for="learner-profile-name">Kid's name
+        <input id="learner-profile-name" name="name" type="text" maxlength="30" autocomplete="given-name" required>
+      </label>
+      <div style="display:flex;align-items:center;gap:14px">
+        <img class="learner-profile-preview" id="learner-profile-preview" alt="Profile photo preview">
+        <label for="learner-profile-photo" style="flex:1">Profile photo (optional)
+          <input id="learner-profile-photo" name="photo" type="file" accept="image/*">
+        </label>
+      </div>
+      <button type="button" id="learner-profile-remove-photo" style="justify-self:start;min-height:40px;padding:6px 12px;border:1px solid #E0BFB8;border-radius:10px;background:white;color:#251816;font:600 14px Outfit,sans-serif">Use mascot bird</button>
+      <p id="learner-profile-message" role="status" aria-live="polite" style="min-height:20px;font-size:13px;"></p>
+      <div class="learner-profile-actions">
+        <button type="submit">Save profile</button>
+        <button type="button" id="learner-profile-cancel">Close</button>
+      </div>
+    </form>`;
+  document.body.append(dialog);
+
+  const nameInput = dialog.querySelector('#learner-profile-name');
+  const photoInput = dialog.querySelector('#learner-profile-photo');
+  const preview = dialog.querySelector('#learner-profile-preview');
+  const profileMessage = dialog.querySelector('#learner-profile-message');
+  let selectedPhoto;
+  let creatingNewKid = false;
+
+  const openDialog = (isNew = false) => {
+    creatingNewKid = isNew;
+    const kid = getActiveKid();
+    nameInput.value = isNew ? '' : (kid.name === 'Reader' ? '' : kid.name);
+    preview.src = isNew ? DEFAULT_AVATAR : (kid.photo || DEFAULT_AVATAR);
+    selectedPhoto = undefined;
+    photoInput.value = '';
+    profileMessage.textContent = '';
+    dialog.querySelector('#learner-profile-heading').textContent = isNew ? 'Add another kid' : 'Edit kid profile';
+    dialog.showModal();
+    nameInput.focus();
+  };
+
+  document.querySelectorAll('[data-profile-edit]').forEach((btn) => btn.addEventListener('click', () => openDialog(false)));
+  document.querySelectorAll('[data-profile-add]').forEach((btn) => btn.addEventListener('click', () => openDialog(true)));
+  dialog.querySelector('#learner-profile-cancel').addEventListener('click', () => dialog.close());
+
+  photoInput.addEventListener('change', () => {
+    const [file] = photoInput.files || [];
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) {
+      photoInput.value = '';
+      selectedPhoto = undefined;
+      profileMessage.textContent = 'Choose a JPEG, PNG, or WebP image under 8 MB.';
+      return;
+    }
+    const objectUrl = URL.createObjectURL(file);
+    preview.onload = () => URL.revokeObjectURL(objectUrl);
+    preview.src = objectUrl;
+    selectedPhoto = file;
+  });
+
+  dialog.querySelector('#learner-profile-remove-photo').addEventListener('click', () => {
+    selectedPhoto = null;
+    photoInput.value = '';
+    preview.src = DEFAULT_AVATAR;
+  });
+
+  const makeSmallPhoto = (file) => new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const side = Math.min(image.naturalWidth, image.naturalHeight);
+      const x = (image.naturalWidth - side) / 2;
+      const y = (image.naturalHeight - side) / 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 320;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, x, y, side, side, 0, 0, 320, 320);
+      resolve(canvas.toDataURL('image/jpeg', 0.78));
+    };
+    image.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('Could not read image.')); };
+    image.src = objectUrl;
+  });
+
+  dialog.querySelector('#learner-profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = nameInput.value.trim();
+    if (!name) return;
+    try {
+      const active = getActiveKid();
+      const photo = selectedPhoto instanceof File
+        ? await makeSmallPhoto(selectedPhoto)
+        : selectedPhoto === null ? '' : (creatingNewKid ? '' : active.photo || '');
+
+      if (creatingNewKid) {
+        const newKid = {
+          id: 'kid-' + Date.now(),
+          name,
+          photo,
+          activeDays: [todayKey()],
+          totalSeconds: 0,
+          dailySeconds: { [todayKey()]: 0 },
+          stars: 0
+        };
+        profiles.push(newKid);
+        activeKidId = newKid.id;
+        safeWrite(ACTIVE_KID_KEY, activeKidId);
+      } else {
+        active.name = name;
+        active.photo = photo;
+      }
+      safeWrite(PROFILES_KEY, profiles);
+      syncLegacyProfile();
+      setProfileDisplay();
+      dialog.close();
+    } catch (err) {
+      profileMessage.textContent = err.message || 'Could not save profile.';
+    }
+  });
+
+  // --- Stage & Certificates ---
+  const allowedStages = Object.keys(stages);
+  let selectedStage = safeRead(STAGE_KEY, 'early');
+  if (!allowedStages.includes(selectedStage)) selectedStage = 'early';
+
+  const rememberStage = (stage) => {
+    if (allowedStages.includes(stage)) {
+      selectedStage = stage;
+      safeWrite(STAGE_KEY, stage);
+    }
+  };
+  document.querySelectorAll('.stage-btn').forEach((btn) => btn.addEventListener('click', () => rememberStage(btn.dataset.stage)));
+  document.querySelectorAll('.stage-pick-card').forEach((btn) => btn.addEventListener('click', () => {
+    rememberStage(btn.dataset.stagePick);
+    renderCertificates();
+  }));
+
+  const certificateList = document.getElementById('certificate-stage-list');
+  const certificatePreview = document.getElementById('certificate-preview');
+  let certificates = safeRead(CERTIFICATE_KEY, {});
+  if (!certificates || typeof certificates !== 'object' || Array.isArray(certificates)) certificates = {};
+
+  const getCompleted = (stage) => {
+    const possible = Array.isArray(certificates[stage]) ? certificates[stage] : [];
+    return possible.filter((item) => stages[stage].milestones.some((m) => m.id === item));
+  };
+
+  const setCertificateStatus = (msg) => {
+    const el = document.getElementById('certificate-status');
+    if (el) el.textContent = msg;
+  };
+
+  refreshCertificate = () => {
+    if (!certificatePreview || !certificateList) return;
+    const stage = stages[selectedStage];
+    const completed = getCompleted(selectedStage);
+    const ready = completed.length === stage.milestones.length;
+    certificatePreview.hidden = !ready;
+    const name = getActiveKid()?.name || 'Reader';
+    if (ready) {
+      document.getElementById('certificate-heading').textContent = `A certificate for ${name}!`;
+      document.getElementById('certificate-copy').textContent = `For completing the ${stage.title} stage (${stage.age}). Awarded ${new Date().toLocaleDateString()}.`;
+      setCertificateStatus(`${name} has completed all ${stage.milestones.length} ${stage.title} milestones.`);
+    } else {
+      setCertificateStatus(`${completed.length} of ${stage.milestones.length} ${stage.title} milestones complete.`);
+    }
+  };
+
+  const renderCertificates = () => {
+    if (!certificateList) return;
+    const stage = stages[selectedStage];
+    const completed = getCompleted(selectedStage);
+    const card = document.createElement('article');
+    card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm';
+    const title = document.createElement('h3');
+    title.className = 'font-headline text-headline-sm text-light-on-surface';
+    title.textContent = `${stage.title} · ${stage.age}`;
+    card.append(title);
+
+    stage.milestones.forEach((milestone) => {
+      const row = document.createElement('label');
+      row.className = 'flex items-start gap-gutter-sm py-gutter-xs';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = completed.includes(milestone.id);
+      checkbox.addEventListener('change', () => {
+        const next = new Set(getCompleted(selectedStage));
+        if (checkbox.checked) next.add(milestone.id);
+        else next.delete(milestone.id);
+        certificates[selectedStage] = [...next];
+        safeWrite(CERTIFICATE_KEY, certificates);
+        refreshCertificate();
+        if (checkbox.checked && next.size === stage.milestones.length) {
+          window.kiddosCelebrate('Certificate Unlocked!', `${getActiveKid().name} finished all ${stage.title} milestones!`);
+        }
+      });
+      const label = document.createElement('span');
+      label.className = 'font-body text-body-sm text-light-on-surface';
+      label.textContent = milestone.label;
+      const link = document.createElement('a');
+      link.className = 'font-body text-body-sm text-light-primary underline';
+      link.href = milestone.href;
+      link.textContent = `Open ${milestone.lesson}`;
+      row.append(checkbox, label);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex flex-col gap-gutter-xs border-t border-light-outline-variant pt-gutter-sm';
+      wrapper.append(row, link);
+      card.append(wrapper);
+    });
+    certificateList.replaceChildren(card);
+    refreshCertificate();
+  };
+
+  renderCertificates();
+  setProfileDisplay();
+  applyModeUI();
+
+  // --- Auto-attach Candy-Crush Celebration Bar on Activity Pages ---
+  const nonActivityPages = new Set([
+    'index.html',
+    'app_entry_index.html.html',
+    'learninghomemap.html',
+    'learning_home_map.html',
+    'grownupshub.html',
+    'grown_ups_stage_hub.html',
+    'phonics42sounds.html',
+    '42_phonics_sounds_7_groups.html',
+    'phonicsblendinglab.html',
+    'blending_segmenting_lab.html',
+    'sightwordsdeck.html',
+    'sight_heart_words_pre_k_3.html'
+  ]);
+  if (isFlatHost) {
+    rewriteLinksToFlat();
+  } else if (!inScreens) {
+    fetch('screens/learning-home-map/LearningHomeMap.html', { method: 'HEAD' })
+      .then((r) => { if (!r.ok) rewriteLinksToFlat(); })
+      .catch(rewriteLinksToFlat);
+  }
+  if (!nonActivityPages.has(currentFile)) {
+    const finishWrap = document.createElement('div');
+    finishWrap.style.cssText = 'max-width:448px;margin:16px auto 96px;padding:0 20px;';
+    finishWrap.innerHTML = `
+      <button type="button" id="kiddos-finish-activity-btn" style="width:100%;min-height:52px;border:0;border-radius:16px;background:#1F7A4C;color:#FFFFFF;font-family:Outfit,sans-serif;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span class="material-symbols-outlined" style="font-size:22px;font-variation-settings:'FILL' 1;" aria-hidden="true">star</span>
+        <span>Finish Activity &amp; Claim Star!</span>
+      </button>
+    `;
+    document.body.append(finishWrap);
+    document.getElementById('kiddos-finish-activity-btn').addEventListener('click', () => {
+      window.kiddosCelebrate();
+    });
+  }
+})();
+
+</script>
+
+
+</body></html>

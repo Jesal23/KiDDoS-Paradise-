@@ -1,0 +1,1312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f6">
+  <title>Alphabet Adventure — KiDDoS Paradise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#fff8f6; --card:#fff; --ink:#251816; --muted:#59413c; --coral:#a93119; --coral-pale:#fff0ee; --gold:#835500; --gold-pale:#fff2d6; --teal:#006578; --teal-pale:#e8f6f7; --green:#1f7a4c; --green-pale:#d3f4e2; --line:#e0bfb8; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.5 Outfit,sans-serif; }
+    button,select { font:inherit; }
+    button:focus-visible,a:focus-visible,select:focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
+    .page { width:min(100% - 28px,760px); margin:auto; padding:16px 0 52px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .back { min-height:46px; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:white; color:var(--ink); text-decoration:none; font-weight:600; }
+    h1,h2,h3 { font-family:"Bricolage Grotesque",sans-serif; line-height:1.15; }
+    h1 { margin:8px 0; font-size:clamp(32px,7vw,44px); } h2 { margin:0; font-size:24px; } h3 { margin:0; font-size:19px; }
+    .hero,.panel { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; }
+    .eyebrow { color:var(--coral); font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+    .muted { color:var(--muted); }
+    .meter { height:9px; overflow:hidden; margin:14px 0 6px; border-radius:9px; background:#f3e7e3; }
+    .meter-fill { width:0; height:100%; border-radius:inherit; background:var(--green); transition:width .2s ease-out; }
+    .progress-copy { font-size:14px; font-weight:600; }
+    main { display:grid; gap:16px; margin-top:16px; }
+    .panel-head { display:flex; justify-content:space-between; align-items:start; gap:12px; margin-bottom:14px; }
+    .panel-head p { margin:5px 0 0; color:var(--muted); }
+    .exercise-nav { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; }
+    .exercise-tab,.choice,.action,.letter-tile { min-height:48px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font-weight:600; cursor:pointer; }
+    .exercise-tab { min-width:48px; padding:8px 14px; }
+    .exercise-tab[aria-current="step"] { border-color:var(--coral); background:var(--coral); color:#fff; }
+    .exercise-tab[data-done="true"]:not([aria-current="step"]) { border-color:var(--green); background:var(--green-pale); }
+    .target-card { min-height:160px; display:grid; place-items:center; padding:12px; border-radius:16px; background:var(--gold-pale); text-align:center; }
+    .target-letter { font:700 clamp(64px,18vw,108px)/1 "Bricolage Grotesque",sans-serif; color:var(--coral); }
+    .target-word { font:700 clamp(30px,8vw,42px)/1.2 "Bricolage Grotesque",sans-serif; }
+    .target-sub { color:var(--muted); font-weight:600; }
+    .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:10px; margin-top:16px; }
+    .choice { padding:9px 14px; font-size:20px; }
+    .choice:hover,.action.quiet:hover,.letter-tile:hover { background:var(--coral-pale); }
+    .choice[aria-pressed="true"] { border-color:var(--teal); background:var(--teal-pale); }
+    .action { padding:10px 16px; background:var(--coral); border-color:var(--coral); color:white; }
+    .action.secondary { background:var(--teal); border-color:var(--teal); }
+    .action.quiet { background:white; color:var(--ink); border-color:var(--line); }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; margin-top:15px; }
+    .feedback { min-height:26px; margin:12px 0 0; font-weight:600; color:var(--muted); }
+    .feedback.good { color:var(--green); } .feedback.try { color:var(--coral); }
+    .progress-dots { display:grid; grid-template-columns:repeat(26,1fr); gap:3px; margin-top:12px; }
+    .progress-dots span { height:7px; border-radius:8px; background:#eedfd9; }
+    .progress-dots span.done { background:var(--green); }
+    .screen-reader { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+    .alphabet-map { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:6px; }
+    .letter-tile { min-height:42px; padding:4px; font-weight:700; }
+    .letter-tile[aria-current="true"] { background:var(--gold-pale); border-color:var(--gold); }
+    .letter-tile[aria-label^="Practiced"] { border-color:var(--green); }
+    .notice { padding:12px; border-radius:12px; background:var(--teal-pale); color:var(--muted); }
+    @media(max-width:480px) { .hero,.panel{padding:16px}.alphabet-map{grid-template-columns:repeat(7,minmax(0,1fr))}.exercise-tab{min-width:44px;padding:7px 11px} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <div class="topbar"><a class="back" href="../learning-home-map/LearningHomeMap.html">← Learning home</a><a class="back" href="../storybook/Storybook.html">Storybook →</a></div>
+    <header class="hero">
+      <div class="eyebrow">26 letters · 20 playful practice rounds</div>
+      <h1>Alphabet adventure</h1>
+      <p class="muted">Practice every letter from A to Z in each activity. Choose a round, listen, think, and try again. No timer, no pressure.</p>
+      <div class="meter" role="progressbar" aria-label="Alphabet practice progress" aria-valuemin="0" aria-valuemax="520" aria-valuenow="0"><div id="overall-meter" class="meter-fill"></div></div>
+      <div id="overall-progress" class="progress-copy" aria-live="polite">0 of 520 letter activities practiced</div>
+      <div id="letter-progress" class="progress-dots" aria-label="Letter progress"></div>
+    </header>
+    <main>
+      <section class="panel" aria-labelledby="rounds-heading">
+        <div class="panel-head"><div><h2 id="rounds-heading">Choose an exercise round</h2><p>Each round practices A through Z.</p></div></div>
+        <div id="exercise-nav" class="exercise-nav" role="group" aria-label="20 alphabet exercise rounds"></div>
+      </section>
+      <section class="panel" aria-labelledby="activity-title">
+        <div class="panel-head"><div><div class="eyebrow" id="round-label">Round 1 of 20</div><h2 id="activity-title">Match the letter</h2><p id="activity-instructions">Choose the matching lowercase letter.</p></div><div class="progress-copy" id="round-count">Letter 1 of 26</div></div>
+        <div class="target-card" aria-live="polite">
+          <div><div id="target-prompt" class="target-sub">Find the lowercase match</div><div id="target-display" class="target-letter">A</div><div id="target-example" class="target-word">apple</div></div>
+        </div>
+        <div class="controls">
+          <button type="button" class="action secondary" id="listen-prompt">🔊 Listen</button>
+          <button type="button" class="action quiet" id="say-example">🔊 Hear the word</button>
+        </div>
+        <div id="answer-choices" class="choices" role="group" aria-label="Answer choices"></div>
+        <p id="answer-feedback" class="feedback" role="status" aria-live="polite">Take your time. You can listen again.</p>
+        <div class="controls">
+          <button type="button" class="action quiet" id="previous-letter">← Previous letter</button>
+          <button type="button" class="action" id="next-letter">Next letter →</button>
+          <button type="button" class="action secondary" id="next-round">Next round</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="alphabet-heading">
+        <div class="panel-head"><div><h2 id="alphabet-heading">Jump to a letter</h2><p>Tap any letter to practice it in this round.</p></div></div>
+        <div id="alphabet-map" class="alphabet-map" role="group" aria-label="Alphabet letters A to Z"></div>
+      </section>
+      <p class="notice">Grown-up tip: short, regular practice helps more than racing through the letters. Praise careful listening and let your child use the “Listen” buttons as often as they like.</p>
+    </main>
+  </div>
+  
+  <script>
+(() => {
+  const STORAGE_KEY = 'kiddos-alphabet-adventure-v1';
+  const letters = 'abcdefghijklmnopqrstuvwxyz'.split('');
+  const letterData = [
+    ['apple', 'a', 'vowel'], ['ball', 'b', 'consonant'], ['cat', 'c', 'consonant'],
+    ['dog', 'd', 'consonant'], ['egg', 'e', 'vowel'], ['fish', 'f', 'consonant'],
+    ['goat', 'g', 'consonant'], ['hat', 'h', 'consonant'], ['igloo', 'i', 'vowel'],
+    ['jam', 'j', 'consonant'], ['kite', 'k', 'consonant'], ['leaf', 'l', 'consonant'],
+    ['moon', 'm', 'consonant'], ['nest', 'n', 'consonant'], ['octopus', 'o', 'vowel'],
+    ['pig', 'p', 'consonant'], ['queen', 'kw', 'consonant'], ['rabbit', 'r', 'consonant'],
+    ['sun', 's', 'consonant'], ['top', 't', 'consonant'], ['umbrella', 'u', 'vowel'],
+    ['van', 'v', 'consonant'], ['web', 'w', 'consonant'], ['xylophone', 'z', 'consonant'],
+    ['yak', 'y', 'consonant'], ['zebra', 'z', 'consonant']
+  ].map(([word, sound, kind], index) => ({ letter: letters[index], word, sound, kind, position: index + 1 }));
+
+  const rounds = [
+    { title: 'Find the lowercase match', mode: 'lowercase' },
+    { title: 'Find the uppercase match', mode: 'uppercase' },
+    { title: 'Hear the first sound', mode: 'hear-first' },
+    { title: 'Match letter to picture word', mode: 'letter-word' },
+    { title: 'Vowel or consonant?', mode: 'vowel-consonant' },
+    { title: 'Find its alphabet neighbors', mode: 'before' },
+    { title: 'What comes next?', mode: 'after' },
+    { title: 'Find the missing letter', mode: 'missing' },
+    { title: 'Choose a word that starts with it', mode: 'starts-word' },
+    { title: 'Spot the letter in a word', mode: 'in-word' },
+    { title: 'Hear the letter name', mode: 'letter-name' },
+    { title: 'Find its alphabet position', mode: 'position' },
+    { title: 'Match the sound clue', mode: 'sound-clue' },
+    { title: 'Pick the matching letter pair', mode: 'pair' },
+    { title: 'Choose a word with the same first sound', mode: 'same-sound' },
+    { title: 'Find the first letter', mode: 'first-letter' },
+    { title: 'Find the letter in the alphabet line', mode: 'alphabet-line' },
+    { title: 'Build a word from its first sound', mode: 'build-word' },
+    { title: 'Read the letter in a short sentence', mode: 'sentence' },
+    { title: 'Review: sound, name, and word', mode: 'review' }
+  ];
+
+  const readProgress = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const completed = Array.isArray(saved.completed) ? saved.completed : [];
+      return {
+        completed: rounds.map((_, index) => {
+          const set = new Set(Array.isArray(completed[index]) ? completed[index].filter((letter) => letters.includes(letter)) : []);
+          return letters.filter((letter) => set.has(letter));
+        })
+      };
+    } catch (error) {
+      return { completed: rounds.map(() => []) };
+    }
+  };
+  const progress = readProgress();
+  const saveProgress = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      return true;
+    } catch (error) {
+      feedback.textContent = 'This device could not save progress. You can keep practicing, but it may not be remembered.';
+      feedback.className = 'feedback try';
+      return false;
+    }
+  };
+  const nav = document.getElementById('exercise-nav');
+  const map = document.getElementById('alphabet-map');
+  const choices = document.getElementById('answer-choices');
+  const feedback = document.getElementById('answer-feedback');
+  let activeRound = 0;
+  let activeLetter = 0;
+  let currentQuestion;
+  let answered = false;
+
+  const distractorLetters = (index, offsets = [1, 3, 7]) =>
+    offsets.map((offset) => letters[(index + offset) % letters.length]);
+  const shuffled = (values, seed) => {
+    const result = [...new Set(values)];
+    for (let index = result.length - 1; index > 0; index -= 1) {
+      const swap = (seed * 7 + index * 11) % (index + 1);
+      [result[index], result[swap]] = [result[swap], result[index]];
+    }
+    return result;
+  };
+  const wordOptions = (index) => shuffled([
+    letterData[index].word,
+    letterData[(index + 5) % 26].word,
+    letterData[(index + 11) % 26].word,
+    letterData[(index + 19) % 26].word
+  ], index + activeRound);
+  const numericOptions = (index) => {
+    const answer = index + 1;
+    const distractors = shuffled(
+      [index, index + 2, index - 1, index + 3, index - 2, index + 4]
+        .filter((position) => position >= 1 && position <= 26 && position !== answer)
+        .map(String),
+      index + activeRound
+    ).slice(0, 3);
+    return shuffled([String(answer), ...distractors], index + activeRound);
+  };
+  const makeQuestion = (index, roundIndex) => {
+    const data = letterData[index];
+    const lowerChoices = shuffled([data.letter, ...distractorLetters(index)], index + roundIndex);
+    const upperChoices = lowerChoices.map((letter) => letter.toUpperCase());
+    const wordChoices = wordOptions(index);
+    const selectedRound = rounds[roundIndex];
+    const question = { title: selectedRound.title, prompt: '', display: data.letter.toUpperCase(), example: '', choices: [], answer: '', say: data.letter };
+    switch (selectedRound.mode) {
+      case 'lowercase':
+        question.prompt = 'Choose the lowercase letter that matches.';
+        question.choices = lowerChoices;
+        question.answer = data.letter;
+        question.example = data.letter === 'x'
+          ? 'X starts xylophone with /z/ in this special example.'
+          : `${data.letter.toUpperCase()} makes /${data.sound}/`;
+        break;
+      case 'uppercase':
+        question.prompt = 'Choose the capital letter that matches.';
+        question.display = data.letter;
+        question.choices = upperChoices;
+        question.answer = data.letter.toUpperCase();
+        question.example = data.word;
+        break;
+      case 'hear-first':
+        question.prompt = `Listen to the word. What sound starts ${data.word}?`;
+        question.display = '🔊';
+        question.choices = lowerChoices;
+        question.answer = data.letter;
+        question.example = data.word;
+        question.say = data.word;
+        break;
+      case 'letter-word':
+      case 'starts-word':
+      case 'same-sound':
+      case 'build-word':
+        question.prompt = selectedRound.mode === 'same-sound'
+          ? `Which word begins with the same sound as ${data.word}?`
+          : `Which word begins with /${data.sound}/?`;
+        question.display = `/${data.sound}/`;
+        question.choices = wordChoices;
+        question.answer = data.word;
+        question.example = `Letter ${data.letter.toUpperCase()} · ${data.word}`;
+        question.say = `${data.letter}, ${data.word}`;
+        break;
+      case 'vowel-consonant':
+        question.prompt = `Is ${data.letter.toUpperCase()} a vowel or a consonant?`;
+        question.choices = shuffled(['vowel', 'consonant'], index + roundIndex);
+        question.answer = data.kind;
+        question.example = `${data.letter.toUpperCase()} is a ${data.kind}.`;
+        question.say = data.letter;
+        break;
+      case 'before': {
+        const previous = letters[(index + 25) % 26];
+        const following = letters[(index + 1) % 26];
+        question.prompt = index === 0
+          ? 'A is the first letter. What comes just after A?'
+          : `What letter comes just before ${data.letter.toUpperCase()}?`;
+        question.choices = shuffled([index === 0 ? following : previous, index === 0 ? previous : following, letters[(index + 4) % 26], letters[(index + 9) % 26]], index + roundIndex);
+        question.answer = index === 0 ? following : previous;
+        question.example = index === 0 ? 'A, B, C' : `${previous.toUpperCase()}, ${data.letter.toUpperCase()}, ${following.toUpperCase()}`;
+        break;
+      }
+      case 'after': {
+        const previous = letters[(index + 25) % 26];
+        const following = letters[(index + 1) % 26];
+        question.prompt = index === 25
+          ? 'Z is the last letter. What comes just before Z?'
+          : `What letter comes just after ${data.letter.toUpperCase()}?`;
+        question.choices = shuffled([index === 25 ? previous : following, index === 25 ? following : previous, letters[(index + 4) % 26], letters[(index + 9) % 26]], index + roundIndex);
+        question.answer = index === 25 ? previous : following;
+        question.example = index === 25 ? 'X, Y, Z' : `${previous.toUpperCase()}, ${data.letter.toUpperCase()}, ${following.toUpperCase()}`;
+        break;
+      }
+      case 'missing':
+      case 'alphabet-line': {
+        const line = index === 0
+          ? '___ · B · C'
+          : index === 25
+            ? 'X · Y · ___'
+            : `${letters[index - 1].toUpperCase()} · ___ · ${letters[index + 1].toUpperCase()}`;
+        question.prompt = selectedRound.mode === 'missing'
+          ? `Fill the missing letter: ${line}`
+          : `Which letter belongs in the alphabet line? ${line}`;
+        question.display = line;
+        question.choices = shuffled([data.letter, letters[(index + 3) % 26], letters[(index + 7) % 26], letters[(index + 12) % 26]], index + roundIndex);
+        question.answer = data.letter;
+        question.example = 'Say the letters in order.';
+        break;
+      }
+      case 'in-word':
+        question.prompt = `Which word has the letter ${data.letter.toUpperCase()} in it?`;
+        question.choices = wordChoices;
+        question.answer = data.word;
+        question.example = `${data.word} has the letter ${data.letter.toUpperCase()}.`;
+        question.say = data.word;
+        break;
+      case 'letter-name':
+        question.prompt = `Which letter name do you hear?`;
+        question.display = '🔊';
+        question.choices = upperChoices;
+        question.answer = data.letter.toUpperCase();
+        question.example = 'Listen, then choose its name.';
+        question.say = data.letter;
+        break;
+      case 'position':
+        question.prompt = `What is ${data.letter.toUpperCase()}’s place in the alphabet?`;
+        question.choices = numericOptions(index);
+        question.answer = String(data.position);
+        question.example = `${data.letter.toUpperCase()} is letter ${data.position}.`;
+        question.say = `${data.letter}, number ${data.position}`;
+        break;
+      case 'sound-clue':
+        question.prompt = `Which letter begins the word ${data.word}?`;
+        question.display = data.word;
+        question.choices = upperChoices;
+        question.answer = data.letter.toUpperCase();
+        question.example = `Listen for /${data.sound}/ at the start.`;
+        question.say = data.word;
+        break;
+      case 'pair':
+        question.prompt = `Choose the matching capital and lowercase pair for ${data.word}.`;
+        question.choices = shuffled([
+          `${data.letter.toUpperCase()} ${data.letter}`,
+          `${data.letter.toUpperCase()} ${letters[(index + 2) % 26]}`,
+          `${letters[(index + 3) % 26].toUpperCase()} ${data.letter}`,
+          `${letters[(index + 4) % 26].toUpperCase()} ${letters[(index + 4) % 26]}`
+        ], index + roundIndex);
+        question.answer = `${data.letter.toUpperCase()} ${data.letter}`;
+        question.example = `${data.letter.toUpperCase()} ${data.letter} · ${data.word}`;
+        break;
+      case 'first-letter':
+        question.prompt = `What is the first letter in ${data.word}?`;
+        question.display = data.word;
+        question.choices = upperChoices;
+        question.answer = data.letter.toUpperCase();
+        question.example = `${data.word} begins with ${data.letter.toUpperCase()}.`;
+        question.say = data.word;
+        break;
+      case 'sentence':
+        question.prompt = `Listen to the sentence. Which word starts with /${data.sound}/?`;
+        question.display = `“${data.word} is here.”`;
+        question.choices = wordChoices;
+        question.answer = data.word;
+        question.example = `The first sound in ${data.word} is /${data.sound}/.`;
+        question.say = `${data.word} is here.`;
+        break;
+      case 'review':
+        question.prompt = `Pick the word that starts with ${data.letter.toUpperCase()}.`;
+        question.display = `${data.letter.toUpperCase()} · /${data.sound}/`;
+        question.choices = wordChoices;
+        question.answer = data.word;
+        question.example = `${data.letter} says /${data.sound}/ in ${data.word}.`;
+        question.say = `${data.letter}, ${data.sound}, ${data.word}`;
+        break;
+      default:
+        question.prompt = 'Choose the matching letter.';
+        question.choices = lowerChoices;
+        question.answer = data.letter;
+        question.example = data.word;
+    }
+    return question;
+  };
+
+  const completedInRound = (roundIndex) => new Set(progress.completed[roundIndex]);
+  const totalCompleted = () => progress.completed.reduce((total, round) => total + round.length, 0);
+  const findNextLetter = (roundIndex, start = 0) => {
+    const completed = completedInRound(roundIndex);
+    for (let offset = 0; offset < letters.length; offset += 1) {
+      const index = (start + offset) % letters.length;
+      if (!completed.has(letters[index])) return index;
+    }
+    return start % letters.length;
+  };
+  const speak = (text) => {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      feedback.textContent = 'Audio is not available in this browser. You can still read and play.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.74;
+    window.speechSynthesis.speak(utterance);
+  };
+  const updateOverallProgress = () => {
+    const completed = totalCompleted();
+    document.getElementById('overall-progress').textContent = `${completed} of 520 letter activities practiced`;
+    document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', String(completed));
+    document.getElementById('overall-meter').style.width = `${completed / 520 * 100}%`;
+    const row = document.getElementById('letter-progress');
+    row.replaceChildren(...letters.map((letter, index) => {
+      const dot = document.createElement('span');
+      if (progress.completed[activeRound].includes(letter)) dot.className = 'done';
+      dot.setAttribute('aria-label', `${letter.toUpperCase()}: ${progress.completed[activeRound].includes(letter) ? 'practiced' : 'not yet practiced'}`);
+      if (index === activeLetter) dot.style.outline = '2px solid #835500';
+      return dot;
+    }));
+    document.querySelectorAll('.exercise-tab').forEach((button, index) => {
+      const finished = progress.completed[index].length === 26;
+      button.dataset.done = String(finished);
+      button.setAttribute('aria-label', `Exercise ${index + 1}: ${rounds[index].title}; ${progress.completed[index].length} of 26 letters practiced`);
+    });
+    document.querySelectorAll('.letter-tile').forEach((button, index) => {
+      const done = progress.completed[activeRound].includes(letters[index]);
+      button.setAttribute('aria-label', `${done ? 'Practiced' : 'Practice'} ${letters[index].toUpperCase()}`);
+      button.setAttribute('aria-current', index === activeLetter ? 'true' : 'false');
+    });
+  };
+  const renderRoundNav = () => {
+    nav.replaceChildren(...rounds.map((round, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'exercise-tab';
+      button.textContent = String(index + 1);
+      button.setAttribute('aria-current', index === activeRound ? 'step' : 'false');
+      button.title = round.title;
+      button.addEventListener('click', () => {
+        activeRound = index;
+        activeLetter = findNextLetter(index);
+        feedback.textContent = 'Take your time. You can listen again.';
+        feedback.className = 'feedback';
+        render();
+      });
+      return button;
+    }));
+  };
+  const renderLetterMap = () => {
+    map.replaceChildren(...letters.map((letter, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'letter-tile';
+      button.textContent = letter.toUpperCase();
+      button.addEventListener('click', () => {
+        activeLetter = index;
+        feedback.textContent = 'Take your time. You can listen again.';
+        feedback.className = 'feedback';
+        render();
+      });
+      return button;
+    }));
+  };
+  const answerQuestion = (selected, button) => {
+    if (answered) return;
+    if (selected !== currentQuestion.answer) {
+      feedback.textContent = 'Good try! Listen again, look at the letter, and try another answer.';
+      feedback.className = 'feedback try';
+      button.setAttribute('aria-pressed', 'true');
+      return;
+    }
+    answered = true;
+    const completed = completedInRound(activeRound);
+    completed.add(letters[activeLetter]);
+    progress.completed[activeRound] = [...completed];
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (error) {
+      feedback.textContent = 'Correct! This device could not save progress, so it may not be remembered.';
+      feedback.className = 'feedback try';
+      return;
+    }
+    feedback.textContent = `Wonderful! ${currentQuestion.example}`;
+    feedback.className = 'feedback good';
+    choices.querySelectorAll('button').forEach((choice) => {
+      choice.disabled = true;
+      if (choice === button) choice.setAttribute('aria-pressed', 'true');
+    });
+    updateOverallProgress();
+    if (completed.size === letters.length) {
+      feedback.textContent = `You practiced all 26 letters in “${rounds[activeRound].title}”! Choose another round, or visit any letter again.`;
+    }
+  };
+  const render = () => {
+    const data = letterData[activeLetter];
+    currentQuestion = makeQuestion(activeLetter, activeRound);
+    answered = progress.completed[activeRound].includes(data.letter);
+    document.getElementById('round-label').textContent = `Round ${activeRound + 1} of ${rounds.length} · ${progress.completed[activeRound].length} of 26 letters done`;
+    document.getElementById('activity-title').textContent = rounds[activeRound].title;
+    document.getElementById('activity-instructions').textContent = currentQuestion.prompt;
+    document.getElementById('round-count').textContent = `Letter ${activeLetter + 1} of 26`;
+    document.getElementById('target-prompt').textContent = currentQuestion.prompt;
+    document.getElementById('target-display').textContent = currentQuestion.display;
+    document.getElementById('target-example').textContent = currentQuestion.example;
+    document.getElementById('previous-letter').disabled = activeLetter === 0;
+    document.getElementById('next-letter').textContent = activeLetter === 25 ? 'Last letter' : 'Next letter →';
+    choices.replaceChildren(...currentQuestion.choices.map((option) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'choice';
+      button.textContent = option;
+      button.disabled = answered;
+      if (answered && option === currentQuestion.answer) button.setAttribute('aria-pressed', 'true');
+      button.addEventListener('click', () => answerQuestion(option, button));
+      return button;
+    }));
+    if (answered) {
+      feedback.textContent = `You have practiced ${data.letter.toUpperCase()} in this round. Choose another letter or round.`;
+      feedback.className = 'feedback good';
+    } else {
+      feedback.textContent = 'Take your time. You can listen again.';
+      feedback.className = 'feedback';
+    }
+    renderRoundNav();
+    updateOverallProgress();
+  };
+  document.getElementById('listen-prompt').addEventListener('click', () => speak(currentQuestion.say));
+  document.getElementById('say-example').addEventListener('click', () => speak(`${letterData[activeLetter].letter}, ${letterData[activeLetter].word}`));
+  document.getElementById('previous-letter').addEventListener('click', () => {
+    if (activeLetter > 0) activeLetter -= 1;
+    render();
+  });
+  document.getElementById('next-letter').addEventListener('click', () => {
+    if (activeLetter < 25) activeLetter += 1;
+    render();
+  });
+  document.getElementById('next-round').addEventListener('click', () => {
+    activeRound = (activeRound + 1) % rounds.length;
+    activeLetter = findNextLetter(activeRound);
+    render();
+  });
+  renderLetterMap();
+  render();
+})();
+
+</script>
+<script id="kiddos-app-shell" data-stitch-original-script="46b12a5bdb55981c===images/pipkin_mascot.jpg">
+(() => {
+  const PROFILE_KEY = 'kiddos-learner-profile-v1';
+  const PROFILES_KEY = 'kiddos-profiles-v2';
+  const ACTIVE_KID_KEY = 'kiddos-active-kid-v2';
+  const MODE_KEY = 'kiddos-app-mode-v1';
+  const STAGE_KEY = 'kiddos-selected-stage-v1';
+  const CERTIFICATE_KEY = 'kiddos-stage-milestones-v1';
+  const inScreens = window.location.pathname.includes('/screens/');
+  const prefix = inScreens ? '../' : 'screens/';
+  const rootPrefix = inScreens ? '../../' : './';
+  const FLAT_MAP = {
+    'index.html': window.location.pathname.toLowerCase().includes('app_entry_index') ? 'app_entry_index.html.html' : 'index.html',
+    'learninghomemap.html': 'learning_home_map.html',
+    'grownupshub.html': 'grown_ups_stage_hub.html',
+    'phonicshearmatch.html': 'phonics_hear_match_a.html',
+    'traceandsay.html': 'trace_say_b_m_s.html',
+    'spellsuncup.html': 'spell_sun_cup.html',
+    'speakgoodmorning.html': 'say_good_morning.html',
+    'growingsentencebuilder.html': 'growing_build_read.html',
+    'advancedstoryspeak.html': 'advanced_story_dialogue.html',
+    'phonicsblendsdigraphs.html': 'phonics_blends_digraphs.html',
+    'phonicsmagicediphthongs.html': 'phonics_magic_e_diphthongs.html',
+    'phonicsspellingrules.html': 'phonics_c_g_spelling_rules.html',
+    'phonics42sounds.html': '42_phonics_sounds_7_groups.html',
+    'phonicsblendinglab.html': 'blending_segmenting_lab.html',
+    'sightwordsdeck.html': 'sight_heart_words_pre_k_3.html',
+    'phonicsplayground.html': 'playful_phonics_adventures.html',
+    'alphabetpractice.html': 'alphabet_adventure_20_rounds.html',
+    'storybook.html': 'animated_phonics_storybook.html'
+  };
+  const isFlatHost = !inScreens && Object.values(FLAT_MAP).some((f) => window.location.pathname.toLowerCase().endsWith('/' + f));
+  const resolveFlatHref = (raw) => {
+    if (!raw || /^(https?:|mailto:|tel:|#|javascript:)/i.test(raw)) return raw;
+    const [pathPart, hashPart] = raw.split('#');
+    const [cleanPath, queryPart] = pathPart.split('?');
+    const base = (cleanPath.split('/').pop() || '').toLowerCase();
+    const mapped = FLAT_MAP[base];
+    if (!mapped) return raw;
+    return mapped + (queryPart ? '?' + queryPart : '') + (hashPart ? '#' + hashPart : '');
+  };
+  let useFlatLinks = isFlatHost;
+  const rewriteLinksToFlat = () => {
+    useFlatLinks = true;
+    document.querySelectorAll('a[href]').forEach((a) => {
+      const next = resolveFlatHref(a.getAttribute('href'));
+      if (next) a.setAttribute('href', next);
+    });
+  };
+  document.addEventListener('click', (e) => {
+    if (!useFlatLinks) return;
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const next = resolveFlatHref(a.getAttribute('href'));
+    if (next && next !== a.getAttribute('href')) {
+      a.setAttribute('href', next);
+    }
+  }, true);
+  const DEFAULT_AVATAR = rootPrefix + 'https://lh3.googleusercontent.com/aida/ALJJyrC2Y6QCIHRrpInuPVVLEB6u14a8oNgWuSZelRkgkHT-2KXq1owHGsTiNJ_c96CjFGhZbH0IEt_vGc6Yi7wcslOQvzNOzQAVbiFyHJ0rE0JhrYcIUE3U_eoVToqA2J-sDw2Cj7Sckn5WB5PMKiVnC7O44et9YcvYA8uUV_PSMacEmVlrjaT_up3BNDwavRCAbnXUfsv63Sw3DCOuzZX04iBGZeifQ5frYdGv6SpNigaNNrtrZIPY';
+
+  const stages = {
+    early: {
+      title: 'Early Learners',
+      age: 'Ages 4–6',
+      milestones: [
+        { id: 'hear-match', label: 'Hears and matches letter sounds', lesson: 'Hear & Match /a/', href: prefix + 'phonics-hear-match/PhonicsHearMatch.html' },
+        { id: 'trace-say', label: 'Traces and says letter sounds', lesson: 'Trace & Say B, M, S', href: prefix + 'trace-and-say/TraceAndSay.html' },
+        { id: 'spell-words', label: 'Builds and reads simple words', lesson: 'Spell Sun & Cup', href: prefix + 'spell-sun-cup/SpellSunCup.html' },
+        { id: 'speak-greeting', label: 'Reads and says a short phrase', lesson: 'Say “Good morning”', href: prefix + 'speak-good-morning/SpeakGoodMorning.html' }
+      ]
+    },
+    growing: {
+      title: 'Growing Readers',
+      age: 'Ages 7–9',
+      milestones: [
+        { id: 'blend-segment', label: 'Blends and separates sounds in words', lesson: 'Blending & Segmenting Lab', href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html' },
+        { id: 'read-build', label: 'Builds words and reads a short sentence', lesson: 'Build & Read', href: prefix + 'growing-sentence-builder/GrowingSentenceBuilder.html' },
+        { id: 'blends-digraphs', label: 'Reads common blends and digraphs', lesson: 'Blends & Digraphs', href: prefix + 'phonics-blends-digraphs/PhonicsBlendsDigraphs.html' },
+        { id: 'long-vowels', label: 'Recognizes long-vowel spelling patterns', lesson: 'Magic E & Diphthongs', href: prefix + 'phonics-magic-e-diphthongs/PhonicsMagicEDiphthongs.html' }
+      ]
+    },
+    advanced: {
+      title: 'Advanced Fluency',
+      age: 'Ages 10+',
+      milestones: [
+        { id: 'sound-groups', label: 'Recognizes a range of phonics sounds', lesson: '42 Phonics Sounds', href: prefix + 'phonics-42-sounds/Phonics42Sounds.html' },
+        { id: 'spelling-rules', label: 'Applies spelling patterns and rules', lesson: 'Soft/Hard C & G', href: prefix + 'phonics-spelling-rules/PhonicsSpellingRules.html' },
+        { id: 'heart-words', label: 'Reads and spells high-frequency words', lesson: 'Sight & Heart Words', href: prefix + 'sight-words-deck/SightWordsDeck.html' },
+        { id: 'story-dialogue', label: 'Reads a story and practices dialogue', lesson: 'Story & Dialogue', href: prefix + 'advanced-story-speak/AdvancedStorySpeak.html' }
+      ]
+    }
+  };
+
+  const todayKey = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
+  const safeRead = (key, fallback) => {
+    try {
+      const value = localStorage.getItem(key);
+      return value ? JSON.parse(value) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  };
+
+  const safeWrite = (key, value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
+
+  const formatDuration = (totalSec) => {
+    const s = Math.max(0, Math.floor(totalSec || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    if (hrs > 0) return `${hrs}h ${String(mins).padStart(2, '0')}m`;
+    if (mins > 0) return `${mins}m ${String(secs).padStart(2, '0')}s`;
+    return `${secs}s`;
+  };
+
+  // --- Multi-Kid Profiles + Dynamic Day & Time Tracking ---
+  let profiles = safeRead(PROFILES_KEY, null);
+  if (!Array.isArray(profiles) || profiles.length === 0) {
+    const legacy = safeRead(PROFILE_KEY, null);
+    const firstKid = {
+      id: 'kid-1',
+      name: legacy && typeof legacy.name === 'string' && legacy.name.trim() ? legacy.name.trim().slice(0, 30) : 'Reader',
+      photo: legacy && typeof legacy.photo === 'string' ? legacy.photo : '',
+      activeDays: [todayKey()],
+      totalSeconds: 0,
+      dailySeconds: { [todayKey()]: 0 },
+      stars: 0
+    };
+    profiles = [firstKid];
+    safeWrite(PROFILES_KEY, profiles);
+    safeWrite(ACTIVE_KID_KEY, firstKid.id);
+  }
+
+  let activeKidId = safeRead(ACTIVE_KID_KEY, profiles[0].id);
+  const getActiveKid = () => profiles.find((k) => k.id === activeKidId) || profiles[0];
+
+  const ensureTodayForKid = (kid) => {
+    const t = todayKey();
+    if (!Array.isArray(kid.activeDays)) kid.activeDays = [t];
+    if (!kid.activeDays.includes(t)) kid.activeDays.push(t);
+    if (!kid.dailySeconds || typeof kid.dailySeconds !== 'object') kid.dailySeconds = {};
+    if (typeof kid.dailySeconds[t] !== 'number') kid.dailySeconds[t] = 0;
+    if (typeof kid.totalSeconds !== 'number') kid.totalSeconds = 0;
+    if (typeof kid.stars !== 'number') kid.stars = 0;
+  };
+
+  ensureTodayForKid(getActiveKid());
+  safeWrite(PROFILES_KEY, profiles);
+
+  // Sync legacy key for compatibility
+  const syncLegacyProfile = () => {
+    const kid = getActiveKid();
+    safeWrite(PROFILE_KEY, { name: kid.name, photo: kid.photo });
+  };
+  syncLegacyProfile();
+
+  let appMode = safeRead(MODE_KEY, 'kids');
+  if (appMode !== 'kids' && appMode !== 'parents') appMode = 'kids';
+
+  let refreshCertificate = () => {};
+
+  const updateDayAndTimeUI = () => {
+    const kid = getActiveKid();
+    ensureTodayForKid(kid);
+    const t = todayKey();
+    const dayNum = Math.max(1, kid.activeDays.length);
+    const todaySecs = kid.dailySeconds[t] || 0;
+    const totalSecs = kid.totalSeconds || 0;
+
+    document.querySelectorAll('[data-kid-day]').forEach((el) => {
+      el.textContent = `Day ${dayNum}`;
+    });
+    document.querySelectorAll('[data-kid-time-today]').forEach((el) => {
+      el.textContent = formatDuration(todaySecs);
+    });
+    document.querySelectorAll('[data-kid-time-total]').forEach((el) => {
+      el.textContent = formatDuration(totalSecs);
+    });
+    document.querySelectorAll('[data-kid-stars]').forEach((el) => {
+      el.textContent = String(kid.stars || 0);
+    });
+  };
+
+  const applyModeUI = () => {
+    document.documentElement.setAttribute('data-app-mode', appMode);
+    document.querySelectorAll('[data-parents-only]').forEach((el) => {
+      el.hidden = appMode !== 'parents';
+    });
+    document.querySelectorAll('[data-kids-only]').forEach((el) => {
+      el.hidden = appMode !== 'kids';
+    });
+    const modeLabel = document.getElementById('kiddos-mode-label');
+    const modeBtn = document.getElementById('kiddos-mode-switch-btn');
+    if (modeLabel) {
+      modeLabel.textContent = appMode === 'parents' ? 'Parents Mode' : 'Kids Mode';
+    }
+    if (modeBtn) {
+      modeBtn.innerHTML = appMode === 'parents'
+        ? '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">child_care</span><span>Switch to Kids</span>'
+        : '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span><span>Parents</span>';
+      modeBtn.className = appMode === 'parents'
+        ? 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary text-xs font-semibold cursor-pointer'
+        : 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant text-xs font-semibold cursor-pointer';
+    }
+  };
+
+  const setProfileDisplay = () => {
+    const kid = getActiveKid();
+    const name = kid?.name || 'Reader';
+    document.querySelectorAll('[data-learner-avatar]').forEach((image) => {
+      image.src = kid?.photo || DEFAULT_AVATAR;
+      image.alt = kid?.photo ? `${name}'s profile photo` : 'KiDDoS Paradise learning bird';
+      image.onerror = () => { image.src = DEFAULT_AVATAR; };
+    });
+    document.querySelectorAll('[data-learner-name]').forEach((el) => { el.textContent = name; });
+    document.querySelectorAll('[data-learner-title]').forEach((el) => { el.textContent = `3. ${name}’s learning progress`; });
+    const greeting = document.querySelector('#learning-home-greeting');
+    if (greeting) greeting.textContent = `Hi, ${name}!`;
+    updateDayAndTimeUI();
+    refreshCertificate();
+    renderParentKidList();
+  };
+
+  // --- Live Time Spent Ticker (tracks active seconds per kid) ---
+  let tickCounter = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const kid = getActiveKid();
+    ensureTodayForKid(kid);
+    const t = todayKey();
+    kid.totalSeconds += 1;
+    kid.dailySeconds[t] = (kid.dailySeconds[t] || 0) + 1;
+    tickCounter += 1;
+    if (tickCounter % 5 === 0) {
+      safeWrite(PROFILES_KEY, profiles);
+    }
+    updateDayAndTimeUI();
+  }, 1000);
+
+  const flushTime = () => {
+    safeWrite(PROFILES_KEY, profiles);
+  };
+  window.addEventListener('visibilitychange', () => { if (document.hidden) flushTime(); });
+  window.addEventListener('beforeunload', flushTime);
+
+  // --- Inject Styles for Mode Bar, Smart Nav, Parent Gate & Candy-Crush Reward Popup ---
+  const globalStyle = document.createElement('style');
+  globalStyle.textContent = `
+    #kiddos-smart-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: #FFF8F6; border-bottom: 1px solid #E0BFB8;
+      padding: 8px 14px; font-family: Outfit, sans-serif;
+    }
+    #kiddos-smart-bar-inner {
+      max-width: 448px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .kiddos-nav-strip {
+      max-width: 448px; margin: 6px auto 0;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    }
+    .kiddos-nav-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 9999px;
+      background: #FFFFFF; border: 1px solid #E0BFB8;
+      color: #251816; font-size: 12px; font-weight: 600;
+      text-decoration: none; white-space: nowrap;
+    }
+    .kiddos-nav-pill:hover { background: #FFF0EE; }
+    .kiddos-nav-pill.active { background: #A93119; color: #FFFFFF; border-color: #A93119; }
+    #learner-profile-dialog, #kiddos-parent-gate-dialog {
+      width: min(92vw, 440px); max-height: 90vh; overflow-y: auto;
+      padding: 0; border: 1px solid #E0BFB8; border-radius: 20px;
+      color: #251816; background: #FFF8F6; font: 16px/1.5 Outfit, sans-serif;
+    }
+    #learner-profile-dialog::backdrop, #kiddos-parent-gate-dialog::backdrop {
+      background: rgb(37 24 22 / 52%);
+    }
+    .learner-dialog-inner { display: grid; gap: 14px; padding: 22px; }
+    .learner-dialog-inner h2 { margin: 0; font: 700 24px/1.2 "Bricolage Grotesque", sans-serif; }
+    .learner-dialog-inner p { margin: 0; color: #59413C; }
+    .learner-dialog-inner label { display: grid; gap: 6px; font-weight: 600; }
+    .learner-dialog-inner input[type="text"], .learner-dialog-inner input[type="number"], .learner-dialog-inner input[type="file"] {
+      width: 100%; min-height: 44px; padding: 10px; border: 1px solid #8C716B;
+      border-radius: 10px; background: white; color: #251816; font: inherit;
+    }
+    .learner-profile-preview { width: 76px; height: 76px; border: 1px solid #E0BFB8; border-radius: 50%; object-fit: cover; background: white; }
+    .learner-profile-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .learner-profile-actions button {
+      min-height: 44px; flex: 1 1 120px; padding: 10px 14px;
+      border: 1px solid #A93119; border-radius: 10px;
+      background: #A93119; color: white; font: 600 15px Outfit, sans-serif; cursor: pointer;
+    }
+    .learner-profile-actions button[type="button"] { border-color: #E0BFB8; background: white; color: #251816; }
+    #kiddos-reward-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: rgba(37, 24, 22, 0.58);
+      opacity: 0; pointer-events: none; transition: opacity 180ms ease-out;
+    }
+    #kiddos-reward-overlay.open { opacity: 1; pointer-events: auto; }
+    .kiddos-reward-card {
+      width: min(92vw, 360px); background: #FFF8F6; border: 2px solid #FEAE2C;
+      border-radius: 24px; padding: 26px 22px; text-align: center;
+      font-family: Outfit, sans-serif; color: #251816;
+      transform: scale(0.86); transition: transform 240ms cubic-bezier(0.2, 1.25, 0.4, 1);
+    }
+    #kiddos-reward-overlay.open .kiddos-reward-card { transform: scale(1); }
+    .kiddos-stars-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+    .kiddos-star-pop { font-size: 38px; color: #FEAE2C; animation: kiddosBounce 0.6s ease infinite alternate; }
+    .kiddos-star-pop:nth-child(2) { font-size: 46px; animation-delay: 0.12s; }
+    .kiddos-star-pop:nth-child(3) { animation-delay: 0.24s; }
+    @keyframes kiddosBounce { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+    [hidden] { display: none !important; }
+  `;
+  document.head.append(globalStyle);
+
+  // --- Inject Smart Top Bar (Mode Switcher + Dynamic Kid Day + Smart Nav Links) ---
+  const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const navItems = [
+    { href: rootPrefix + 'index.html', label: 'Home', icon: 'home', match: 'index.html' },
+    { href: prefix + 'learning-home-map/LearningHomeMap.html', label: 'Map', icon: 'route', match: 'learninghomemap.html' },
+    { href: prefix + 'phonics-42-sounds/Phonics42Sounds.html', label: '42 Sounds', icon: 'graphic_eq', match: 'phonics42sounds.html' },
+    { href: prefix + 'phonics-blending-lab/PhonicsBlendingLab.html', label: 'Blend Lab', icon: 'join_inner', match: 'phonicsblendinglab.html' },
+    { href: prefix + 'sight-words-deck/SightWordsDeck.html', label: 'Sight Words', icon: 'style', match: 'sightwordsdeck.html' },
+    { href: prefix + 'grownups-hub/GrownupsHub.html', label: 'Parents', icon: 'family_restroom', match: 'grownupshub.html' }
+  ];
+
+  const smartBar = document.createElement('div');
+  smartBar.id = 'kiddos-smart-bar';
+  smartBar.innerHTML = `
+    <div id="kiddos-smart-bar-inner">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span data-learner-name style="font-weight:700;font-size:14px;color:#251816;">Reader</span>
+        <span data-kid-day style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:9999px;background:#FEAE2C;color:#6B4500;">Day 1</span>
+        <span id="kiddos-mode-label" style="font-size:11px;font-weight:600;color:#59413C;">Kids Mode</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" id="kiddos-mode-switch-btn"></button>
+      </div>
+    </div>
+    <nav class="kiddos-nav-strip" aria-label="Smart quick navigation">
+      ${navItems.map((item) => {
+        const isActive = currentFile === (item.match || item.href).toLowerCase() || currentFile === (FLAT_MAP[item.match] || '').toLowerCase();
+        return `<a href="${item.href}" class="kiddos-nav-pill ${isActive ? 'active' : ''}">
+          <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">${item.icon}</span>
+          <span>${item.label}</span>
+        </a>`;
+      }).join('')}
+    </nav>
+  `;
+  document.body.prepend(smartBar);
+
+  // --- Parent Gate Dialog (Grown-up Check to enter Parents Mode) ---
+  const gateDialog = document.createElement('dialog');
+  gateDialog.id = 'kiddos-parent-gate-dialog';
+  let gateA = 4, gateB = 3;
+  gateDialog.innerHTML = `
+    <form class="learner-dialog-inner" id="kiddos-parent-gate-form">
+      <div>
+        <p style="color:#A93119;font-weight:700;font-size:13px;">Grown-up Verification</p>
+        <h2>Switch to Parents Mode</h2>
+        <p>Quick check so kids stay in their learning space. Solve this to open Parent controls &amp; Day/Time reports.</p>
+      </div>
+      <label for="kiddos-gate-answer" id="kiddos-gate-question">What is 4 + 3?
+        <input id="kiddos-gate-answer" type="number" inputmode="numeric" required placeholder="Enter answer">
+      </label>
+      <p id="kiddos-gate-error" style="color:#BA1A1A;font-size:13px;min-height:18px;"></p>
+      <div class="learner-profile-actions">
+        <button type="submit">Unlock Parents Mode</button>
+        <button type="button" id="kiddos-gate-cancel">Stay in Kids Mode</button>
+      </div>
+    </form>
+  `;
+  document.body.append(gateDialog);
+
+  const openParentGate = () => {
+    gateA = Math.floor(Math.random() * 6) + 3;
+    gateB = Math.floor(Math.random() * 5) + 2;
+    gateDialog.querySelector('#kiddos-gate-question').firstChild.textContent = `What is ${gateA} + ${gateB}? `;
+    gateDialog.querySelector('#kiddos-gate-answer').value = '';
+    gateDialog.querySelector('#kiddos-gate-error').textContent = '';
+    gateDialog.showModal();
+  };
+
+  window.kiddosOpenParentGate = openParentGate;
+
+  gateDialog.querySelector('#kiddos-gate-cancel').addEventListener('click', () => gateDialog.close());
+  gateDialog.querySelector('#kiddos-parent-gate-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = parseInt(gateDialog.querySelector('#kiddos-gate-answer').value, 10);
+    if (val === gateA + gateB) {
+      appMode = 'parents';
+      safeWrite(MODE_KEY, appMode);
+      applyModeUI();
+      gateDialog.close();
+    } else {
+      gateDialog.querySelector('#kiddos-gate-error').textContent = 'Not quite—try adding the two numbers.';
+    }
+  });
+
+  document.getElementById('kiddos-mode-switch-btn').addEventListener('click', () => {
+    if (appMode === 'parents') {
+      appMode = 'kids';
+      safeWrite(MODE_KEY, appMode);
+      applyModeUI();
+    } else {
+      openParentGate();
+    }
+  });
+
+  // --- Candy-Crush-Style Reward Celebration Popup ---
+  const rewardPhrases = [
+    'Yeah, you nailed it!',
+    'Fantastic!',
+    'Smart!',
+    'Superstar!',
+    'Awesome job!',
+    'You did it!'
+  ];
+  const rewardOverlay = document.createElement('div');
+  rewardOverlay.id = 'kiddos-reward-overlay';
+  rewardOverlay.setAttribute('role', 'dialog');
+  rewardOverlay.setAttribute('aria-modal', 'true');
+  rewardOverlay.innerHTML = `
+    <div class="kiddos-reward-card">
+      <div class="kiddos-stars-row" aria-hidden="true">
+        <span class="material-symbols-outlined kiddos-star-pop" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined kiddos-star-pop" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined kiddos-star-pop" style="font-variation-settings:'FILL' 1;">star</span>
+      </div>
+      <h2 id="kiddos-reward-title" style="margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;line-height:1.15;color:#A93119;">Yeah, you nailed it!</h2>
+      <p id="kiddos-reward-sub" style="margin:0 0 18px;font-size:15px;color:#59413C;">You earned a star for your learning path!</p>
+      <button type="button" id="kiddos-reward-close" style="width:100%;min-height:48px;border:0;border-radius:14px;background:#1F7A4C;color:#FFFFFF;font-family:Outfit,sans-serif;font-size:16px;font-weight:700;cursor:pointer;">Keep Going!</button>
+    </div>
+  `;
+  document.body.append(rewardOverlay);
+
+  const playChime = () => {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.08);
+        osc.stop(ctx.currentTime + i * 0.08 + 0.26);
+      });
+    } catch (e) {}
+  };
+
+  window.kiddosCelebrate = (customTitle, customSub) => {
+    const kid = getActiveKid();
+    kid.stars = (kid.stars || 0) + 1;
+    safeWrite(PROFILES_KEY, profiles);
+    updateDayAndTimeUI();
+
+    const phrase = customTitle || rewardPhrases[Math.floor(Math.random() * rewardPhrases.length)];
+    document.getElementById('kiddos-reward-title').textContent = phrase;
+    document.getElementById('kiddos-reward-sub').textContent = customSub || `${kid.name} now has ${kid.stars} star${kid.stars === 1 ? '' : 's'}!`;
+    rewardOverlay.classList.add('open');
+    playChime();
+  };
+
+  document.getElementById('kiddos-reward-close').addEventListener('click', () => {
+    rewardOverlay.classList.remove('open');
+  });
+  rewardOverlay.addEventListener('click', (e) => {
+    if (e.target === rewardOverlay) rewardOverlay.classList.remove('open');
+  });
+
+  // --- Parent Kid Switcher & Add-Kid Renderer (for grown_ups_stage_hub.html) ---
+  function renderParentKidList() {
+    const container = document.getElementById('parent-kid-list');
+    if (!container) return;
+    container.innerHTML = '';
+    const t = todayKey();
+    profiles.forEach((kid) => {
+      ensureTodayForKid(kid);
+      const isCurrent = kid.id === getActiveKid().id;
+      const dayNum = Math.max(1, kid.activeDays.length);
+      const card = document.createElement('div');
+      card.className = `rounded-lg p-gutter-md border flex items-center justify-between gap-gutter-sm ${isCurrent ? 'bg-light-surface-container-lowest border-light-primary' : 'bg-light-surface-container-low border-light-outline-variant'}`;
+      card.innerHTML = `
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg text-light-on-surface">${kid.name} ${isCurrent ? '· Active' : ''}</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Day ${dayNum} · Today: ${formatDuration(kid.dailySeconds[t] || 0)} · Total: ${formatDuration(kid.totalSeconds || 0)}</span>
+        </div>
+        <button type="button" class="min-h-10 px-3 rounded-md text-xs font-semibold ${isCurrent ? 'bg-success-container text-on-success-container' : 'bg-light-primary text-light-on-primary'}">${isCurrent ? 'Selected' : 'Switch'}</button>
+      `;
+      card.querySelector('button').addEventListener('click', () => {
+        activeKidId = kid.id;
+        safeWrite(ACTIVE_KID_KEY, activeKidId);
+        syncLegacyProfile();
+        setProfileDisplay();
+      });
+      container.appendChild(card);
+    });
+  }
+
+  // --- Kid Profile Edit / Add Dialog ---
+  const dialog = document.createElement('dialog');
+  dialog.id = 'learner-profile-dialog';
+  dialog.setAttribute('aria-labelledby', 'learner-profile-heading');
+  dialog.innerHTML = `
+    <form class="learner-dialog-inner" id="learner-profile-form">
+      <div>
+        <p style="color:#A93119;font-weight:700;font-size:13px;">Kid Learning Profile</p>
+        <h2 id="learner-profile-heading">Set up kid profile</h2>
+        <p>Each kid gets their own Day counter, time spent tracker, and star rewards on this device.</p>
+      </div>
+      <label for="learner-profile-name">Kid's name
+        <input id="learner-profile-name" name="name" type="text" maxlength="30" autocomplete="given-name" required>
+      </label>
+      <div style="display:flex;align-items:center;gap:14px">
+        <img class="learner-profile-preview" id="learner-profile-preview" alt="Profile photo preview">
+        <label for="learner-profile-photo" style="flex:1">Profile photo (optional)
+          <input id="learner-profile-photo" name="photo" type="file" accept="image/*">
+        </label>
+      </div>
+      <button type="button" id="learner-profile-remove-photo" style="justify-self:start;min-height:40px;padding:6px 12px;border:1px solid #E0BFB8;border-radius:10px;background:white;color:#251816;font:600 14px Outfit,sans-serif">Use mascot bird</button>
+      <p id="learner-profile-message" role="status" aria-live="polite" style="min-height:20px;font-size:13px;"></p>
+      <div class="learner-profile-actions">
+        <button type="submit">Save profile</button>
+        <button type="button" id="learner-profile-cancel">Close</button>
+      </div>
+    </form>`;
+  document.body.append(dialog);
+
+  const nameInput = dialog.querySelector('#learner-profile-name');
+  const photoInput = dialog.querySelector('#learner-profile-photo');
+  const preview = dialog.querySelector('#learner-profile-preview');
+  const profileMessage = dialog.querySelector('#learner-profile-message');
+  let selectedPhoto;
+  let creatingNewKid = false;
+
+  const openDialog = (isNew = false) => {
+    creatingNewKid = isNew;
+    const kid = getActiveKid();
+    nameInput.value = isNew ? '' : (kid.name === 'Reader' ? '' : kid.name);
+    preview.src = isNew ? DEFAULT_AVATAR : (kid.photo || DEFAULT_AVATAR);
+    selectedPhoto = undefined;
+    photoInput.value = '';
+    profileMessage.textContent = '';
+    dialog.querySelector('#learner-profile-heading').textContent = isNew ? 'Add another kid' : 'Edit kid profile';
+    dialog.showModal();
+    nameInput.focus();
+  };
+
+  document.querySelectorAll('[data-profile-edit]').forEach((btn) => btn.addEventListener('click', () => openDialog(false)));
+  document.querySelectorAll('[data-profile-add]').forEach((btn) => btn.addEventListener('click', () => openDialog(true)));
+  dialog.querySelector('#learner-profile-cancel').addEventListener('click', () => dialog.close());
+
+  photoInput.addEventListener('change', () => {
+    const [file] = photoInput.files || [];
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) {
+      photoInput.value = '';
+      selectedPhoto = undefined;
+      profileMessage.textContent = 'Choose a JPEG, PNG, or WebP image under 8 MB.';
+      return;
+    }
+    const objectUrl = URL.createObjectURL(file);
+    preview.onload = () => URL.revokeObjectURL(objectUrl);
+    preview.src = objectUrl;
+    selectedPhoto = file;
+  });
+
+  dialog.querySelector('#learner-profile-remove-photo').addEventListener('click', () => {
+    selectedPhoto = null;
+    photoInput.value = '';
+    preview.src = DEFAULT_AVATAR;
+  });
+
+  const makeSmallPhoto = (file) => new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const side = Math.min(image.naturalWidth, image.naturalHeight);
+      const x = (image.naturalWidth - side) / 2;
+      const y = (image.naturalHeight - side) / 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 320;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, x, y, side, side, 0, 0, 320, 320);
+      resolve(canvas.toDataURL('image/jpeg', 0.78));
+    };
+    image.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('Could not read image.')); };
+    image.src = objectUrl;
+  });
+
+  dialog.querySelector('#learner-profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = nameInput.value.trim();
+    if (!name) return;
+    try {
+      const active = getActiveKid();
+      const photo = selectedPhoto instanceof File
+        ? await makeSmallPhoto(selectedPhoto)
+        : selectedPhoto === null ? '' : (creatingNewKid ? '' : active.photo || '');
+
+      if (creatingNewKid) {
+        const newKid = {
+          id: 'kid-' + Date.now(),
+          name,
+          photo,
+          activeDays: [todayKey()],
+          totalSeconds: 0,
+          dailySeconds: { [todayKey()]: 0 },
+          stars: 0
+        };
+        profiles.push(newKid);
+        activeKidId = newKid.id;
+        safeWrite(ACTIVE_KID_KEY, activeKidId);
+      } else {
+        active.name = name;
+        active.photo = photo;
+      }
+      safeWrite(PROFILES_KEY, profiles);
+      syncLegacyProfile();
+      setProfileDisplay();
+      dialog.close();
+    } catch (err) {
+      profileMessage.textContent = err.message || 'Could not save profile.';
+    }
+  });
+
+  // --- Stage & Certificates ---
+  const allowedStages = Object.keys(stages);
+  let selectedStage = safeRead(STAGE_KEY, 'early');
+  if (!allowedStages.includes(selectedStage)) selectedStage = 'early';
+
+  const rememberStage = (stage) => {
+    if (allowedStages.includes(stage)) {
+      selectedStage = stage;
+      safeWrite(STAGE_KEY, stage);
+    }
+  };
+  document.querySelectorAll('.stage-btn').forEach((btn) => btn.addEventListener('click', () => rememberStage(btn.dataset.stage)));
+  document.querySelectorAll('.stage-pick-card').forEach((btn) => btn.addEventListener('click', () => {
+    rememberStage(btn.dataset.stagePick);
+    renderCertificates();
+  }));
+
+  const certificateList = document.getElementById('certificate-stage-list');
+  const certificatePreview = document.getElementById('certificate-preview');
+  let certificates = safeRead(CERTIFICATE_KEY, {});
+  if (!certificates || typeof certificates !== 'object' || Array.isArray(certificates)) certificates = {};
+
+  const getCompleted = (stage) => {
+    const possible = Array.isArray(certificates[stage]) ? certificates[stage] : [];
+    return possible.filter((item) => stages[stage].milestones.some((m) => m.id === item));
+  };
+
+  const setCertificateStatus = (msg) => {
+    const el = document.getElementById('certificate-status');
+    if (el) el.textContent = msg;
+  };
+
+  refreshCertificate = () => {
+    if (!certificatePreview || !certificateList) return;
+    const stage = stages[selectedStage];
+    const completed = getCompleted(selectedStage);
+    const ready = completed.length === stage.milestones.length;
+    certificatePreview.hidden = !ready;
+    const name = getActiveKid()?.name || 'Reader';
+    if (ready) {
+      document.getElementById('certificate-heading').textContent = `A certificate for ${name}!`;
+      document.getElementById('certificate-copy').textContent = `For completing the ${stage.title} stage (${stage.age}). Awarded ${new Date().toLocaleDateString()}.`;
+      setCertificateStatus(`${name} has completed all ${stage.milestones.length} ${stage.title} milestones.`);
+    } else {
+      setCertificateStatus(`${completed.length} of ${stage.milestones.length} ${stage.title} milestones complete.`);
+    }
+  };
+
+  const renderCertificates = () => {
+    if (!certificateList) return;
+    const stage = stages[selectedStage];
+    const completed = getCompleted(selectedStage);
+    const card = document.createElement('article');
+    card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm';
+    const title = document.createElement('h3');
+    title.className = 'font-headline text-headline-sm text-light-on-surface';
+    title.textContent = `${stage.title} · ${stage.age}`;
+    card.append(title);
+
+    stage.milestones.forEach((milestone) => {
+      const row = document.createElement('label');
+      row.className = 'flex items-start gap-gutter-sm py-gutter-xs';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = completed.includes(milestone.id);
+      checkbox.addEventListener('change', () => {
+        const next = new Set(getCompleted(selectedStage));
+        if (checkbox.checked) next.add(milestone.id);
+        else next.delete(milestone.id);
+        certificates[selectedStage] = [...next];
+        safeWrite(CERTIFICATE_KEY, certificates);
+        refreshCertificate();
+        if (checkbox.checked && next.size === stage.milestones.length) {
+          window.kiddosCelebrate('Certificate Unlocked!', `${getActiveKid().name} finished all ${stage.title} milestones!`);
+        }
+      });
+      const label = document.createElement('span');
+      label.className = 'font-body text-body-sm text-light-on-surface';
+      label.textContent = milestone.label;
+      const link = document.createElement('a');
+      link.className = 'font-body text-body-sm text-light-primary underline';
+      link.href = milestone.href;
+      link.textContent = `Open ${milestone.lesson}`;
+      row.append(checkbox, label);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex flex-col gap-gutter-xs border-t border-light-outline-variant pt-gutter-sm';
+      wrapper.append(row, link);
+      card.append(wrapper);
+    });
+    certificateList.replaceChildren(card);
+    refreshCertificate();
+  };
+
+  renderCertificates();
+  setProfileDisplay();
+  applyModeUI();
+
+  // --- Auto-attach Candy-Crush Celebration Bar on Activity Pages ---
+  const nonActivityPages = new Set([
+    'index.html',
+    'app_entry_index.html.html',
+    'learninghomemap.html',
+    'learning_home_map.html',
+    'grownupshub.html',
+    'grown_ups_stage_hub.html',
+    'phonics42sounds.html',
+    '42_phonics_sounds_7_groups.html',
+    'phonicsblendinglab.html',
+    'blending_segmenting_lab.html',
+    'sightwordsdeck.html',
+    'sight_heart_words_pre_k_3.html'
+  ]);
+  if (isFlatHost) {
+    rewriteLinksToFlat();
+  } else if (!inScreens) {
+    fetch('screens/learning-home-map/LearningHomeMap.html', { method: 'HEAD' })
+      .then((r) => { if (!r.ok) rewriteLinksToFlat(); })
+      .catch(rewriteLinksToFlat);
+  }
+  if (!nonActivityPages.has(currentFile)) {
+    const finishWrap = document.createElement('div');
+    finishWrap.style.cssText = 'max-width:448px;margin:16px auto 96px;padding:0 20px;';
+    finishWrap.innerHTML = `
+      <button type="button" id="kiddos-finish-activity-btn" style="width:100%;min-height:52px;border:0;border-radius:16px;background:#1F7A4C;color:#FFFFFF;font-family:Outfit,sans-serif;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span class="material-symbols-outlined" style="font-size:22px;font-variation-settings:'FILL' 1;" aria-hidden="true">star</span>
+        <span>Finish Activity &amp; Claim Star!</span>
+      </button>
+    `;
+    document.body.append(finishWrap);
+    document.getElementById('kiddos-finish-activity-btn').addEventListener('click', () => {
+      window.kiddosCelebrate();
+    });
+  }
+})();
+
+</script>
+
+
+</body></html>
