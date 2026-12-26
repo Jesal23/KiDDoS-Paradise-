@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reward &amp; Achievement Appreciation Options</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #FFF8F6;
+      color: #251816;
+      font-family: 'Outfit', sans-serif;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E0BFB8;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tag {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid #E0BFB8;
+      background: #FFF0EE;
+      color: #A93119;
+    }
+    .tag.teal { background: #E6F4F6; border-color: #B5DCE2; color: #006578; }
+    .tag.gold { background: #FFF5DC; border-color: #FEAE2C; color: #835500; }
+    .tag.green { background: #D3F4E2; border-color: #9ED9B9; color: #1F7A4C; }
+
+    .preview-box {
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid #E0BFB8;
+      background: #FFF8F6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-height: 184px;
+      justify-content: center;
+      position: relative;
+    }
+    .preview-box h3 {
+      margin: 0;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 20px;
+      line-height: 1.2;
+      color: #251816;
+    }
+    .preview-box p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #59413C;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    button {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: transform 120ms ease, background-color 120ms ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-primary { background: #A93119; color: #FFFFFF; flex: 1; }
+    .btn-green { background: #1F7A4C; color: #FFFFFF; flex: 1; }
+    .btn-teal { background: #006578; color: #FFFFFF; flex: 1; }
+    .btn-gold { background: #FEAE2C; color: #251816; flex: 1; }
+    .btn-ghost { background: #FFFFFF; color: #251816; border-color: #E0BFB8; }
+
+    .material-symbols-outlined {
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .mascot-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #FFF2D6;
+      border: 2px solid #FEAE2C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #A93119;
+      transition: transform 240ms cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    .pop-anim { transform: scale(1.18) rotate(-6deg); }
+
+    .jar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid #FEAE2C;
+      font-weight: 700;
+      font-size: 13px;
+      color: #835500;
+    }
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      background: #FBE3DE;
+      overflow: hidden;
+      border: 1px solid #E0BFB8;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 72%;
+      background: #1F7A4C;
+      border-radius: 9999px;
+      transition: width 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .confetti-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: burst 650ms ease-out forwards;
+    }
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <!-- Option 1 -->
+    <section class="card" aria-label="Option 1: Skill-Specific Mascot High-Five">
+      <span class="tag">Option 1 · Specific Praise + High-Five</span>
+      <div class="preview-box" id="box-1">
+        <div class="mascot-badge" id="badge-1">
+          <span class="material-symbols-outlined" style="font-size:30px;font-variation-settings:'FILL' 1;">emoji_events</span>
+        </div>
+        <h3 id="title-1">High-Five, Reader!</h3>
+        <p id="msg-1">You blended <strong>/s/ · /a/ · /t/</strong> into <strong>“sat”</strong> all on your own!</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="demoOpt1()">
+          <span class="material-symbols-outlined">celebration</span>
+          <span>Test High-Five</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Option 2 -->
+    <section class="card" aria-label="Option 2: Collectible Sticker Jar">
+      <span class="tag gold">Option 2 · Collectible Sticker Jar</span>
+      <div class="preview-box" id="box-2">
+        <div class="jar-pill">
+          <span class="material-symbols-outlined" style="color:#FEAE2C;font-variation-settings:'FILL' 1;">auto_awesome</span>
+          <span id="sticker-count">12 Stickers Collected</span>
+        </div>
+        <h3 id="title-2">New Sticker: Word Wizard!</h3>
+        <p id="msg-2">Tap below to drop this glowing badge into your sticker jar.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-gold" onclick="demoOpt2()">
+          <span class="material-symbols-outlined">add_reaction</span>
+          <span>Drop Sticker in Jar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Option 3 -->
+    <section class="card" aria-label="Option 3: Streak & Level-Up Bar">
+      <span class="tag green">Option 3 · Streak &amp; Level-Up</span>
+      <div class="preview-box" id="box-3">
+        <span style="font-size:12px;font-weight:700;color:#1F7A4C;">5-IN-A-ROW STREAK · LEVEL 4 → 5</span>
+        <div class="bar-track">
+          <div class="bar-fill" id="bar-3"></div>
+        </div>
+        <h3 id="title-3">Almost at Level 5!</h3>
+        <p id="msg-3">1 more star unlocks the <strong>Sound Explorer</strong> badge.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-green" onclick="demoOpt3()">
+          <span class="material-symbols-outlined">trending_up</span>
+          <span>Trigger Level-Up</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Option 4 -->
+    <section class="card" aria-label="Option 4: Spoken Cheer + Parent Win Card">
+      <span class="tag teal">Option 4 · Voice Cheer + Parent Note</span>
+      <div class="preview-box" id="box-4">
+        <div class="mascot-badge" style="background:#E6F4F6;border-color:#006578;color:#006578;" id="badge-4">
+          <span class="material-symbols-outlined" style="font-size:28px;">record_voice_over</span>
+        </div>
+        <h3 id="title-4">“Awesome focus today!”</h3>
+        <p id="msg-4">Speaks a warm voice cheer aloud and lets kids send a proud win to Parents Hub.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-teal" onclick="demoOpt4()">
+          <span class="material-symbols-outlined">volume_up</span>
+          <span>Play Voice Cheer</span>
+        </button>
+        <button type="button" class="btn-ghost" id="save-win-btn" onclick="toggleWin()">
+          <span class="material-symbols-outlined">favorite</span>
+          <span>Save Win</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function playChime(notes) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.08);
+          osc.stop(ctx.currentTime + i * 0.08 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function burstConfetti(boxId) {
+      const box = document.getElementById(boxId);
+      const colors = ['#A93119', '#FEAE2C', '#1F7A4C', '#006578'];
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'confetti-dot';
+        const angle = (Math.PI * 2 * i) / 14;
+        const dist = 36 + Math.random() * 44;
+        dot.style.left = '50%';
+        dot.style.top = '45%';
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        dot.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        box.appendChild(dot);
+        setTimeout(() => dot.remove(), 700);
+      }
+    }
+
+    const praises = [
+      'You blended /s/ · /a/ · /t/ into “sat” all on your own!',
+      'Sharp ears! You spotted the /sh/ sound in “ship” right away!',
+      'Magic E mastery! You turned “cap” into “cape”!'
+    ];
+    let pIdx = 0;
+    function demoOpt1() {
+      pIdx = (pIdx + 1) % praises.length;
+      const b = document.getElementById('badge-1');
+      b.classList.add('pop-anim');
+      setTimeout(() => b.classList.remove('pop-anim'), 320);
+      document.getElementById('title-1').textContent = 'High-Five, Reader!';
+      document.getElementById('msg-1').textContent = praises[pIdx];
+      burstConfetti('box-1');
+      playChime([523.25, 659.25, 783.99, 1046.5]);
+    }
+
+    let stickers = 12;
+    const stickerNames = ['Word Wizard', 'Sound Detective', 'Story Star', 'Magic E Pro'];
+    function demoOpt2() {
+      stickers += 1;
+      const name = stickerNames[stickers % stickerNames.length];
+      document.getElementById('sticker-count').textContent = stickers + ' Stickers Collected';
+      document.getElementById('title-2').textContent = 'Dropped: ' + name + '!';
+      document.getElementById('msg-2').textContent = 'Your sticker jar is growing—collect 15 to unlock a bonus story!';
+      burstConfetti('box-2');
+      playChime([587.33, 739.99, 880, 1174.66]);
+    }
+
+    let leveled = false;
+    function demoOpt3() {
+      leveled = !leveled;
+      document.getElementById('bar-3').style.width = leveled ? '100%' : '72%';
+      document.getElementById('title-3').textContent = leveled ? 'Level 5 Unlocked!' : 'Almost at Level 5!';
+      document.getElementById('msg-3').innerHTML = leveled
+        ? 'You earned the <strong>Sound Explorer</strong> badge!'
+        : '1 more star unlocks the <strong>Sound Explorer</strong> badge.';
+      if (leveled) {
+        burstConfetti('box-3');
+        playChime([440, 554.37, 659.25, 880]);
+      }
+    }
+
+    function demoOpt4() {
+      const b = document.getElementById('badge-4');
+      b.classList.add('pop-anim');
+      setTimeout(() => b.classList.remove('pop-anim'), 320);
+      playChime([523.25, 659.25, 783.99]);
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance('Awesome focus today, Reader! I am so proud of how clearly you read!');
+          u.rate = 0.92;
+          u.pitch = 1.1;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+
+    let winSaved = false;
+    function toggleWin() {
+      winSaved = !winSaved;
+      const btn = document.getElementById('save-win-btn');
+      btn.style.background = winSaved ? '#D3F4E2' : '#FFFFFF';
+      btn.style.borderColor = winSaved ? '#1F7A4C' : '#E0BFB8';
+      btn.style.color = winSaved ? '#1F7A4C' : '#251816';
+      btn.querySelector('span:last-child').textContent = winSaved ? 'Saved!' : 'Save Win';
+    }
+  </script>
+</body>
+</html>
